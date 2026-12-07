@@ -73,6 +73,7 @@ function accepted(card){
 }
 const answerModes={Beginner:'Multiple choice',Intermediate:'Type the reading',Expert:'Type in 10 seconds'};
 const battleTimes=[10,20,30];
+const traceTimes=[30,60];
 const fastestBonus=25;
 const seconds=()=>state.roundSeconds??(state.level==='Expert'?10:20);
 const modeLabel=()=>mode!=='Solo'&&state.level==='Expert'?'Type without hints':answerModes[state.level];
@@ -90,6 +91,7 @@ function home(){
   const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
   const nickname=$('nickname')?.value||players.name;
   const identity=battle?'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" value="'+esc(nickname)+'" placeholder="Your name" autocomplete="nickname">':'';
+  const battleMode=battle&&!joining?'<label for="battleMode">Battle mode</label><select id="battleMode"><option value="quiz">Kanji quiz</option><option value="trace">Kanji Sketch · Guided Trace</option></select>':'';
   const battleTimer=battle&&!joining?'<label for="roundSeconds">Time per question</label><select id="roundSeconds">'+
     battleTimes.map(n=>'<option value="'+n+'"'+(n===20?' selected':'')+'>'+n+' seconds</option>').join('')+
     '</select><small>First correct answer earns a '+fastestBonus+'-point Fastest Finger bonus.</small>':'';
@@ -100,8 +102,14 @@ function home(){
   app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
     (joining?'':'<section><h3>Choose chapters</h3>'+list+'</section>')+
     '<section class="options">'+identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
-    (learn?study.controls():(joining?'':quiz+order+battleTimer)+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
+    (learn?study.controls():(joining?'':battleMode+'<div id="quizOptions">'+quiz+order+battleTimer+'</div>'+
+      (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its English meaning.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':''))+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
   updateMax();
+  if($('battleMode'))$('battleMode').onchange=()=>{
+    const guided=$('battleMode').value==='trace';
+    $('quizOptions').hidden=guided;
+    $('traceOptions').hidden=!guided;
+  };
   if(learn){study.bind();return}
   if(!joining){
     const update=()=>{
@@ -137,10 +145,10 @@ function fail(message){
 }
 function player(name){return {name,score:0,streak:0,bestStreak:0,ready:false,choice:null,misses:[]}}
 function broadcast(){
-  for(const c of connections.values())if(c.open)c.send({state});
+  for(const c of connections.values())if(c.open)c.send({state:state.variant==='trace'?trace.viewFor(c.peer):state});
   draw();
 }
-function start(){
+async function start(){
   if(busy)return;
   const nickname=$('nickname')?.value.trim()||'';
   const code=$('room')?.value.trim();
@@ -151,7 +159,20 @@ function start(){
     pool=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
     if(pool.length<(mode==='Solo'?1:4))return $('error').textContent='Pick at least one chapter.';
     state={phase:'lobby',level:$('level').value,players:{host:player(nickname||'You')},index:0,quiz:$('quiz').value,count:$('length').value==='max'?pool.length:Number($('length').value),titles:chapters.filter((_,i)=>selected.has(i)).map(ch=>names[ch.id]||ch.title),game:0};
-    if(mode!=='Solo'){
+    if($('battleMode')?.value==='trace'){
+      const duration=Number($('traceSeconds').value), count=$('traceLength').value;
+      busy=true;
+      try{await trace.load()}catch{
+        if($('error'))$('error').textContent='Stroke guides could not load. Try again.';
+        busy=false;return;
+      }
+      busy=false;
+      const available=trace.eligible(pool).length;
+      if(!available)return $('error').textContent='Pick a chapter with single-kanji cards.';
+      state.variant='trace';
+      state.roundSeconds=traceTimes.includes(duration)?duration:60;
+      state.count=Math.min(available,count==='max'?available:Number(count));
+    }else if(mode!=='Solo'){
       const duration=Number($('roundSeconds').value);
       state.roundSeconds=battleTimes.includes(duration)?duration:20;
     }
@@ -163,8 +184,9 @@ function start(){
     state.code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
   }
   busy=true;
+  if(!host)trace.load().catch(()=>{});
   app.innerHTML='<div class="panel">Connecting to the room…</div>';
-  const prefix='kanji-relay-achyut-v3-';
+  const prefix='kanji-relay-achyut-v4-';
   timeout=setTimeout(()=>fail('Room unavailable. Check the code or try a different network.'),18000);
   peer=new Peer(host?prefix+state.code:undefined);
   peer.on('error',err=>{
@@ -200,11 +222,14 @@ function start(){
         connections.set(id,c);
         state.players[id]=player(name);
         broadcast();
-      }else if(connections.get(id)===c)handle(id,msg);
+      }else if(connections.get(id)===c){
+        if(state.variant==='trace'&&msg.type!=='ready')trace.handle(id,msg);else handle(id,msg);
+      }
     });
     c.on('close',()=>{
       if(connections.get(id)!==c)return;
       connections.delete(id);delete state.players[id];
+      if(state.variant==='trace')return trace.disconnect(id);
       if(state.phase==='question'&&everyoneAnswered())reveal();else broadcast();
     });
   });
@@ -212,6 +237,7 @@ function start(){
 let queue=[];
 let submissionOrder=0;
 function begin(review){
+  if(state.variant==='trace')return trace.begin();
   queue=questions(review||pool,state.count,state.quiz);
   if(!queue.length)return fail('This chapter has no matching questions.');
   state.game++;state.total=queue.length;state.index=0;
@@ -276,6 +302,7 @@ function reveal(){
   broadcast();
 }
 function draw(){
+  if(state.phase.startsWith('trace'))return trace.draw();
   const people=Object.values(state.players).sort((a,b)=>b.score-a.score);
   const mine=state.players[myId];
   if(!mine)return fail('Room closed.');
@@ -285,7 +312,7 @@ function draw(){
   if(lobby){
     const url=new URL('./',location.href);url.searchParams.set('room',state.code);
     const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
-    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+modeLabel()+' · '+state.quiz+' · '+state.count+' questions · '+seconds()+'s each</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
+    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+(state.variant==='trace'?'Kanji Sketch · Guided Trace · '+state.count+' turns':modeLabel()+' · '+state.quiz+' · '+state.count+' questions')+' · '+seconds()+'s each</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
     if(host)html+=people.length>1&&people.every(p=>p.ready)?button('Start match','begin','cta'):'<p>Waiting for at least two players to lock in.</p>';
   }else if(state.phase==='end'){
     const winners=people.filter(p=>p.score===people[0].score);
@@ -395,6 +422,7 @@ app.onclick=e=>{
   }
   if(!host)return;
   if(action==='begin'&&state.phase==='lobby'&&connections.size&&Object.values(state.players).every(p=>p.ready))begin();
+  if(action==='next'&&state.phase==='traceAnswer'){state.index++;return trace.next()}
   if(action==='next'&&state.phase==='answer'){
     if(++state.index<state.total)ask();else{state.phase='end';broadcast()}
   }
