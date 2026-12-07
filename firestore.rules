@@ -7,5 +7,37 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['cards'])
         && request.resource.data.cards is map;
     }
+    function owner(id) {
+      return request.auth != null && request.auth.uid == id;
+    }
+    match /profiles/{id} {
+      allow get: if owner(id);
+      allow create, update: if owner(id)
+        && request.resource.data.handle.matches('^[a-z0-9_]{3,20}$')
+        && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.handle)).data.owner == id
+        && (!exists(/databases/$(database)/documents/profiles/$(id)) || resource.data.handle == request.resource.data.handle);
+    }
+    match /handles/{name} {
+      allow create: if owner(request.resource.data.owner)
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.handle == name;
+    }
+    match /rankings/{name} {
+      function mine() {
+        return request.auth != null && getAfter(/databases/$(database)/documents/handles/$(name)).data.owner == request.auth.uid;
+      }
+      function scores(s) {
+        return s is list && s.size() == 3 && s[0] is int && s[1] is int && s[2] is int
+          && s[0] >= 0 && s[1] >= 0 && s[2] >= 0;
+      }
+      allow read: if true;
+      allow delete: if mine();
+      allow create, update: if mine()
+        && getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.visible == true
+        && request.resource.data.keys().hasOnly(['name','avatar','kanji','week','month','weekly','monthly','total'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 18
+        && request.resource.data.avatar is int && request.resource.data.kanji is string && request.resource.data.kanji.size() <= 2
+        && request.resource.data.week is string && request.resource.data.month is string
+        && scores(request.resource.data.weekly) && scores(request.resource.data.monthly) && scores(request.resource.data.total);
+    }
   }
 }

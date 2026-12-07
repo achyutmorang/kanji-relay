@@ -53,6 +53,7 @@ const study=(()=>{
       function save(ok,expected=prior){
         const result=scheduler.next(base,now,ok?FSRS.Rating.Good:FSRS.Rating.Again).card;
         const entry={updated:Date.now(),card:result,first:prior?.first||day(now),hits:(prior?.hits||0)+Number(ok),days:[...new Set([...(prior?.days||[]),day(now)])]};
+        players.award(entry,prior,ok);
         try{
           const latest=load();
           if(JSON.stringify(latest[card.word])!==JSON.stringify(expected))throw Error('changed');

@@ -20,7 +20,7 @@ function sync(){
       if(!merged[word]||item.updated>= (merged[word].updated||0))merged[word]=item;
     }
     localStorage.setItem(account.key('relay.study.1'),JSON.stringify(merged));
-    study.refresh();
+    study.refresh();players.publish();
     if(document.getElementById('navLearn'))dashboard();
     if(snapshot.metadata.fromCache)return status('Offline · saved locally');
     for(const [word,item] of Object.entries(merged))if(!remote[word]||item.updated>remote[word].updated)pending[word]=item;
@@ -29,7 +29,7 @@ function sync(){
 }
 function upload(cards){
   status('Sync pending · saved locally');
-  setDoc(ref,{cards},{merge:true}).catch(()=>status('Sync unavailable · saved locally'));
+  setDoc(ref,{cards},{mergeFields:Object.keys(cards).map(word=>new FieldPath("cards",word))}).catch(()=>status('Sync unavailable · saved locally'));
 }
 window.account={
   user:null,status:'Guest · saved on this device',
@@ -58,3 +58,18 @@ window.account={
     });
   }
 };
+import {FieldPath,getDoc,getDocs,collection,writeBatch,increment} from 'firebase/firestore';
+const profileRef=()=>doc(db,'profiles',account.user.uid);
+account.loadProfile=async()=> (await getDoc(profileRef())).data();
+account.saveProfile=async(p,previous,score)=>{
+  const batch=writeBatch(db);
+  if(!previous)batch.set(doc(db,'handles',p.handle),{owner:account.user.uid});
+  batch.set(profileRef(),p,{merge:true});
+  const board=doc(db,'rankings',p.handle);
+  if(p.visible)batch.set(board,score);
+  else if(previous?.visible)batch.delete(board);
+  await batch.commit();
+};
+account.win=day=>setDoc(profileRef(),{wins:{[day]:increment(1)}},{merge:true});
+account.publishScore=(handle,score)=>setDoc(doc(db,'rankings',handle),score);
+account.board=async()=> (await getDocs(collection(db,'rankings'))).docs.map(d=>({...d.data(),handle:d.id}));

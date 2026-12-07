@@ -59,7 +59,7 @@ function home(){
   const list=chapters.map((ch,i)=>'<button class="chap" data-act="ch'+i+'" aria-pressed="'+selected.has(i)+'"><span lang="ja">'+esc(ch.cards[0].word)+'</span><strong>'+esc(names[ch.id]||ch.title)+'<small>'+esc(ch.id==='extra'?'Bonus':'Chapter '+ch.id)+' · '+ch.cards.length+' cards</small></strong><i>'+(selected.has(i)?'✓':'○')+'</i></button>').join('');
   const learn=screen==='Learn',battle=screen==='Battle';
   const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
-  const nickname=$('nickname')?.value||'';
+  const nickname=$('nickname')?.value||players.name;
   const identity=battle?'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" value="'+esc(nickname)+'" placeholder="Your name" autocomplete="nickname">':'';
   const quiz='<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>';
   const action=button(joining?'Join room':battle?'Create room':'Start solo round','start','cta');
@@ -233,6 +233,7 @@ function draw(){
     if(host)html+=people.length>1&&people.every(p=>p.ready)?button('Start match','begin','cta'):'<p>Waiting for at least two players to lock in.</p>';
   }else if(state.phase==='end'){
     const winners=people.filter(p=>p.score===people[0].score);
+    if(mode!=='Solo'&&people.length>1&&winners.length===1&&winners[0]===mine)players.win(state.game);
     html='<div class="tag">Final score</div><h2>'+esc(mode==='Solo'?(state.total-mine.misses.length)+' / '+state.total+' correct':winners.map(p=>p.name).join(' & ')+(winners.length>1?' tied!':' wins!'))+'</h2>'+scores;
     if(mine.misses.length)html+='<h3>Words to revisit</h3>'+mine.misses.map(c=>line(ruby(c),esc(c.meaning))).join('');
     if(host)html+=button(mode==='Solo'?'Play again':'Rematch lobby','again','cta');

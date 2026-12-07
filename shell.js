@@ -4,20 +4,18 @@ function welcome(){
   $('guest').onclick=()=>{sessionStorage.setItem('relayGuest','1');enter()};
   $('google').onclick=()=>account.login().catch(()=>$('notice').textContent='Sign-in did not finish. Allow pop-ups and try again.');
 }
-const sections=['Learn','Practice','Battle','Progress','Settings'];
+const sections=['Learn','Practice','Battle','Rankings','Progress','Settings'];
 let screen='Learn';
 function enter(){
   study.refresh();stats=readStats();
   const user=account.user;
-  document.querySelector('header').insertAdjacentHTML('beforeend','<div class="identity"><span>'+esc(user?.displayName||'Guest')+'</span><button id="exit">'+(user?'Sign out':'Sign in')+'</button></div>');
-  if(user?.photoURL?.startsWith('https://lh3.googleusercontent.com/')){
-    const img=new Image(32,32);img.src=user.photoURL;img.alt='';$('exit').parentElement.prepend(img);
-  }
+  document.querySelector('header').insertAdjacentHTML('beforeend','<div class="identity"><span>'+esc(user?'Player':'Guest')+'</span><button id="exit">'+(user?'Sign out':'Sign in')+'</button></div>');
   $('exit').onclick=async()=>{sessionStorage.removeItem('relayGuest');await account.logout();location.href='./'};
   app.insertAdjacentHTML('beforebegin','<nav aria-label="Main">'+sections.map(n=>'<button id="nav'+n+'">'+n+'</button>').join('')+'</nav><small id="sync">'+esc(account.status)+'</small>');
   for(const name of sections)$('nav'+name).onclick=()=>navigate(name);
   const initial=location.hash.slice(1);
   navigate(sections.includes(initial)?initial:invite?'Battle':'Learn',true);
+  players.init();
   window.onpopstate=()=>navigate(location.hash.slice(1),true);
 }
 function navigate(name,restore=false){
@@ -36,7 +34,8 @@ function navigate(name,restore=false){
   for(const n of sections)$('nav'+n).setAttribute('aria-current',n===name?'page':'false');
   mode=name==='Battle'?(invite?'Join':'Host'):'Solo';
   if(name==='Progress')dashboard();
-  else if(name==='Settings')study.settings();
+  else if(name==='Settings'){study.settings();players.editor()}
+  else if(name==='Rankings')players.rankings();
   else home();
   window.scrollTo(0,0);
 }

@@ -65,3 +65,8 @@ nav[aria-label] button[aria-current=page]{background:#b53424;color:white}
 .workspace{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:22px 0 48px}.workspace h3{margin:0 0 12px}.options,.report{background:#fffcf5;border:1px solid #172b3b20;padding:24px;border-radius:18px;align-self:start;min-width:0}.report{max-width:720px;margin:0 auto 44px}.tabs button{flex:1}.intro{margin-top:24px}
 @media(max-width:760px){.workspace{display:flex;flex-direction:column;gap:14px}.options{width:100%;padding:16px}.banner{padding:16px}.banner h2{font-size:28px}.banner p{font-size:14px;max-width:72%}nav[aria-label] button{font-size:clamp(11px,3.3vw,14px);padding:13px 0}.identity span{display:none}.workspace .chap{padding:6px 10px}.workspace .chap strong{font-size:14px}.workspace .chap small{font-size:12px}.report{padding:16px}}
 .banner+.tabs{margin-top:16px}.workspace>.options:only-child{grid-column:1/-1;width:100%;max-width:550px;margin:auto}
+nav[aria-label]{grid-template-columns:repeat(6,1fr)}
+#playerForm{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid #172b3b30}
+#publicRank{width:auto;vertical-align:middle}#avatar{font-size:24px}
+.rank{display:grid;grid-template-columns:42px 1fr auto;align-items:center;padding:14px 8px;border-bottom:1px solid #172b3b20;overflow-wrap:anywhere}.rank small{display:block}.mine{background:#f5e6d9}#rankingHelp,#leaders{margin:18px 0;font-size:15px}
+@media(max-width:600px){nav[aria-label]{grid-template-columns:repeat(3,1fr)}nav[aria-label] button{padding:8px 0;font-size:14px}.identity span{display:block;max-width:22vw;font-size:12px}.identity{gap:4px}}
