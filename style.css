@@ -53,7 +53,7 @@ progress{width:100%;accent-color:#bf3827;margin:8px 0}
 .alert{color:#a72c1b;margin:10px 0}
 @media(max-width:760px){.home{display:block}.art{min-height:0;padding:20px;margin-bottom:22px;background-position:0 52%;background-image:linear-gradient(90deg,#f4e7c6ee,transparent),url(wave.webp)}h1{font-size:48px;letter-spacing:-2px}.art p{display:none}header{margin-bottom:18px;padding:13px 0}.chap{gap:7px}.choices button{padding:10px;font-size:16px}#stats{padding:10px 0}.word{font-size:min(14vw,76px)}}
 .intro{align-self:center;padding:24px 0}.intro button{width:100%;margin:8px 0}.intro p{margin:16px 0;line-height:1.6}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav button{padding:10px 13px}#navLearn{color:white;background:#b53424}#sync{overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav button{padding:10px 13px}#sync{overflow-wrap:anywhere}
 header{margin-bottom:0;border:0}.identity{display:flex;align-items:center;gap:10px;font-weight:650}.identity img{border-radius:50%}.identity span{max-width:23vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#exit{font-size:14px;padding:8px 12px}
 nav[aria-label]{position:sticky;top:0;z-index:10;background:#f8f4e9;width:min(1050px,92%);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0 10px;border-bottom:1px solid #172b3b26}
 nav[aria-label] button{color:#172b3b;background:transparent;border:0;font-size:15px;padding:13px 0}
