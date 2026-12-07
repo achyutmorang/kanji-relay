@@ -52,3 +52,5 @@ dialog::backdrop{background:#13233188}
 progress{width:100%;accent-color:#bf3827;margin:8px 0}
 .alert{color:#a72c1b;margin:10px 0}
 @media(max-width:760px){.home{display:block}.art{min-height:0;padding:20px;margin-bottom:22px;background-position:0 52%;background-image:linear-gradient(90deg,#f4e7c6ee,transparent),url(wave.webp)}h1{font-size:48px;letter-spacing:-2px}.art p{display:none}header{margin-bottom:18px;padding:13px 0}.chap{gap:7px}.choices button{padding:10px;font-size:16px}#stats{padding:10px 0}.word{font-size:min(14vw,76px)}}
+.intro{align-self:center;padding:24px 0}.intro button{width:100%;margin:8px 0}.intro p{margin:16px 0;line-height:1.6}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav button{padding:10px 13px}#navLearn{color:white;background:#b53424}#sync{overflow-wrap:anywhere}

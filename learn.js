@@ -3,10 +3,10 @@ const study=(()=>{
   const scheduler=FSRS.fsrs({request_retention:0.9,relearning_steps:['10m']});
   const labels=['New','Learning','Regular review','Relearning'];
   const day=d=>new Date(d).toLocaleDateString('sv-SE');
-  const key='relay.study.1';
-  const load=()=>JSON.parse(localStorage.getItem(key)||'{}');
+  const key=()=>account.key('relay.study.1');
+  const load=()=>JSON.parse(localStorage.getItem(key())||'{}');
   let data={},limit=10,deck=[],filter,completed,current;
-  try{data=load();limit=Number(localStorage.getItem('relay.limit')||10)}catch{}
+  function refresh(){data=load();limit=Number(localStorage.getItem(account.key('relay.limit'))||10)}
   const row=c=>data[c.word];
   const due=c=>row(c)&&Date.parse(row(c).card.due)<=Date.now();
   const cards=()=>chapters.flatMap(ch=>ch.cards);
@@ -19,7 +19,7 @@ const study=(()=>{
     $('learn').onclick=()=>{
       limit=$('limit').valueAsNumber;
       if(!Number.isInteger(limit)||limit<0||limit>145)return $('error').textContent='Choose a limit from 0 to 145.';
-      try{localStorage.setItem('relay.limit',limit);data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
+      try{localStorage.setItem(account.key('relay.limit'),limit);data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
       deck=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
       if(!deck.length)return $('error').textContent='Select a chapter first.';
       filter=$('path').value;completed=0;next();
@@ -45,12 +45,12 @@ const study=(()=>{
       const base=prior?{...prior.card,due:new Date(prior.card.due),last_review:new Date(prior.card.last_review)}:FSRS.createEmptyCard(now);
       function save(ok,expected=prior){
         const result=scheduler.next(base,now,ok?FSRS.Rating.Good:FSRS.Rating.Again).card;
-        const entry={card:result,first:prior?.first||day(now),hits:(prior?.hits||0)+Number(ok),days:[...new Set([...(prior?.days||[]),day(now)])]};
+        const entry={updated:Date.now(),card:result,first:prior?.first||day(now),hits:(prior?.hits||0)+Number(ok),days:[...new Set([...(prior?.days||[]),day(now)])]};
         try{
           const latest=load();
           if(JSON.stringify(latest[card.word])!==JSON.stringify(expected))throw Error('changed');
           latest[card.word]=entry;
-          localStorage.setItem(key,JSON.stringify(latest));data=load();
+          localStorage.setItem(key(),JSON.stringify(latest));data=load();account.save(card.word,data[card.word]);
         }catch{panel('<p>Could not save. Check storage or reload if another tab reviewed this word.</p>');return}
         panel('<p>'+(ok?'Good':'Again')+' · '+labels[result.state]+'</p><div class="word" lang="ja">'+ruby(card)+'</div><p>'+esc(card.meaning)+'</p>'+card.readings.filter(r=>!r.kind.startsWith('Kana')).map(r=>'<small>'+esc(r.kind.replace(/ \d+$/,''))+' '+esc(r.value)+'</small>').join('')+(input?'<p>Your reading · '+esc(input)+'</p>':'')+'<p>Next review · '+result.due.toLocaleString()+'</p><button class="cta" id="advance">Continue</button><button id="override">Change to '+(ok?'Again':'Good')+'</button>');
         $('advance').onclick=()=>{completed++;next()};
@@ -69,6 +69,6 @@ const study=(()=>{
     const attempts=rows.reduce((a,r)=>a+r.card.reps,0),hits=rows.reduce((a,r)=>a+r.hits,0);
     return '<h2>Learning progress</h2>'+line('Due now',all.filter(due).length)+line('Study streak',streak+(streak===1?' day':' days'))+line('Recall accuracy',attempts?Math.round(100*hits/attempts)+'%':'—')+labels.map((l,i)=>line(l,all.filter(c=>(row(c)?.card.state||0)===i).length)).join('')+'<h3>In regular review</h3>'+chapters.map(ch=>line(esc(names[ch.id]||ch.title),ch.cards.filter(c=>row(c)?.card.state===2).length+' / '+ch.cards.length)).join('')+'<h3>Next 7 days</h3>'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return line(d.toLocaleDateString(),rows.filter(r=>day(r.card.due)===day(d)).length)}).join('');
   }
-  return {controls,bind,dashboard};
+  return {refresh,controls,bind,dashboard};
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline loading unavailable'));

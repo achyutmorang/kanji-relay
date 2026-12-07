@@ -17,14 +17,14 @@ const connections=new Map();
 const names={'7':'Nature’s Symbols','8':'A World of Opposites','9':'Life in Motion','extra':'Hidden Vocabulary'};
 const button=(text,action,cls='')=>'<button class="'+cls+'" data-act="'+action+'">'+text+'</button>';
 const line=(left,right)=>'<div class="bar line"><span>'+left+'</span><strong>'+right+'</strong></div>';
-const readStats=()=>{try{return JSON.parse(localStorage.getItem('relayStats'))||{}}catch{return {}}};
-let stats=readStats();
+const readStats=()=>{try{return JSON.parse(localStorage.getItem(account.key('relayStats')))||{}}catch{return {}}};
+let stats={};
 function record(card,correct){
   const item=stats[card.word] ||= {tries:0,hits:0};
   item.tries++;
   if(correct)item.hits++;
   item.missed=!correct;
-  try{localStorage.setItem('relayStats',JSON.stringify(stats))}catch{}
+  try{localStorage.setItem(account.key('relayStats'),JSON.stringify(stats))}catch{}
 }
 function ruby(card){
   const readings=card.readings.filter(r=>r.kind.startsWith('Kana')).map(r=>r.value);
@@ -311,5 +311,5 @@ $('stats').onclick=()=>{
 };
 $('close').onclick=()=>document.querySelector('dialog').close();
 fetch('chapters.json').then(r=>r.json()).then(data=>{
-  chapters=data;selected=new Set(data.map((_,i)=>i));home();
+  chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));
