@@ -1,0 +1,1996 @@
+[
+  {
+    "id": "7",
+    "title": "Picture Kanji",
+    "cards": [
+      {
+        "word": "牛",
+        "meaning": "cow, cattle",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ギュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "うし"
+          }
+        ]
+      },
+      {
+        "word": "水牛",
+        "meaning": "water buffalo",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぎゅう"
+          }
+        ]
+      },
+      {
+        "word": "牛肉",
+        "meaning": "beef",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ぎゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "にく"
+          }
+        ]
+      },
+      {
+        "word": "牛乳",
+        "meaning": "cow’s milk",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ぎゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "にゅう"
+          }
+        ]
+      },
+      {
+        "word": "馬",
+        "meaning": "horse",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "バ、メ、マ、ボ、モ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "うま、ま"
+          }
+        ]
+      },
+      {
+        "word": "馬車",
+        "meaning": "horse-drawn carriage",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ば"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しゃ"
+          }
+        ]
+      },
+      {
+        "word": "トロイの木馬",
+        "meaning": "Trojan horse",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "もく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ば"
+          }
+        ]
+      },
+      {
+        "word": "乗馬",
+        "meaning": "horseback riding",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ば"
+          }
+        ]
+      },
+      {
+        "word": "魚",
+        "meaning": "fish",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ギョ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "うお、さかな、-ざかな"
+          }
+        ]
+      },
+      {
+        "word": "金魚",
+        "meaning": "goldfish",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぎょ"
+          }
+        ]
+      },
+      {
+        "word": "人魚",
+        "meaning": "mermaid",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "にん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぎょ"
+          }
+        ]
+      },
+      {
+        "word": "貝",
+        "meaning": "shellfish",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "バイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "かい"
+          }
+        ]
+      },
+      {
+        "word": "貝がら",
+        "meaning": "shell",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "かい"
+          }
+        ]
+      },
+      {
+        "word": "雨",
+        "meaning": "rain",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あめ、あま-、-さめ"
+          }
+        ]
+      },
+      {
+        "word": "大雨",
+        "meaning": "heavy rain",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おお"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "あめ"
+          }
+        ]
+      },
+      {
+        "word": "雨期",
+        "meaning": "rainy season",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "う"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "天",
+        "meaning": "heaven, sky",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "テン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あまつ、あめ、あま-"
+          }
+        ]
+      },
+      {
+        "word": "天気",
+        "meaning": "weather",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "てん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "天国",
+        "meaning": "heaven, paradise",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "てん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ごく"
+          }
+        ]
+      },
+      {
+        "word": "気",
+        "meaning": "spirit, feeling",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キ、ケ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "いき、き"
+          }
+        ]
+      },
+      {
+        "word": "人気",
+        "meaning": "popularity",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "にん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "気をつける",
+        "meaning": "to be careful",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "気持ち",
+        "meaning": "feeling",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "き"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "も"
+          }
+        ]
+      },
+      {
+        "word": "車",
+        "meaning": "car, vehicle",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シャ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "くるま"
+          }
+        ]
+      },
+      {
+        "word": "電車",
+        "meaning": "train",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "でん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しゃ"
+          }
+        ]
+      },
+      {
+        "word": "自動車",
+        "meaning": "automobile",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "どう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "しゃ"
+          }
+        ]
+      },
+      {
+        "word": "門",
+        "meaning": "gate",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "モン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "かど、と"
+          }
+        ]
+      },
+      {
+        "word": "正門",
+        "meaning": "main gate",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "せい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "もん"
+          }
+        ]
+      },
+      {
+        "word": "専門",
+        "meaning": "specialty, field of study",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "せん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "もん"
+          }
+        ]
+      },
+      {
+        "word": "午",
+        "meaning": "noon",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ゴ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "うま"
+          }
+        ]
+      },
+      {
+        "word": "午前",
+        "meaning": "morning, a.m.",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ご"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぜん"
+          }
+        ]
+      },
+      {
+        "word": "午後",
+        "meaning": "afternoon, p.m.",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ご"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ご"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Describing Things",
+    "cards": [
+      {
+        "word": "大",
+        "meaning": "big",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ダイ、タイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "おお-、おお（きい）、-おお（いに）"
+          }
+        ]
+      },
+      {
+        "word": "大きい",
+        "meaning": "big",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おお"
+          }
+        ]
+      },
+      {
+        "word": "大学",
+        "meaning": "university",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "だい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がく"
+          }
+        ]
+      },
+      {
+        "word": "アジア大会",
+        "meaning": "Asian Games",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かい"
+          }
+        ]
+      },
+      {
+        "word": "大人",
+        "meaning": "adult",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おとな"
+          }
+        ]
+      },
+      {
+        "word": "小",
+        "meaning": "small",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ショウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ちい（さい）、こ-、お-、さ-"
+          }
+        ]
+      },
+      {
+        "word": "小さい",
+        "meaning": "small",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ちい"
+          }
+        ]
+      },
+      {
+        "word": "小川",
+        "meaning": "small stream",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "お"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がわ"
+          }
+        ]
+      },
+      {
+        "word": "小学校",
+        "meaning": "elementary school",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がっ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "こう"
+          }
+        ]
+      },
+      {
+        "word": "小犬",
+        "meaning": "puppy, small dog",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "いぬ"
+          }
+        ]
+      },
+      {
+        "word": "高",
+        "meaning": "high, expensive",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "コウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "たか（い）、たか、-だか、たか（まる）、たか（める）"
+          }
+        ]
+      },
+      {
+        "word": "高い",
+        "meaning": "high, expensive",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たか"
+          }
+        ]
+      },
+      {
+        "word": "高校生",
+        "meaning": "high school student",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "こう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "せい"
+          }
+        ]
+      },
+      {
+        "word": "円高",
+        "meaning": "strong yen",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "えん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "だか"
+          }
+        ]
+      },
+      {
+        "word": "安",
+        "meaning": "inexpensive, safe",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "アン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "やす（い）、やす（まる）、やす、やす（らか）"
+          }
+        ]
+      },
+      {
+        "word": "安い",
+        "meaning": "inexpensive",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やす"
+          }
+        ]
+      },
+      {
+        "word": "安心する",
+        "meaning": "to feel relieved",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しん"
+          }
+        ]
+      },
+      {
+        "word": "安全",
+        "meaning": "safety, safe",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぜん"
+          }
+        ]
+      },
+      {
+        "word": "新",
+        "meaning": "new",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あたら（しい）、あら（た）、あら-、にい-"
+          }
+        ]
+      },
+      {
+        "word": "新しい",
+        "meaning": "new",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あたら"
+          }
+        ]
+      },
+      {
+        "word": "新聞",
+        "meaning": "newspaper",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぶん"
+          }
+        ]
+      },
+      {
+        "word": "新人",
+        "meaning": "newcomer",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じん"
+          }
+        ]
+      },
+      {
+        "word": "新年",
+        "meaning": "new year",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ねん"
+          }
+        ]
+      },
+      {
+        "word": "古",
+        "meaning": "old",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "コ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ふる（い）、ふる-、-ふる（す）"
+          }
+        ]
+      },
+      {
+        "word": "古い",
+        "meaning": "old",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふる"
+          }
+        ]
+      },
+      {
+        "word": "中古車",
+        "meaning": "used car",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ちゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "こ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "しゃ"
+          }
+        ]
+      },
+      {
+        "word": "長",
+        "meaning": "long, chief",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "チョウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "なが（い）、おさ"
+          }
+        ]
+      },
+      {
+        "word": "長い",
+        "meaning": "long",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "なが"
+          }
+        ]
+      },
+      {
+        "word": "社長",
+        "meaning": "company president",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しゃ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "学長",
+        "meaning": "university president",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "がく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "校長",
+        "meaning": "school principal",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "多",
+        "meaning": "many, much",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "タ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "おお（い）、まさ（に）、まさ（る）"
+          }
+        ]
+      },
+      {
+        "word": "多い",
+        "meaning": "many, much",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おお"
+          }
+        ]
+      },
+      {
+        "word": "多少",
+        "meaning": "somewhat, a little",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "た"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょう"
+          }
+        ]
+      },
+      {
+        "word": "多数決",
+        "meaning": "decision by majority vote",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "た"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "すう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けつ"
+          }
+        ]
+      },
+      {
+        "word": "少",
+        "meaning": "few, little",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ショウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "すく（ない）、すこ（し）"
+          }
+        ]
+      },
+      {
+        "word": "少ない",
+        "meaning": "few, little",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すく"
+          }
+        ]
+      },
+      {
+        "word": "少し",
+        "meaning": "a little, a few",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すこ"
+          }
+        ]
+      },
+      {
+        "word": "少年",
+        "meaning": "boy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ねん"
+          }
+        ]
+      },
+      {
+        "word": "少女",
+        "meaning": "girl",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じょ"
+          }
+        ]
+      },
+      {
+        "word": "早",
+        "meaning": "early",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ソウ、サッ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "はや（い）、はや、はや-、はや（まる）、はや（める）、さ-"
+          }
+        ]
+      },
+      {
+        "word": "早い",
+        "meaning": "early",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はや"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Everyday Actions",
+    "cards": [
+      {
+        "word": "行",
+        "meaning": "go, carry out",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "コウ、ギョウ、アン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "い（く）、ゆ（く）、-ゆ（き）、-ゆき、-い（き）、-いき"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "おこな（う）、おこ（なう）"
+          }
+        ]
+      },
+      {
+        "word": "行く",
+        "meaning": "to go",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "い"
+          }
+        ]
+      },
+      {
+        "word": "行き方",
+        "meaning": "way to get there",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "い"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かた"
+          }
+        ]
+      },
+      {
+        "word": "銀行",
+        "meaning": "bank",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ぎん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "こう"
+          }
+        ]
+      },
+      {
+        "word": "三行目",
+        "meaning": "the third line",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぎょう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "め"
+          }
+        ]
+      },
+      {
+        "word": "行う",
+        "meaning": "to carry out, conduct",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おこな"
+          }
+        ]
+      },
+      {
+        "word": "来",
+        "meaning": "come",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ライ、タイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "く（る）、きた（る）、きた（す）、き（たす）、き（たる）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "き、こ"
+          }
+        ]
+      },
+      {
+        "word": "来る",
+        "meaning": "to come",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "く"
+          }
+        ]
+      },
+      {
+        "word": "来年",
+        "meaning": "next year",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "らい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ねん"
+          }
+        ]
+      },
+      {
+        "word": "来週",
+        "meaning": "next week",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "らい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しゅう"
+          }
+        ]
+      },
+      {
+        "word": "将来",
+        "meaning": "the future",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "らい"
+          }
+        ]
+      },
+      {
+        "word": "来ない",
+        "meaning": "doesn’t come",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こ"
+          }
+        ]
+      },
+      {
+        "word": "来ます",
+        "meaning": "to come (polite)",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "食",
+        "meaning": "eat, food",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ショク、ジキ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "く（う）、く（らう）、た（べる）、は（む）"
+          }
+        ]
+      },
+      {
+        "word": "食べる",
+        "meaning": "to eat",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "た"
+          }
+        ]
+      },
+      {
+        "word": "外食する",
+        "meaning": "to eat out",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "がい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょく"
+          }
+        ]
+      },
+      {
+        "word": "食料品",
+        "meaning": "groceries",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "りょう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "ひん"
+          }
+        ]
+      },
+      {
+        "word": "食堂",
+        "meaning": "dining hall, cafeteria",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しょく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "どう"
+          }
+        ]
+      },
+      {
+        "word": "見",
+        "meaning": "see, look",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ケン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "み（る）、み（える）、み（せる）"
+          }
+        ]
+      },
+      {
+        "word": "見る",
+        "meaning": "to see, to look at",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "み"
+          }
+        ]
+      },
+      {
+        "word": "見せる",
+        "meaning": "to show",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "み"
+          }
+        ]
+      },
+      {
+        "word": "見学する",
+        "meaning": "to visit for study, take a tour",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "けん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がく"
+          }
+        ]
+      },
+      {
+        "word": "意見",
+        "meaning": "opinion",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "い"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "入",
+        "meaning": "enter, put in",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ニュウ、ジュ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "い（る）、-い（る）、-い（り）、い（れる）、-い（れ）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "はい（る）"
+          }
+        ]
+      },
+      {
+        "word": "入る",
+        "meaning": "to enter",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はい"
+          }
+        ]
+      },
+      {
+        "word": "入れる",
+        "meaning": "to put in",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "い"
+          }
+        ]
+      },
+      {
+        "word": "入口",
+        "meaning": "entrance",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いり"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぐち"
+          }
+        ]
+      },
+      {
+        "word": "入学する",
+        "meaning": "to enroll in school",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "にゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がく"
+          }
+        ]
+      },
+      {
+        "word": "出",
+        "meaning": "go out, take out",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シュツ（シュッ）、スイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "で（る）、-で、だ（す）、-だ（す）、い（でる）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "い（だす）"
+          }
+        ]
+      },
+      {
+        "word": "出る",
+        "meaning": "to go out, to come out",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "で"
+          }
+        ]
+      },
+      {
+        "word": "出す",
+        "meaning": "to take out",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "だ"
+          }
+        ]
+      },
+      {
+        "word": "出口",
+        "meaning": "exit",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "で"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぐち"
+          }
+        ]
+      },
+      {
+        "word": "出席する",
+        "meaning": "to attend",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しゅっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "せき"
+          }
+        ]
+      },
+      {
+        "word": "立",
+        "meaning": "stand",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "リツ（リッ）、リュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "た（つ）、-た（つ）、た（ち-）、た（てる）、-た（てる）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "た（て-）、たて-、-た（て）、-だ（て）、-だ（てる）"
+          }
+        ]
+      },
+      {
+        "word": "立つ",
+        "meaning": "to stand",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "た"
+          }
+        ]
+      },
+      {
+        "word": "立食パーティー",
+        "meaning": "buffet party",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "りっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょく"
+          }
+        ]
+      },
+      {
+        "word": "国立大学",
+        "meaning": "national university",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "りつ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "だい"
+          },
+          {
+            "kind": "Kana reading 4",
+            "value": "がく"
+          }
+        ]
+      },
+      {
+        "word": "書",
+        "meaning": "write, book",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ショ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "か（く）、-が（き）、-がき"
+          }
+        ]
+      },
+      {
+        "word": "書く",
+        "meaning": "to write",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "読書",
+        "meaning": "reading books",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "どく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょ"
+          }
+        ]
+      },
+      {
+        "word": "下書き",
+        "meaning": "draft",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "した"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "が"
+          }
+        ]
+      },
+      {
+        "word": "辞書",
+        "meaning": "dictionary",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょ"
+          }
+        ]
+      },
+      {
+        "word": "言",
+        "meaning": "say, word",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ゲン、ゴン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "い（う）、こと"
+          }
+        ]
+      },
+      {
+        "word": "言う",
+        "meaning": "to say",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "い"
+          }
+        ]
+      },
+      {
+        "word": "言語",
+        "meaning": "language",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "げん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ご"
+          }
+        ]
+      },
+      {
+        "word": "伝言",
+        "meaning": "message",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "でん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ごん"
+          }
+        ]
+      },
+      {
+        "word": "飲",
+        "meaning": "drink",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "イン、オン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "の（む）、-の（み）"
+          }
+        ]
+      },
+      {
+        "word": "飲む",
+        "meaning": "to drink",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "の"
+          }
+        ]
+      },
+      {
+        "word": "飲み物",
+        "meaning": "beverage",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "の"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "もの"
+          }
+        ]
+      },
+      {
+        "word": "飲食店",
+        "meaning": "restaurant, eating establishment",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょく"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "てん"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extra",
+    "title": "Extra Practice",
+    "cards": [
+      {
+        "word": "空",
+        "meaning": "sky",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "クウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "そら、あ（く）、あ（き）、あ（ける）、から、す（く）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "す（かす）、むな（しい）"
+          }
+        ]
+      },
+      {
+        "word": "人",
+        "meaning": "person",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジン、ニン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ひと、-り、-と"
+          }
+        ]
+      },
+      {
+        "word": "上",
+        "meaning": "above, on top",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジョウ、ショウ、シャン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "うえ、-うえ、うわ-、かみ、あ（げる）、-あ（げる）"
+          },
+          {
+            "kind": "Kun’yomi 2",
+            "value": "あ（がる）、-あ（がる）、あ（がり）、-あ（がり）"
+          },
+          {
+            "kind": "Kun’yomi 3",
+            "value": "のぼ（る）、のぼ（り）、のぼ（せる）、のぼ（す）"
+          },
+          {
+            "kind": "Kun’yomi 4",
+            "value": "たてまつ（る）"
+          }
+        ]
+      },
+      {
+        "word": "絵",
+        "meaning": "picture, drawing",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "カイ、エ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "None listed"
+          }
+        ]
+      },
+      {
+        "word": "漢字",
+        "meaning": "kanji, Chinese characters",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "かん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じ"
+          }
+        ]
+      },
+      {
+        "word": "見えない",
+        "meaning": "cannot be seen",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "み"
+          }
+        ]
+      },
+      {
+        "word": "二つ",
+        "meaning": "two things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふた"
+          }
+        ]
+      },
+      {
+        "word": "一日",
+        "meaning": "one day",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "にち"
+          }
+        ]
+      },
+      {
+        "word": "読み方",
+        "meaning": "how to read, pronunciation",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かた"
+          }
+        ]
+      },
+      {
+        "word": "手",
+        "meaning": "hand",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シュ、ズ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "て、て-、-て、た-"
+          }
+        ]
+      },
+      {
+        "word": "足",
+        "meaning": "foot, leg",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ソク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あし、た（りる）、た（る）、た（す）"
+          }
+        ]
+      },
+      {
+        "word": "木",
+        "meaning": "tree, wood",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ボク、モク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "き、こ-"
+          }
+        ]
+      },
+      {
+        "word": "中",
+        "meaning": "inside",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "チュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "なか、うち、あた（る）"
+          }
+        ]
+      },
+      {
+        "word": "女の人",
+        "meaning": "woman",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おんな"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ひと"
+          }
+        ]
+      },
+      {
+        "word": "話した",
+        "meaning": "spoke, talked",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はな"
+          }
+        ]
+      },
+      {
+        "word": "形容詞",
+        "meaning": "adjective",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "けい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "し"
+          }
+        ]
+      },
+      {
+        "word": "足つき",
+        "meaning": "with legs or a footed base",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あし"
+          }
+        ]
+      },
+      {
+        "word": "目",
+        "meaning": "eye",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "モク、ボク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "め、-め、ま-"
+          }
+        ]
+      },
+      {
+        "word": "足あと",
+        "meaning": "footprint",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あし"
+          }
+        ]
+      },
+      {
+        "word": "動詞",
+        "meaning": "verb",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "どう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "し"
+          }
+        ]
+      },
+      {
+        "word": "口",
+        "meaning": "mouth",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "コウ、ク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "くち"
+          }
+        ]
+      }
+    ]
+  }
+]
