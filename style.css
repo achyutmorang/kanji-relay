@@ -54,3 +54,14 @@ progress{width:100%;accent-color:#bf3827;margin:8px 0}
 @media(max-width:760px){.home{display:block}.art{min-height:0;padding:20px;margin-bottom:22px;background-position:0 52%;background-image:linear-gradient(90deg,#f4e7c6ee,transparent),url(wave.webp)}h1{font-size:48px;letter-spacing:-2px}.art p{display:none}header{margin-bottom:18px;padding:13px 0}.chap{gap:7px}.choices button{padding:10px;font-size:16px}#stats{padding:10px 0}.word{font-size:min(14vw,76px)}}
 .intro{align-self:center;padding:24px 0}.intro button{width:100%;margin:8px 0}.intro p{margin:16px 0;line-height:1.6}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav button{padding:10px 13px}#navLearn{color:white;background:#b53424}#sync{overflow-wrap:anywhere}
+header{margin-bottom:0;border:0}.identity{display:flex;align-items:center;gap:10px;font-weight:650}.identity img{border-radius:50%}.identity span{max-width:23vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#exit{font-size:14px;padding:8px 12px}
+nav[aria-label]{position:sticky;top:0;z-index:10;background:#f8f4e9;width:min(1050px,92%);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0 10px;border-bottom:1px solid #172b3b26}
+nav[aria-label] button{color:#172b3b;background:transparent;border:0;font-size:15px;padding:13px 0}
+nav[aria-label] button:hover{background:#ede6d8}
+nav[aria-label] button[aria-current=page]{background:#b53424;color:white}
+#sync{display:block;width:min(1050px,92%);margin:10px auto 16px;text-align:right;font-size:13px}
+.banner{padding:24px 30px;border-radius:18px;background:linear-gradient(90deg,#f2e5c9 25%,#f2e5c9ee 46%,transparent 85%),url(wave.webp) right 49%/cover}
+.banner h2{font: bold 38px Georgia;margin-bottom:6px}.banner p{max-width:60%;margin:0}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:22px 0 48px}.workspace h3{margin:0 0 12px}.options,.report{background:#fffcf5;border:1px solid #172b3b20;padding:24px;border-radius:18px;align-self:start;min-width:0}.report{max-width:720px;margin:0 auto 44px}.tabs button{flex:1}.intro{margin-top:24px}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column;gap:14px}.options{width:100%;padding:16px}.banner{padding:16px}.banner h2{font-size:28px}.banner p{font-size:14px;max-width:72%}nav[aria-label] button{font-size:clamp(11px,3.3vw,14px);padding:13px 0}.identity span{display:none}.workspace .chap{padding:6px 10px}.workspace .chap strong{font-size:14px}.workspace .chap small{font-size:12px}.report{padding:16px}}
+.banner+.tabs{margin-top:16px}.workspace>.options:only-child{grid-column:1/-1;width:100%;max-width:550px;margin:auto}

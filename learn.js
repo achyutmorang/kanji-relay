@@ -13,19 +13,20 @@ const study=(()=>{
   const remaining=()=>Math.max(0,limit-Object.values(data).filter(r=>r.first===day(Date.now())).length);
   function controls(){
     const count=cards().filter(due).length;
-    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="learn">Start learning</button></section><h3>Free practice &amp; challenge</h3>';
+    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button></section>';
+  }
+  function settings(){
+    app.innerHTML='<section class="report" id="setup"><h2>Settings</h2><p>Choose how many new words to introduce each day. Due reviews are unlimited.</p><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="saveLimit">Save settings</button><p role="status" id="saved"></p></section>';
+    $('saveLimit').onclick=()=>{
+      const value=$('limit').valueAsNumber;
+      if(!Number.isInteger(value)||value<0||value>145)return $('saved').textContent='Enter a whole number from 0 to 145.';
+      localStorage.setItem(account.key('relay.limit'),value);limit=value;
+      $('saved').textContent='Saved on this device.';
+    };
   }
   function bind(){
-    $('limit').onchange=()=>{
-      if($('limit').value!==''&&$('limit').validity.valid){
-        limit=$('limit').valueAsNumber;
-        localStorage.setItem(account.key('relay.limit'),limit);
-      }
-    };
     $('learn').onclick=()=>{
-      limit=$('limit').valueAsNumber;
-      if(!Number.isInteger(limit)||limit<0||limit>145)return $('error').textContent='Choose a limit from 0 to 145.';
-      try{localStorage.setItem(account.key('relay.limit'),limit);data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
+      try{data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
       deck=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
       if(!deck.length)return $('error').textContent='Select a chapter first.';
       filter=$('path').value;completed=0;next();
@@ -75,6 +76,6 @@ const study=(()=>{
     const attempts=rows.reduce((a,r)=>a+r.card.reps,0),hits=rows.reduce((a,r)=>a+r.hits,0);
     return '<h2>Learning progress</h2>'+line('Due now',all.filter(due).length)+line('Study streak',streak+(streak===1?' day':' days'))+line('Recall accuracy',attempts?Math.round(100*hits/attempts)+'%':'—')+labels.map((l,i)=>line(l,all.filter(c=>(row(c)?.card.state||0)===i).length)).join('')+'<h3>In regular review</h3>'+chapters.map(ch=>line(esc(names[ch.id]||ch.title),ch.cards.filter(c=>row(c)?.card.state===2).length+' / '+ch.cards.length)).join('')+'<h3>Next 7 days</h3>'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return line(d.toLocaleDateString(),rows.filter(r=>day(r.card.due)===day(d)).length)}).join('');
   }
-  return {refresh,controls,bind,dashboard};
+  return {settings,refresh,controls,bind,dashboard};
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline loading unavailable'));

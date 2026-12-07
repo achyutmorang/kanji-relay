@@ -57,12 +57,18 @@ const timed=()=>mode!=='Solo'||state.level==='Expert';
 function home(){
   const joining=mode==='Join';
   const list=chapters.map((ch,i)=>'<button class="chap" data-act="ch'+i+'" aria-pressed="'+selected.has(i)+'"><span lang="ja">'+esc(ch.cards[0].word)+'</span><strong>'+esc(names[ch.id]||ch.title)+'<small>'+esc(ch.id==='extra'?'Bonus':'Chapter '+ch.id)+' · '+ch.cards.length+' cards</small></strong><i>'+(selected.has(i)?'✓':'○')+'</i></button>').join('');
-  app.innerHTML='<div class="home"><section class="art"><div class="tag">漢字の練習</div><h1>Kanji<br>Relay</h1><p>Practice solo or race your friends.</p></section><section><h2>Play a round</h2><div class="tabs row">'+['Solo','Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>'+
-    (mode==='Solo'?'':'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" placeholder="Your name" autocomplete="nickname">')+
-    (joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':
-    '<label>Choose chapters</label>'+list+(mode==='Solo'?study.controls():'')+'<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>')+
-    button(joining?'Join room':mode==='Host'?'Create room':'Start solo round','start','cta')+'<div role="alert" class="alert" id="error"></div></section></div>';
-  if(mode==='Solo')study.bind();
+  const learn=screen==='Learn',battle=screen==='Battle';
+  const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
+  const nickname=$('nickname')?.value||'';
+  const identity=battle?'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" value="'+esc(nickname)+'" placeholder="Your name" autocomplete="nickname">':'';
+  const quiz='<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>';
+  const action=button(joining?'Join room':battle?'Create room':'Start solo round','start','cta');
+  const descriptions={Learn:'Review due cards and learn new words.',Practice:'Quiz yourself without changing your review schedule.',Battle:'Host a match or join your classmates.'};
+  app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
+    (joining?'':'<section><h3>Choose chapters</h3>'+list+'</section>')+
+    '<section class="options">'+identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
+    (learn?study.controls():(joining?'':quiz)+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
+  if(learn){study.bind();return}
   if(!joining){
     const update=()=>{
       const level=$('level').value;
@@ -303,13 +309,13 @@ app.onclick=e=>{
   }
   if(action==='retry'&&state.phase==='end')begin(state.players.host.misses);
 };
-$('stats').onclick=()=>{
+function progressHTML(){
   const list=Object.values(stats);
   const hits=list.reduce((a,v)=>a+v.hits,0),attempts=list.reduce((a,v)=>a+v.tries,0);
-  $('details').innerHTML=study.dashboard()+'<h3>Quiz history</h3>'+line('Cards practiced',list.length)+line('Correct answers',hits+' / '+attempts)+'<p>Saved on this device</p>'+Object.entries(stats).filter(([,v])=>v.missed).map(([word,v])=>line(esc(word),v.hits+' / '+v.tries)).join('');
-  document.querySelector('dialog').showModal();
+  return study.dashboard()+'<h3>Quiz history</h3>'+line('Cards practiced',list.length)+line('Correct answers',hits+' / '+attempts)+'<p>Saved on this device</p>'+Object.entries(stats).filter(([,v])=>v.missed).map(([word,v])=>line(esc(word),v.hits+' / '+v.tries)).join('');
+
 };
-$('close').onclick=()=>document.querySelector('dialog').close();
+
 fetch('chapters.json').then(r=>r.json()).then(data=>{
   chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));
