@@ -67,7 +67,7 @@ function home(){
       const level=$('level').value;
       $('quiz').disabled=level!=='Beginner';
       $('quiz').value=level==='Beginner'?'Mixed':'Reading';
-      $('rules').textContent=({Intermediate:'Type a reading · 200 pts · options cost half',Beginner:'Four choices · 100 pts',Expert:'Type a reading · 300 pts · 10 seconds · no hints'})[level];
+      $('rules').textContent=({Intermediate:mode==='Solo'?'Type a reading · 200 pts · no options':'Type a reading · 200 pts · options cost half',Beginner:'Four choices · 100 pts',Expert:'Type a reading · 300 pts · 10 seconds · no hints'})[level];
     };
     $('level').onchange=update;
     update();
@@ -168,7 +168,7 @@ function begin(review){
 }
 function ask(){
   state.phase='question';state.q=queue[state.index];submitted=false;
-  for(const p of Object.values(state.players))Object.assign(p,{choice:null,hint:false,bonus:0,gain:0,steal:false});
+  for(const p of Object.values(state.players))Object.assign(p,{choice:null,entered:'',hint:false,bonus:0,gain:0,steal:false});
   state.until=Date.now()+seconds()*1000;
   if(timed())timer=setTimeout(reveal,seconds()*1000);
   broadcast();
@@ -183,7 +183,9 @@ function handle(id,msg){
   if(msg.type==='hint'&&state.level==='Intermediate'){p.hint=true;broadcast();return}
   if(msg.type!=='pick'||typeof msg.value!=='string'||msg.value.length>80)return;
   if(typing()&&!p.hint){
-    p.choice=accepted(state.q.card).includes(normalize(msg.value))?state.q.answer:'';
+    const kana=normalize(msg.value);
+    p.choice=accepted(state.q.card).includes(kana)?state.q.answer:'';
+    if(mode==='Solo')p.entered=kana;
   }else{
     if(!state.q.options.includes(msg.value))return;
     p.choice=msg.value;
@@ -240,8 +242,8 @@ function draw(){
     if(typing()&&!mine.hint){
       if(!shown)html+=submitted||mine.choice!==null?'<p>Answer locked in</p>':
         '<form id="response"><input id="typed" aria-label="Reading" placeholder="Hiragana or romaji" maxlength="80" required autocomplete="off" autocapitalize="none" spellcheck="false"><button class="cta">Lock answer</button></form>'+
-        (state.level==='Intermediate'?button('Show options · Half points','hint'):'');
-      else html+='<p class="correct" lang="ja">'+esc(q.answer)+'</p>';
+        (mode==='Solo'?button('Skip and reveal','skip'):state.level==='Intermediate'?button('Show options · Half points','hint'):'');
+      else html+=(mode==='Solo'&&mine.entered&&mine.choice!==q.answer?'<p>Your reading · '+esc(mine.entered)+'</p>':'')+'<p class="correct"  lang="ja">'+esc(q.answer)+'</p>';
     }else html+='<div class="choices">'+q.options.map((v,i)=>'<button data-act="pick'+i+'" '+(shown||submitted||mine.choice!==null?'disabled':'')+' class="'+(shown&&v===q.answer?'correct':v===mine.choice?(shown?'wrong':'picked'):'')+'">'+esc(v)+'</button>').join('')+'</div>';
     if(shown){
       if(mode!=='Solo')html+=scores;
@@ -277,6 +279,7 @@ app.onclick=e=>{
     if(selected.has(idx))selected.delete(idx);else selected.add(idx);
     const b=e.target.closest('button');b.setAttribute('aria-pressed',selected.has(idx));b.querySelector('i').textContent=selected.has(idx)?'✓':'○';return;
   }
+  if(action==='skip'&&mode==='Solo')return sendAnswer('pick','');
   if(action==='hint'){state.players[myId].hint=true;return sendAnswer('hint')}
   if(action==='start')return start();
   if(action==='ready'||action.startsWith('pick')){
