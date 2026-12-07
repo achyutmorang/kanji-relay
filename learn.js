@@ -16,6 +16,12 @@ const study=(()=>{
     return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="learn">Start learning</button></section><h3>Free practice &amp; challenge</h3>';
   }
   function bind(){
+    $('limit').onchange=()=>{
+      if($('limit').value!==''&&$('limit').validity.valid){
+        limit=$('limit').valueAsNumber;
+        localStorage.setItem(account.key('relay.limit'),limit);
+      }
+    };
     $('learn').onclick=()=>{
       limit=$('limit').valueAsNumber;
       if(!Number.isInteger(limit)||limit<0||limit>145)return $('error').textContent='Choose a limit from 0 to 145.';
