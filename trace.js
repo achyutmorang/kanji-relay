@@ -86,46 +86,43 @@ const trace=(()=>{
     const p=state.players[id];
     if(id===t.drawer||p.rank)return;
     if(msg.type==='traceHint'&&!p.hint){
-      const meaning=prompt.meaning.split(',')[0].trim();
-      const masked=meaning.replace(/[a-z]+/gi,word=>word.length>1?word[0]+'＿'.repeat(word.length-1):'＿');
-      p.hint=masked;
+      p.hint=prompt.meaning;
       return broadcast();
     }
     if(msg.type!=='traceGuess'||typeof msg.value!=='string'||msg.value.length>80)return;
-    const guess=normalizeMeaning(msg.value);
+    const guess=normalize(msg.value);
     if(!guess)return;
-    const meanings=prompt.meaning.split(',').map(normalizeMeaning);
-    if(meanings.includes(guess)){
+    const readings=accepted(prompt);
+    if(readings.includes(guess)){
       p.guessResult='correct';
       p.rank=1+Object.values(state.players).filter(p=>p.rank).length;
       const points=100+([25,15,5][p.rank-1]||0);
       p.gain=p.hint?Math.floor(points/2):points;
       if(t.strokes.length===guides[prompt.word].length&&allGuessed())return finish();
     }else{
-      p.guessResult=meanings.some(meaning=>closeGuess(guess,meaning))?'close':'wrong';
+      p.guessResult=readings.some(reading=>closeGuess(guess,reading))?'close':'wrong';
     }
     broadcast();
   }
-  function closeGuess(guess,meaning){
-    // Short words need exact spelling. Longer words allow one or two edits.
-    if(meaning.length<4)return false;
-    const limit=meaning.length>=8?2:1;
-    if(Math.abs(guess.length-meaning.length)>limit)return false;
+  function closeGuess(guess,reading){
+    // Short readings require an exact match.
+    if(!/^[ぁ-ゖー]+$/u.test(guess)||reading.length<3)return false;
+    const limit=reading.length>=6?2:1;
+    if(Math.abs(guess.length-reading.length)>limit)return false;
     const distances=Array.from({length:guess.length+1},(_,i)=>[i]);
-    for(let j=1;j<=meaning.length;j++)distances[0][j]=j;
+    for(let j=1;j<=reading.length;j++)distances[0][j]=j;
     for(let i=1;i<=guess.length;i++){
-      for(let j=1;j<=meaning.length;j++){
+      for(let j=1;j<=reading.length;j++){
         distances[i][j]=Math.min(distances[i-1][j]+1,distances[i][j-1]+1,
-          distances[i-1][j-1]+Number(guess[i-1]!==meaning[j-1]));
-        if(i>1&&j>1&&guess[i-1]===meaning[j-2]&&guess[i-2]===meaning[j-1]){
+          distances[i-1][j-1]+Number(guess[i-1]!==reading[j-1]));
+        if(i>1&&j>1&&guess[i-1]===reading[j-2]&&guess[i-2]===reading[j-1]){
           distances[i][j]=Math.min(distances[i][j],distances[i-2][j-2]+1);
         }
       }
     }
-    return distances[guess.length][meaning.length]<=limit;
+    return distances[guess.length][reading.length]<=limit;
   }
   function allGuessed(){return Object.entries(state.players).every(([key,p])=>key===state.trace.drawer||p.rank)}
-  const normalizeMeaning=s=>s.normalize('NFKC').trim().toLowerCase().replace(/^(a|an|the)\s+/,'').replace(/[.!?]+$/,'').replace(/\s+/g,' ');
   function finish(){
     clearTimeout(timer);
     const t=state.trace;
@@ -183,9 +180,9 @@ const trace=(()=>{
       const clock=shown?'':'<div id="clock" aria-label="Time remaining"></div>';
       let body='';
       if(choosing)body=drawer?'<h2>Choose a kanji</h2><div class="trace-controls">'+t.choices.map((w,i)=>'<button type="button" lang="ja" data-trace-choice="'+i+'">'+esc(w)+'</button>').join('')+'</div>':'<p>'+esc(state.players[t.drawer]?.name||'The drawer')+' is choosing a kanji.</p>';
-      else if(shown)body=t.answer?'<h2 lang="ja">'+ruby(t.answer.card)+'</h2><p>'+esc(t.answer.card.meaning)+'</p><canvas class="trace-board" id="traceCanvas" width="640" height="640" aria-label="Kanji stroke replay"></canvas><button id="replayTrace" type="button">Replay stroke order</button>':'<p>The drawer left before choosing.</p>';
-      else body='<h2>'+ (drawer?'Trace the kanji':'Guess the meaning')+'</h2><canvas class="trace-board '+(drawer?'draw-touch':'')+'" id="traceCanvas" width="640" height="640" aria-label="'+(drawer?'Trace from the red dot along the highlighted stroke':'Accepted strokes appear here')+'"></canvas>'+
-        (drawer?'<p id="traceFeedback" role="status"></p>':'<form id="traceGuess"><input id="guessMeaning" aria-label="English meaning" placeholder="English meaning" maxlength="80" autocomplete="off" required><button class="cta">Guess</button></form><p id="traceFeedback" role="status"></p><button type="button" id="traceHint">Show meaning hint · Half points</button><p id="traceClue" role="status" hidden></p>');
+      else if(shown)body=t.answer?'<h2 lang="ja">'+ruby(t.answer.card)+'</h2><p lang="ja">'+esc(accepted(t.answer.card).join('、'))+'</p><p>'+esc(t.answer.card.meaning)+'</p><canvas class="trace-board" id="traceCanvas" width="640" height="640" aria-label="Kanji stroke replay"></canvas><button id="replayTrace" type="button">Replay stroke order</button>':'<p>The drawer left before choosing.</p>';
+      else body='<h2>'+ (drawer?'Trace the kanji':'Guess the reading')+'</h2><canvas class="trace-board '+(drawer?'draw-touch':'')+'" id="traceCanvas" width="640" height="640" aria-label="'+(drawer?'Trace from the red dot along the highlighted stroke':'Accepted strokes appear here')+'"></canvas>'+
+        (drawer?'<p id="traceFeedback" role="status"></p>':'<form id="traceGuess"><input id="guessReading" aria-label="Kanji reading" placeholder="Kana or romaji" autocapitalize="none" spellcheck="false" maxlength="80" autocomplete="off" required><button class="cta">Guess</button></form><p id="traceFeedback" role="status"></p><button type="button" id="traceHint">Show meaning hint · Half points</button><p id="traceClue" role="status" hidden></p>');
       const result=shown&&state.players[myId].rank?'<p class="trace-correct">Correct · +'+state.players[myId].gain+' points</p>':'';
       app.innerHTML='<section class="panel" id="tracePanel" data-round="'+key+'">'+header+clock+result+body+'<div id="traceScores"></div>'+(shown?(host?button(state.index+1===state.total?'See results':'Next turn','next','cta'):'<p>Waiting for host…</p>'):'')+'<small>Stroke guides by <a href="https://kanjivg.tagaini.net/">KanjiVG</a> · CC BY-SA 3.0</small></section>';
       for(const choice of app.querySelectorAll('[data-trace-choice]'))choice.onclick=()=>send('traceChoose',Number(choice.dataset.traceChoice));
@@ -208,13 +205,13 @@ const trace=(()=>{
       }
       if($('traceGuess'))$('traceGuess').onsubmit=e=>{
         e.preventDefault();e.stopPropagation();
-        const input=$('guessMeaning');
+        const input=$('guessReading');
         if(input.value.trim())send('traceGuess',input.value.trim());
       };
     }
     const feedback=$('traceFeedback'),mine=state.players[myId];
     if(feedback&&!drawer){
-      const input=$('guessMeaning');
+      const input=$('guessReading');
       const hint=$('traceHint'),clue=$('traceClue');
       if(mine.hint){
         clue.textContent='Meaning hint · '+mine.hint;
@@ -225,7 +222,7 @@ const trace=(()=>{
       if(mine.rank){
         feedback.textContent='Correct · +'+mine.gain+' points';
         input.disabled=true; $('traceGuess').querySelector('button').disabled=true;
-      }else if(mine.guessResult)feedback.textContent=mine.guessResult==='close'?'Almost there · Check your spelling':'Wrong · Try another meaning';
+      }else if(mine.guessResult)feedback.textContent=mine.guessResult==='close'?'Almost there · Check your spelling':'Wrong · Try another reading';
     }
     if(state.phase==='traceDraw'&&$('traceCanvas'))$('traceCanvas').updateDrawing?.();
     if(state.phase==='traceDraw'&&!drawer)paint($('traceCanvas'),t.strokes);

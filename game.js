@@ -107,7 +107,7 @@ function home(){
     (joining?'':'<details id="chapterPicker"><summary><span>Chapters</span><small id="chapterCount"></small></summary><div class="chapter-list">'+list+'</div></details>')+
     identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
     (learn?study.controls():(joining?'':battleMode+'<div id="quizOptions">'+quiz+order+battleTimer+'</div>'+
-      (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its English meaning.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':''))+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
+      (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its reading in kana or romaji.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':''))+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
   updateChapterSummary();
   if($('battleMode'))$('battleMode').onchange=()=>{
     const guided=$('battleMode').value==='trace';
@@ -190,7 +190,7 @@ async function start(){
   busy=true;
   if(!host)trace.load().catch(()=>{});
   app.innerHTML='<div class="panel">Connecting to the room…</div>';
-  const prefix='kanji-relay-achyut-v4-';
+  const prefix='kanji-relay-achyut-v5-';
   timeout=setTimeout(()=>fail('Room unavailable. Check the code or try a different network.'),18000);
   peer=new Peer(host?prefix+state.code:undefined);
   peer.on('error',err=>{
