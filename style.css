@@ -96,3 +96,4 @@ header:has(#menuToggle) .identity{margin-left:auto}
   .identity span,.identity img{display:none}
   #exit{padding:8px;font-size:13px}
 }
+#traceFeedback[data-result=correct],.trace-correct{color:#24683b;font-weight:700}#traceFeedback[data-result=close]{color:#825414;font-weight:700}#traceFeedback[data-result=wrong]{color:#a72c1b;font-weight:700}#traceClue{margin:10px auto;overflow-wrap:anywhere}
