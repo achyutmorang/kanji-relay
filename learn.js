@@ -6,14 +6,14 @@ const study=(()=>{
   const key=()=>account.key('relay.study.1');
   const load=()=>JSON.parse(localStorage.getItem(key())||'{}');
   let data={},limit=10,deck=[],filter,completed,current;
-  function refresh(){data=load();limit=Number(localStorage.getItem(account.key('relay.limit'))||10)}
+  function refresh(){data=load();limit=Number(localStorage.getItem(account.key('relay.limit'))||10);heatmap()}
   const row=c=>data[c.word];
   const due=c=>row(c)&&Date.parse(row(c).card.due)<=Date.now();
   const cards=()=>chapters.flatMap(ch=>ch.cards);
   const remaining=()=>Math.max(0,limit-Object.values(data).filter(r=>r.first===day(Date.now())).length);
   function controls(){
     const count=cards().filter(due).length;
-    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button></section>';
+    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button></section><section id="activity"></section>';
   }
   function settings(){
     app.innerHTML='<section class="report" id="setup"><h2>Settings</h2><p>Choose how many new words to introduce each day. Due reviews are unlimited.</p><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="saveLimit">Save settings</button><p role="status" id="saved"></p></section>';
@@ -24,7 +24,46 @@ const study=(()=>{
       $('saved').textContent='Saved on this device.';
     };
   }
+  function heatmap(){
+    const box=$('activity');
+    if(!box)return;
+    const counts=new Map();
+    for(const item of Object.values(data)){
+      for(const date of new Set(item.days||[item.first])){
+        if(!counts.has(date))counts.set(date,[0,0]);
+        counts.get(date)[date===item.first?0:1]++;
+      }
+    }
+    const now=new Date(),start=new Date(now);
+    start.setHours(12,0,0,0);
+    start.setDate(start.getDate()-84-(start.getDay()+6)%7);
+    let cells='',months='',active=0;
+    for(let i=0;i<91;i++){
+      const date=new Date(start);
+      date.setDate(start.getDate()+i);
+      if(day(date)>day(now))break;
+      if(i%7===0&&(i===0||(i>=14&&date.getDate()<=7))){
+        months+='<span style="grid-column:'+(2+i/7)+'">'+date.toLocaleDateString('en',{month:'short'})+'</span>';
+      }
+      const [fresh,review]=counts.get(day(date))||[0,0],total=fresh+review;
+      if(total)active++;
+      const label=date.toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric'})+' · '+fresh+' new · '+review+' reviewed';
+      const level=total>=20?4:total>=10?3:total>=5?2:total?1:0;
+      cells+='<button type="button" class="heat h'+level+'" style="grid-column:'+(2+Math.floor(i/7))+';grid-row:'+(2+i%7)+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(day(date)===day(now))+'"></button>';
+    }
+    box.innerHTML='<div class="bar"><strong>Study activity</strong><small>'+active+' active '+(active===1?'day':'days')+'</small></div><div class="calendar">'+months+'<span style="grid-area:2/1">Mon</span><span style="grid-area:4/1">Wed</span><span style="grid-area:6/1">Fri</span><span style="grid-area:8/1">Sun</span>'+cells+'</div><div id="dayInfo" aria-live="polite"></div><div class="scale">Cards per day '+['0','1–4','5–9','10–19','20+'].map((v,i)=>'<span><i class="h'+i+'"></i>'+v+'</span>').join('')+'</div>';
+    const show=b=>{
+      box.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed','true');
+      $('dayInfo').textContent=b.title;
+    };
+    show(box.querySelector('[aria-pressed=true]'));
+    box.onclick=e=>{if(e.target.matches('.heat'))show(e.target)};
+    box.onfocusin=box.onpointerover=e=>{if(e.target.matches('.heat'))$('dayInfo').textContent=e.target.title};
+    box.onpointerleave=()=>show(box.querySelector('[aria-pressed=true]'));
+  }
   function bind(){
+    heatmap();
     $('learn').onclick=()=>{
       try{data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
       deck=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);

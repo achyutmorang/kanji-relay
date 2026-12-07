@@ -51,6 +51,7 @@ function accepted(card){
     return [root,/^[ァ-ン]/.test(end)?end:root+end];
   }).map(normalize).filter(Boolean))];
 }
+const answerModes={Beginner:'Multiple choice',Intermediate:'Type the reading',Expert:'Type in 10 seconds'};
 const seconds=()=>state.level==='Expert'?10:20;
 const typing=()=>state.level!=='Beginner';
 const timed=()=>mode!=='Solo'||state.level==='Expert';
@@ -61,7 +62,7 @@ function home(){
   const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
   const nickname=$('nickname')?.value||players.name;
   const identity=battle?'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" value="'+esc(nickname)+'" placeholder="Your name" autocomplete="nickname">':'';
-  const quiz='<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>';
+  const quiz='<label for="level">Answer mode</label><select id="level"><option value="Intermediate">Type the reading</option><option value="Beginner">Multiple choice</option><option value="Expert">Type in 10 seconds</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>';
   const action=button(joining?'Join room':battle?'Create room':'Start solo round','start','cta');
   const descriptions={Learn:'Review due cards and learn new words.',Practice:'Quiz yourself without changing your review schedule.',Battle:'Host a match or join your classmates.'};
   app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
@@ -229,7 +230,7 @@ function draw(){
   if(lobby){
     const url=new URL('./',location.href);url.searchParams.set('room',state.code);
     const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
-    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+state.level+' · '+state.quiz+' · '+state.count+' questions · '+seconds()+'s each</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
+    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+answerModes[state.level]+' · '+state.quiz+' · '+state.count+' questions · '+seconds()+'s each</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
     if(host)html+=people.length>1&&people.every(p=>p.ready)?button('Start match','begin','cta'):'<p>Waiting for at least two players to lock in.</p>';
   }else if(state.phase==='end'){
     const winners=people.filter(p=>p.score===people[0].score);
