@@ -9,10 +9,22 @@ let screen='Learn';
 function enter(){
   study.refresh();stats=readStats();
   const user=account.user;
+  document.querySelector('header').insertAdjacentHTML('afterbegin','<button id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span> <span id="menuLabel">Menu</span></button>');
   document.querySelector('header').insertAdjacentHTML('beforeend','<div class="identity"><span>'+esc(user?'Player':'Guest')+'</span><button id="exit">'+(user?'Sign out':'Sign in')+'</button></div>');
   $('exit').onclick=async()=>{sessionStorage.removeItem('relayGuest');await account.logout();location.href='./'};
-  app.insertAdjacentHTML('beforebegin','<nav aria-label="Main">'+sections.map(n=>'<button id="nav'+n+'">'+n+'</button>').join('')+'</nav><small id="sync">'+esc(account.status)+'</small>');
-  for(const name of sections)$('nav'+name).onclick=()=>navigate(name);
+  app.insertAdjacentHTML('beforebegin','<dialog id="sidebar" aria-labelledby="menuTitle"><div class="sidebar-body"><div class="bar"><h2 id="menuTitle">Kanji Relay</h2><button id="menuClose" type="button" autofocus aria-label="Close menu">×</button></div><nav aria-label="Main">'+sections.map(n=>'<button type="button" id="nav'+n+'">'+n+'</button>').join('')+'</nav></div></dialog><small id="sync">'+esc(account.status)+'</small>');
+  const sidebar=$('sidebar'),toggle=$('menuToggle');
+  toggle.onclick=()=>{
+    sidebar.showModal();
+    toggle.setAttribute('aria-expanded','true');
+  };
+  sidebar.onclose=()=>toggle.setAttribute('aria-expanded','false');
+  sidebar.onclick=event=>{if(event.target===sidebar)sidebar.close()};
+  $('menuClose').onclick=()=>sidebar.close();
+  for(const name of sections)$('nav'+name).onclick=()=>{
+    sidebar.close();
+    navigate(name);
+  };
   const initial=location.hash.slice(1);
   navigate(sections.includes(initial)?initial:invite?'Battle':'Learn',true);
   players.init();
@@ -29,6 +41,8 @@ function navigate(name,restore=false){
   }
   clearTimeout(timer);clearTimeout(timeout);state=null;submitted=false;
   screen=name;
+  $('menuLabel').textContent=name;
+  $('menuToggle').setAttribute('aria-label','Open menu · '+name);
   if(!restore)history.pushState(null,'','#'+name);
   else history.replaceState(null,'','#'+name);
   for(const n of sections)$('nav'+n).setAttribute('aria-current',n===name?'page':'false');

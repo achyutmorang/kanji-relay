@@ -55,7 +55,6 @@ progress{width:100%;accent-color:#bf3827;margin:8px 0}
 .intro{align-self:center;padding:24px 0}.intro button{width:100%;margin:8px 0}.intro p{margin:16px 0;line-height:1.6}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav button{padding:10px 13px}#sync{overflow-wrap:anywhere}
 header{margin-bottom:0;border:0}.identity{display:flex;align-items:center;gap:10px;font-weight:650}.identity img{border-radius:50%}.identity span{max-width:23vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#exit{font-size:14px;padding:8px 12px}
-nav[aria-label]{position:sticky;top:0;z-index:10;background:#f8f4e9;width:min(1050px,92%);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0 10px;border-bottom:1px solid #172b3b26}
 nav[aria-label] button{color:#172b3b;background:transparent;border:0;font-size:15px;padding:13px 0}
 nav[aria-label] button:hover{background:#ede6d8}
 nav[aria-label] button[aria-current=page]{background:#b53424;color:white}
@@ -63,15 +62,37 @@ nav[aria-label] button[aria-current=page]{background:#b53424;color:white}
 .banner{padding:24px 30px;border-radius:18px;background:linear-gradient(90deg,#f2e5c9 25%,#f2e5c9ee 46%,transparent 85%),url(wave.webp) right 49%/cover}
 .banner h2{font: bold 38px Georgia;margin-bottom:6px}.banner p{max-width:60%;margin:0}
 .workspace{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:22px 0 48px}.workspace h3{margin:0 0 12px}.options,.report{background:#fffcf5;border:1px solid #172b3b20;padding:24px;border-radius:18px;align-self:start;min-width:0}.report{max-width:720px;margin:0 auto 44px}.tabs button{flex:1}.intro{margin-top:24px}
-@media(max-width:760px){.workspace{display:flex;flex-direction:column;gap:14px}.options{width:100%;padding:16px}.banner{padding:16px}.banner h2{font-size:28px}.banner p{font-size:14px;max-width:72%}nav[aria-label] button{font-size:clamp(11px,3.3vw,14px);padding:13px 0}.identity span{display:none}.workspace .chap{padding:6px 10px}.workspace .chap strong{font-size:14px}.workspace .chap small{font-size:12px}.report{padding:16px}}
+@media(max-width:760px){.workspace{display:flex;flex-direction:column;gap:14px}.options{width:100%;padding:16px}.banner{padding:16px}.banner h2{font-size:28px}.banner p{font-size:14px;max-width:72%}.identity span{display:none}.workspace .chap{padding:6px 10px}.workspace .chap strong{font-size:14px}.workspace .chap small{font-size:12px}.report{padding:16px}}
 .banner+.tabs{margin-top:16px}.workspace>.options:only-child{grid-column:1/-1;width:100%;max-width:550px;margin:auto}
-nav[aria-label]{grid-template-columns:repeat(6,1fr)}
 #playerForm{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid #172b3b30}
 #publicRank{width:auto;vertical-align:middle}#avatar{font-size:24px}
 .rank{display:grid;grid-template-columns:42px 1fr auto;align-items:center;padding:14px 8px;border-bottom:1px solid #172b3b20;overflow-wrap:anywhere}.rank small{display:block}.mine{background:#f5e6d9}#rankingHelp,#leaders{margin:18px 0;font-size:15px}
-@media(max-width:600px){nav[aria-label]{grid-template-columns:repeat(3,1fr)}nav[aria-label] button{padding:8px 0;font-size:14px}.identity span{display:block;max-width:22vw;font-size:12px}.identity{gap:4px}}
+@media(max-width:600px){.identity span{display:block;max-width:22vw;font-size:12px}.identity{gap:4px}}
 #activity{margin-top:20px;text-align:left}.calendar{display:grid;grid-template-columns:30px repeat(13,minmax(0,1fr));grid-template-rows:18px repeat(7,clamp(15px,2vw,22px));gap:4px;margin:12px 0;font-size:11px;color:#506273;align-items:center}.calendar span{grid-row:1;white-space:nowrap}.calendar .heat{padding:0;border:none;border-radius:4px;height:100%;width:100%}.h0{background:#ebe8dd}.h1{background:#f7ceab}.h2{background:#ef9965}.h3{background:#d65b36}.h4{background:#942e23}.calendar .heat:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid #172b3b;outline-offset:1px}.scale,.scale span{display:flex;align-items:center;gap:4px}.scale{flex-wrap:wrap;gap:9px;font-size:11px;color:#506273;margin-top:9px}.scale i{width:11px;height:11px;border-radius:3px}#dayInfo{font-size:14px;font-weight:600}
 @media(max-width:760px){.calendar{gap:3px;grid-template-rows:18px repeat(7,20px)}}
 .practice-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}.practice-tools button{font-size:14px;padding:8px 12px}.practice-tools [aria-pressed=true]{border-color:#b53424;background:#f5e6d9}#practiceStatus{font-size:14px;min-height:1.5em;margin:8px 0}
 .fastest{background:#f5e6d9;border:1px solid #b5342450;border-radius:10px;padding:8px 12px;margin:14px 0;color:#802a1f}
 .trace-board{display:block;width:min(100%, min(54vh,440px));height:auto;aspect-ratio:1;margin:8px auto;background:#fffcf5;border:1px solid #b8ab99;border-radius:14px}.trace-board.draw-touch{touch-action:none;user-select:none}.trace-controls{display:flex;gap:8px;justify-content:center}.trace-controls button{font:600 clamp(32px,12vw,56px) Klee;min-width:70px}.trace-board+h2,#tracePanel h2{margin:8px 0}#traceGuess{display:flex;gap:8px;align-items:center;max-width:440px;margin:auto}#traceGuess input{flex:1;min-width:0}#traceGuess button{width:auto;margin:0}#tracePanel small a{font-size:inherit;letter-spacing:normal}
+header:has(#menuToggle){position:sticky;top:0;z-index:9;background:#f8f4e9;justify-content:flex-start}
+header:has(#menuToggle) .identity{margin-left:auto}
+#menuToggle{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+#sidebar{height:100%;height:100dvh;max-height:none;width:min(320px,90vw);max-width:none;margin:0;padding:0;border-radius:0;box-shadow:4px 0 20px #172b3b26}
+.sidebar-body{padding:20px}
+.sidebar-body h2{margin:0;font-size:22px}
+#menuClose{padding:0;width:44px;height:44px;font-size:26px}
+#sidebar nav{display:flex;flex-direction:column;gap:4px;margin:20px 0}
+#sidebar nav button{text-align:left;padding:13px 16px}
+#chapterPicker{border:1px solid #172b3b45;border-radius:12px;margin-bottom:18px}
+#chapterPicker summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:650}
+#chapterPicker summary::after{content:"⌄";font-size:18px}
+#chapterPicker[open] summary::after{transform:rotate(180deg)}
+#chapterCount{margin-left:auto;font-weight:400;text-align:right}
+.chapter-list{padding:0 12px 8px}
+.workspace{display:block}.workspace>.options:only-child{max-width:650px}
+@media(max-width:540px){
+  header:has(#menuToggle){gap:8px}
+  header:has(#menuToggle) a{font-size:17px;gap:5px}
+  #menuToggle{padding:8px 9px;font-size:13px}
+  .identity span,.identity img{display:none}
+  #exit{padding:8px;font-size:13px}
+}

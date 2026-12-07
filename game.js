@@ -79,10 +79,13 @@ const seconds=()=>state.roundSeconds??(state.level==='Expert'?10:20);
 const modeLabel=()=>mode!=='Solo'&&state.level==='Expert'?'Type without hints':answerModes[state.level];
 const typing=()=>state.level!=='Beginner';
 const timed=()=>mode!=='Solo'||state.level==='Expert';
-function updateMax(){
-  if(!$('maxCards'))return;
+function updateChapterSummary(){
   const total=chapters.reduce((n,ch,i)=>n+(selected.has(i)?ch.cards.length:0),0);
-  $('maxCards').textContent='Max ('+total+')';
+  if($('maxCards'))$('maxCards').textContent='Max ('+total+')';
+  if($('chapterCount')){
+    const namesText=selected.size===chapters.length?'All chapters':selected.size+' selected';
+    $('chapterCount').textContent=namesText+' · '+total+' '+(total===1?'card':'cards');
+  }
 }
 function home(){
   const joining=mode==='Join';
@@ -100,11 +103,12 @@ function home(){
   const action=button(joining?'Join room':battle?'Create room':'Start solo round','start','cta');
   const descriptions={Learn:'Review due cards and learn new words.',Practice:'Quiz yourself without changing your review schedule.',Battle:'Host a match or join your classmates.'};
   app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
-    (joining?'':'<section><h3>Choose chapters</h3>'+list+'</section>')+
-    '<section class="options">'+identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
+    '<section class="options">'+
+    (joining?'':'<details id="chapterPicker"><summary><span>Chapters</span><small id="chapterCount"></small></summary><div class="chapter-list">'+list+'</div></details>')+
+    identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
     (learn?study.controls():(joining?'':battleMode+'<div id="quizOptions">'+quiz+order+battleTimer+'</div>'+
       (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its English meaning.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':''))+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
-  updateMax();
+  updateChapterSummary();
   if($('battleMode'))$('battleMode').onchange=()=>{
     const guided=$('battleMode').value==='trace';
     $('quizOptions').hidden=guided;
@@ -381,7 +385,7 @@ app.onclick=e=>{
   if(action.startsWith('ch')){
     const idx=Number(action.slice(2));
     if(selected.has(idx))selected.delete(idx);else selected.add(idx);
-    updateMax();
+    updateChapterSummary();
     const b=e.target.closest('button');b.setAttribute('aria-pressed',selected.has(idx));b.querySelector('i').textContent=selected.has(idx)?'✓':'○';return;
   }
   if(action==='skip'&&mode==='Solo')return sendAnswer('pick','');
