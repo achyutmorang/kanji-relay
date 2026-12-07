@@ -1,0 +1,17 @@
+const cacheName='kanji-relay-4';
+const files=['./','style.css','klee.ttf','wave.webp','chapters.json','peer.js','qr.js','wanakana.min.js','fsrs.js','learn.js','game.js?v=4'];
+const urls=new Set(files.map(f=>new URL(f,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}))))));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+  const r=e.request;
+  if(r.method!=='GET'||!urls.has(r.url))return;
+  e.respondWith((async()=>{
+    const c=await caches.open(cacheName);
+    try{
+      const response=await fetch(r,{cache:'no-cache'});
+      if(response.ok)await c.put(r,response.clone());
+      return response;
+    }catch{return await c.match(r)||Response.error()}
+  })());
+});

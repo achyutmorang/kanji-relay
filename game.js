@@ -60,8 +60,9 @@ function home(){
   app.innerHTML='<div class="home"><section class="art"><div class="tag">漢字の練習</div><h1>Kanji<br>Relay</h1><p>Practice solo or race your friends.</p></section><section><h2>Play a round</h2><div class="tabs row">'+['Solo','Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>'+
     (mode==='Solo'?'':'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" placeholder="Your name" autocomplete="nickname">')+
     (joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':
-    '<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><label>Choose chapters</label>'+list+'<div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>')+
+    '<label>Choose chapters</label>'+list+(mode==='Solo'?study.controls():'')+'<label for="level">Difficulty</label><select id="level"><option>Intermediate</option><option>Beginner</option><option>Expert</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option></select></div></div>')+
     button(joining?'Join room':mode==='Host'?'Create room':'Start solo round','start','cta')+'<div role="alert" class="alert" id="error"></div></section></div>';
+  if(mode==='Solo')study.bind();
   if(!joining){
     const update=()=>{
       const level=$('level').value;
@@ -305,7 +306,7 @@ app.onclick=e=>{
 $('stats').onclick=()=>{
   const list=Object.values(stats);
   const hits=list.reduce((a,v)=>a+v.hits,0),attempts=list.reduce((a,v)=>a+v.tries,0);
-  $('details').innerHTML='<h2>My progress</h2>'+line('Cards practiced',list.length)+line('Correct answers',hits+' / '+attempts)+'<p>Saved on this device</p>'+Object.entries(stats).filter(([,v])=>v.missed).map(([word,v])=>line(esc(word),v.hits+' / '+v.tries)).join('');
+  $('details').innerHTML=study.dashboard()+'<h3>Quiz history</h3>'+line('Cards practiced',list.length)+line('Correct answers',hits+' / '+attempts)+'<p>Saved on this device</p>'+Object.entries(stats).filter(([,v])=>v.missed).map(([word,v])=>line(esc(word),v.hits+' / '+v.tries)).join('');
   document.querySelector('dialog').showModal();
 };
 $('close').onclick=()=>document.querySelector('dialog').close();

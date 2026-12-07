@@ -1,0 +1,74 @@
+'use strict';
+const study=(()=>{
+  const scheduler=FSRS.fsrs({request_retention:0.9,relearning_steps:['10m']});
+  const labels=['New','Learning','Regular review','Relearning'];
+  const day=d=>new Date(d).toLocaleDateString('sv-SE');
+  const key='relay.study.1';
+  const load=()=>JSON.parse(localStorage.getItem(key)||'{}');
+  let data={},limit=10,deck=[],filter,completed,current;
+  try{data=load();limit=Number(localStorage.getItem('relay.limit')||10)}catch{}
+  const row=c=>data[c.word];
+  const due=c=>row(c)&&Date.parse(row(c).card.due)<=Date.now();
+  const cards=()=>chapters.flatMap(ch=>ch.cards);
+  const remaining=()=>Math.max(0,limit-Object.values(data).filter(r=>r.first===day(Date.now())).length);
+  function controls(){
+    const count=cards().filter(due).length;
+    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="learn">Start learning</button></section><h3>Free practice &amp; challenge</h3>';
+  }
+  function bind(){
+    $('learn').onclick=()=>{
+      limit=$('limit').valueAsNumber;
+      if(!Number.isInteger(limit)||limit<0||limit>145)return $('error').textContent='Choose a limit from 0 to 145.';
+      try{localStorage.setItem('relay.limit',limit);data=load()}catch{return $('error').textContent='Enable browser storage to save learning progress.'}
+      deck=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
+      if(!deck.length)return $('error').textContent='Select a chapter first.';
+      filter=$('path').value;completed=0;next();
+    };
+  }
+  function next(){
+    const reviews=deck.filter(c=>due(c)&&(filter!=='again'||row(c).card.state===3)).sort((a,b)=>Date.parse(row(a).card.due)-Date.parse(row(b).card.due));
+    current=filter==='new'?null:reviews[0];
+    if(!current&&['all','new'].includes(filter)&&remaining())current=deck.find(c=>!row(c));
+    const panel=html=>{app.innerHTML='<section class="panel"><div class="tag">Learning · '+completed+' reviewed</div>'+html+'<p><button id="leave">Back to chapters</button></p></section>';$('leave').onclick=home};
+    if(!current){
+      const upcoming=deck.filter(c=>row(c)&&(filter!=='again'||row(c).card.state===3)).map(c=>Date.parse(row(c).card.due)).sort((a,b)=>a-b);
+      panel('<h2>All caught up</h2><p>'+(filter==='new'?'No more new cards for this selection today.':upcoming.length?'Next review · '+new Date(upcoming[0]).toLocaleString():'No reviews due for this selection.')+'</p><button id="refresh">Check again</button>');
+      $('refresh').onclick=next;return;
+    }
+    const card=current,prior=row(card);
+    panel('<p>'+labels[prior?.card.state||0]+'</p><div class="word" lang="ja">'+esc(card.word)+'</div><form id="recall"><input id="reading" aria-label="Reading" autocomplete="off" autocapitalize="none" placeholder="Hiragana or romaji" maxlength="80" required><button class="cta">Check reading</button></form><button id="forget">Skip and reveal</button>');
+    $('reading').focus();
+    $('recall').onsubmit=e=>{e.preventDefault();if($('reading').value.trim())grade(normalize($('reading').value))};
+    $('forget').onclick=()=>grade('');
+    function grade(input){
+      const good=accepted(card).includes(input),now=new Date();
+      const base=prior?{...prior.card,due:new Date(prior.card.due),last_review:new Date(prior.card.last_review)}:FSRS.createEmptyCard(now);
+      function save(ok,expected=prior){
+        const result=scheduler.next(base,now,ok?FSRS.Rating.Good:FSRS.Rating.Again).card;
+        const entry={card:result,first:prior?.first||day(now),hits:(prior?.hits||0)+Number(ok),days:[...new Set([...(prior?.days||[]),day(now)])]};
+        try{
+          const latest=load();
+          if(JSON.stringify(latest[card.word])!==JSON.stringify(expected))throw Error('changed');
+          latest[card.word]=entry;
+          localStorage.setItem(key,JSON.stringify(latest));data=load();
+        }catch{panel('<p>Could not save. Check storage or reload if another tab reviewed this word.</p>');return}
+        panel('<p>'+(ok?'Good':'Again')+' · '+labels[result.state]+'</p><div class="word" lang="ja">'+ruby(card)+'</div><p>'+esc(card.meaning)+'</p>'+card.readings.filter(r=>!r.kind.startsWith('Kana')).map(r=>'<small>'+esc(r.kind.replace(/ \d+$/,''))+' '+esc(r.value)+'</small>').join('')+(input?'<p>Your reading · '+esc(input)+'</p>':'')+'<p>Next review · '+result.due.toLocaleString()+'</p><button class="cta" id="advance">Continue</button><button id="override">Change to '+(ok?'Again':'Good')+'</button>');
+        $('advance').onclick=()=>{completed++;next()};
+        $('override').onclick=()=>{
+          save(!ok,data[card.word]);
+        };
+      }
+      save(good);
+    }
+  }
+  function dashboard(){
+    const all=cards(),rows=Object.values(data),days=new Set(rows.flatMap(r=>r.days));
+    const date=new Date();let streak=0;
+    if(!days.has(day(date)))date.setDate(date.getDate()-1);
+    while(days.has(day(date))){streak++;date.setDate(date.getDate()-1)}
+    const attempts=rows.reduce((a,r)=>a+r.card.reps,0),hits=rows.reduce((a,r)=>a+r.hits,0);
+    return '<h2>Learning progress</h2>'+line('Due now',all.filter(due).length)+line('Study streak',streak+(streak===1?' day':' days'))+line('Recall accuracy',attempts?Math.round(100*hits/attempts)+'%':'—')+labels.map((l,i)=>line(l,all.filter(c=>(row(c)?.card.state||0)===i).length)).join('')+'<h3>In regular review</h3>'+chapters.map(ch=>line(esc(names[ch.id]||ch.title),ch.cards.filter(c=>row(c)?.card.state===2).length+' / '+ch.cards.length)).join('')+'<h3>Next 7 days</h3>'+Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return line(d.toLocaleDateString(),rows.filter(r=>day(r.card.due)===day(d)).length)}).join('');
+  }
+  return {controls,bind,dashboard};
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline loading unavailable'));
