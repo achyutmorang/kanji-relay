@@ -1,9 +1,6 @@
 'use strict';
 
 const {createHash}=require('node:crypto');
-const {readFile}=require('node:fs/promises');
-const {homedir}=require('node:os');
-const path=require('node:path');
 const {names,studyGlyphs}=require('../card-readings.js');
 const chapters=require('../chapters.json');
 
@@ -11,7 +8,6 @@ const parent='JAPANESE MASTER';
 const root=parent+'::Kanji Relay';
 const model='Kanji Relay Flashcard';
 const tag='kanji_relay_managed';
-const glyphDir=process.env.KANJI_RELAY_GLYPHS||path.join(homedir(),'Library','Application Support','Kanji Relay','anki-glyphs');
 const fields=['Relay ID','Kanji','Front glyphs','Back glyphs','English meaning'];
 
 const template={
@@ -34,19 +30,18 @@ const css=`
   padding: clamp(2.25rem, 9vw, 3rem) .25rem 1rem;
 }
 .relay-word {
-  font: 700 clamp(2.3rem, 12.5vw, 5rem)/1.25 "YuKyokasho Yoko", "Hiragino Sans", sans-serif;
+  font: 400 clamp(2.375rem, 11vw, 3rem)/1.3 Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   overflow-wrap: anywhere;
+  text-align: center;
 }
-.relay-character { position: relative; display: inline-block; vertical-align: bottom; }
-.relay-glyph { display: block; width: 100%; max-width: none; height: 1.25em; max-height: none; margin: 0; }
-.nightMode .relay-glyph, .night_mode .relay-glyph { filter: invert(1); }
+.relay-character { position: relative; display: inline-block; vertical-align: baseline; }
 .relay-furigana {
   position: absolute;
   bottom: calc(100% + 2px);
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  font: 700 clamp(.95rem, 3.8vw, 1.4rem)/1.2 "YuKyokasho Yoko", "Hiragino Sans", sans-serif;
+  font: 700 clamp(.95rem, 3.8vw, 1.4rem)/1.2 Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   -webkit-text-stroke: .2px currentColor;
 }
 .relay-meaning {
@@ -75,18 +70,11 @@ function lessonDeck(chapter){
   return root+'::L'+number+'-'+(names[chapter.id]||chapter.title);
 }
 
-function noteFor(chapter,card,assets){
+function noteFor(chapter,card){
   const id='KR-'+createHash('sha256').update(JSON.stringify([chapter.id,card.word])).digest('hex').slice(0,24);
   const glyphs=studyGlyphs(card);
-  const render=annotate=>glyphs.map(part=>{
-    const image=assets[part.glyph];
-    if(!image||!/^kr-yukyokasho-[0-9a-f]{20}\.png$/.test(image.filename)||
-      !Number.isFinite(image.widthEm)||image.widthEm<=0)throw new Error('Missing or invalid rendered glyph: '+part.glyph);
-    const alt=escapeHtml(part.glyph);
-    return '<span class="relay-character" style="width:'+image.widthEm+'em">'+
-      '<img class="relay-glyph" src="'+image.filename+'" alt="'+alt+'">'+
-      (annotate&&part.reading?'<span class="relay-furigana">'+escapeHtml(part.reading)+'</span>':'')+'</span>';
-  }).join('');
+  const render=annotate=>glyphs.map(part=>'<span class="relay-character">'+escapeHtml(part.glyph)+
+    (annotate&&part.reading?'<span class="relay-furigana">'+escapeHtml(part.reading)+'</span>':'')+'</span>').join('');
   return {
     deckName:lessonDeck(chapter),modelName:model,tags:[tag],
     fields:{
@@ -99,9 +87,7 @@ function noteFor(chapter,card,assets){
 async function sync(dryRun,applyStyle){
   const deckNames=await anki('deckNames');
   if(!deckNames.includes(parent))throw new Error('Open the Anki profile that contains '+parent+'.');
-  const {font,glyphs}=JSON.parse(await readFile(path.join(glyphDir,'manifest.json'),'utf8'));
-  if(font!=='YuKyo_Yoko-Bold')throw new Error('Render the Anki assets with the YuKyokasho Yoko Bold font first.');
-  const notes=chapters.flatMap(chapter=>chapter.cards.map(card=>noteFor(chapter,card,glyphs)));
+  const notes=chapters.flatMap(chapter=>chapter.cards.map(card=>noteFor(chapter,card)));
   const keys=new Set(notes.map(note=>note.fields['Relay ID']));
   if(keys.size!==notes.length)throw new Error('Duplicate lesson and word combinations in chapters.json.');
   const noteTypes=await anki('modelNames');
@@ -128,15 +114,6 @@ async function sync(dryRun,applyStyle){
   console.log(JSON.stringify({dryRun,add:additions.length,update:changes.length,unchanged,decks:totals},null,2));
   if(dryRun)return;
 
-  const referencedFiles=new Set(notes.flatMap(note=>
-    [...note.fields['Front glyphs'].matchAll(/src="(kr-yukyokasho-[0-9a-f]{20}\.png)"/g)].map(match=>match[1])));
-  const existingFiles=new Set(await anki('getMediaFilesNames',{pattern:'kr-yukyokasho-*.png'}));
-  for(const filename of referencedFiles){
-    if(existingFiles.has(filename))continue;
-    const data=await readFile(path.join(glyphDir,filename));
-    if(!filename.includes(createHash('sha256').update(data).digest('hex').slice(0,20)))throw new Error('Rendered media checksum mismatch: '+filename);
-    await anki('storeMediaFile',{filename,data:data.toString('base64')});
-  }
   if(!hasModel){
     await anki('createModel',{modelName:model,inOrderFields:fields,css,isCloze:false,cardTemplates:[template]});
   }
