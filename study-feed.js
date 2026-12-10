@@ -1,15 +1,5 @@
 'use strict';
 
-function studyGlyphs(card){
-  const readings=card.readings.filter(entry=>entry.kind.startsWith('Kana')).map(entry=>entry.value);
-  if(!readings.length)return [{glyph:card.word,reading:displayReadings(card).join('、')}];
-  if(card.word==='大人')return [{glyph:card.word,reading:'おとな'}];
-  return [...card.word].map(glyph=>({
-    glyph,
-    reading:/\p{Script=Han}/u.test(glyph)?readings.shift():''
-  }));
-}
-
 function studyCharacter(part,annotate){
   const character=document.createElement('span');
   character.className='study-character';
