@@ -181,7 +181,7 @@ const studyFeed={
       feedback.textContent='Cards shuffled';
       onShuffle?.();
     };
-    let usedNativeFullscreen=false;
+    let requestedNativeFullscreen=false;
     function setFullscreen(enabled){
       container.classList.toggle('study-immersive',enabled);
       const label=enabled?'Exit fullscreen':'Fullscreen';
@@ -190,23 +190,29 @@ const studyFeed={
       fullscreenButton.setAttribute('aria-pressed',String(enabled));
       fullscreenButton.title=label;
     }
-    function exitFullscreen(){
+    async function exitFullscreen(){
+      if(document.fullscreenElement===container){
+        try{await document.exitFullscreen()}catch{return}
+      }
       setFullscreen(false);
-      if(document.fullscreenElement===container)document.exitFullscreen?.().catch(()=>{});
     }
     fullscreenButton.onclick=()=>{
       if(container.classList.contains('study-immersive'))return exitFullscreen();
       setFullscreen(true);
-      // The viewport layout stays available on browsers without the Fullscreen API.
-      if(document.fullscreenEnabled&&container.requestFullscreen)container.requestFullscreen()?.catch(()=>{});
-    };
-    container.onfullscreenchange=()=>{
-      if(document.fullscreenElement===container)usedNativeFullscreen=true;
-      else if(usedNativeFullscreen){
-        usedNativeFullscreen=false;
-        setFullscreen(false);
+      // The viewport layout stays available if native fullscreen is unavailable.
+      if(document.fullscreenEnabled&&container.requestFullscreen){
+        requestedNativeFullscreen=true;
+        container.requestFullscreen().then(()=>{
+          if(!container.classList.contains('study-immersive')&&document.fullscreenElement===container)return document.exitFullscreen();
+        }).catch(()=>{requestedNativeFullscreen=false});
       }
     };
+    container.addEventListener('fullscreenchange',()=>{
+      if(requestedNativeFullscreen&&document.fullscreenElement!==container){
+        requestedNativeFullscreen=false;
+        setFullscreen(false);
+      }
+    });
     container.onkeydown=event=>{
       if(event.key==='Escape'&&container.classList.contains('study-immersive'))return exitFullscreen();
       if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;

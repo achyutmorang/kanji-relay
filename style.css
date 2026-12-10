@@ -165,21 +165,22 @@ body:has(.study-feed) #sync{display:none}
 @media(max-width:390px){.study-navigation{gap:7px}}
 
 
-body:has(.study-immersive){overflow:hidden;overscroll-behavior:none}
+html:has(.study-immersive),body:has(.study-immersive){overflow:hidden;overscroll-behavior:none;background:#fff}
+:is(#babaStudy,#practiceStudy):fullscreen::backdrop{background:#fff}
 body:has(.study-immersive)>header{visibility:hidden}
-:is(#babaStudy,#practiceStudy).study-immersive{position:fixed;inset:0;z-index:30;width:100%;max-width:none;height:100dvh;margin:0;padding:0;background:#263747;overflow:hidden}
+:is(#babaStudy,#practiceStudy).study-immersive{position:fixed;inset:0;z-index:30;width:100%;max-width:none;height:100dvh;margin:0;padding:0;background:#fff;overflow:hidden}
 .study-immersive>h2,.study-immersive>p{display:none}
 .study-immersive .study-feed{position:absolute;inset:0;margin:0;touch-action:none}
 .study-immersive .study-stack{width:100%;height:100%;margin:0}
-.study-immersive .study-face,.study-immersive .study-under-card{margin:6px;border:2px solid #657989;border-radius:18px;box-shadow:0 6px 20px #07141f70;padding:20px 16px max(84px,env(safe-area-inset-bottom))}
-.study-immersive .study-face{background:#fffaf0}
-.study-immersive .study-under-card{background:#eaf0f3;border-color:#9aadb9}
-.study-immersive .study-back{background:#f5e6d9}
-.study-immersive .study-navigation{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:5px;padding:5px;border-radius:12px;background:#fffaf0ee;border:1px solid #172b3b25}
-.study-immersive .study-navigation button{width:38px;height:38px}
+.study-immersive .study-face,.study-immersive .study-under-card{margin:10px;border:1px solid #b7c0c9;border-radius:20px;box-shadow:0 4px 14px #172b3b1c;padding:20px 16px max(130px,env(safe-area-inset-bottom));background:#fff}
+.study-immersive .study-under-card{border-color:#cbd1d8;box-shadow:none}
+.study-immersive .study-navigation{position:absolute;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);gap:5px;padding:5px;border-radius:14px;background:#fff;border:1px solid #d5dbe0;box-shadow:0 3px 12px #172b3b14}
+.study-immersive .study-navigation button{width:38px;height:38px;border-color:transparent}
+.study-immersive .study-navigation button:hover{background:#f3f4f5}
 .study-immersive .study-navigation [data-study-shuffle]{width:auto;padding:0 8px}
-.study-immersive .study-feedback{position:absolute;z-index:3;right:14px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 52px);background:#fffaf0;padding:3px 7px;border-radius:5px}
-.study-immersive>footer{position:absolute;z-index:4;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));padding:6px;max-width:calc(100% - 20px);border:0;border-radius:10px;background:#fffaf0ee}
+.study-immersive .study-navigation [data-study-star][aria-pressed=true]{border-color:#ae823f}
+.study-immersive .study-feedback{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 108px);background:#fff;padding:3px 7px;border-radius:5px}
+.study-immersive>footer{position:absolute;z-index:4;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:5px;border:0;border-radius:10px;background:#fff}
 .study-immersive>footer[hidden]{display:none}
 .study-immersive #babaStudySeats{display:none}
 .study-immersive .baba-study-actions button,.study-immersive .practice-study-actions button{padding:7px 10px;font-size:13px}
