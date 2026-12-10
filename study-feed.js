@@ -1,5 +1,28 @@
 'use strict';
 
+function studyGlyphs(card){
+  const readings=card.readings.filter(entry=>entry.kind.startsWith('Kana')).map(entry=>entry.value);
+  if(!readings.length)return [{glyph:card.word,reading:displayReadings(card).join('、')}];
+  if(card.word==='大人')return [{glyph:card.word,reading:'おとな'}];
+  return [...card.word].map(glyph=>({
+    glyph,
+    reading:/\p{Script=Han}/u.test(glyph)?readings.shift():''
+  }));
+}
+
+function studyCharacter(part,annotate){
+  const character=document.createElement('span');
+  character.className='study-character';
+  character.textContent=part.glyph;
+  if(annotate&&part.reading){
+    const reading=document.createElement('span');
+    reading.className='study-furigana';
+    reading.textContent=part.reading;
+    character.append(reading);
+  }
+  return character;
+}
+
 const studyFeed={
   markup({showStar=false,showBack=false}={}){
     return '<div class="study-feed"><div class="study-toolbar">'+
@@ -70,11 +93,9 @@ const studyFeed={
       void faces.offsetWidth;
       faces.classList.remove('study-reset');
       const current=deck[index];
-      const annotated=reading(current)?ruby(current):
-        '<ruby>'+esc(current.word)+'<rt>'+esc(displayReadings(current).join('、'))+'</rt></ruby>';
-      backGlyphs.innerHTML=annotated;
-      frontGlyphs.innerHTML=annotated;
-      for(const annotation of frontGlyphs.querySelectorAll('rt'))annotation.remove();
+      const parts=studyGlyphs(current);
+      frontGlyphs.replaceChildren(...parts.map(part=>studyCharacter(part,false)));
+      backGlyphs.replaceChildren(...parts.map(part=>studyCharacter(part,true)));
       meaning.textContent=current.meaning;
       counter.textContent=(index+1)+' / '+deck.length;
       previous.disabled=index===0;
