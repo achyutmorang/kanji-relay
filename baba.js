@@ -2,7 +2,7 @@
 
 const baba=(()=>{
   let excluded=new Set(), match, selectedCardIds=[];
-  let handVersion='';
+  let handVersion='', revealedKey='', revealStarted=0, pairAttempt=null;
   const keyOf=card=>JSON.stringify([card.word,card.meaning]);
 
   function selectedDeck(){
@@ -39,6 +39,8 @@ const baba=(()=>{
     $('babaNone').onclick=()=>selectAll(false);
     updateCount();
   }
+
+  const kanjiFace=card=>'<span lang="ja" class="baba-kanji">'+esc(card.word)+'</span>';
 
   function wordFace(card){
     if(reading(card))return '<span lang="ja" class="baba-kanji">'+ruby(card)+'</span>';
@@ -203,6 +205,23 @@ const baba=(()=>{
     return '<div class="baba-pair">'+wordFace(card)+'<span>'+esc(card.meaning)+'</span></div>';
   }
 
+  function tableReveal(view){
+    const b=view.baba;
+    const card=b.played.at(-1);
+    if(!card)return '';
+    const key=view.game+'/'+b.matched;
+    if(revealedKey!==key){
+      revealedKey=key;
+      revealStarted=performance.now();
+    }
+    const elapsed=Math.min(1300,Math.round(performance.now()-revealStarted));
+    return '<section class="baba-table" id="babaTable" style="--reveal-offset:-'+elapsed+'ms">'+
+      '<p class="baba-match-label">✓ Pair matched <small>'+b.matched+' / '+b.total+'</small></p>'+
+      '<div class="baba-match-faces"><div class="baba-match-card baba-match-word">'+kanjiFace(card)+'</div>'+
+      '<div class="baba-match-card baba-match-meaning">'+esc(card.meaning)+'</div></div>'+
+      '<p class="baba-match-reading" lang="ja">'+esc(accepted(card).join('、'))+'</p></section>';
+  }
+
   function drawStudy(view){
     const b=view.baba;
     if($('babaStudy')?.dataset.game!==String(view.game)){
@@ -250,6 +269,7 @@ const baba=(()=>{
     if(view.phase==='babaStudy')return drawStudy(view);
     if(view.phase==='babaEnd'){
       html+=b.last?'<p><strong>'+esc(b.first||'Everyone')+'</strong> emptied their hand first.</p><p>Hell Card holder · <strong>'+esc(b.last)+'</strong></p>':'<p>'+esc(b.error)+'</p>';
+      html+=tableReveal(view);
       if(b.played.length)html+='<details><summary>Review matched pairs</summary>'+b.played.map(sharedPair).join('')+'</details>';
       if(host)html+='<button id="babaRematch" class="cta">Back to room</button>';
     }else{
@@ -262,11 +282,11 @@ const baba=(()=>{
       if(b.first)html+='<p>First out · '+esc(b.first)+'</p>';
       html+='<p role="status">'+(playing?'Your turn · Play a pair':drawing?'Your turn · Draw from '+esc(name(b.turn)):
         b.recipient?esc(name(b.recipient))+' is drawing from '+esc(name(b.turn)):esc(name(b.turn))+' is matching cards')+'</p>';
-      if(b.played.length)html+='<div class="baba-table"><small>On the table · '+b.matched+' / '+b.total+' pairs</small>'+sharedPair(b.played[0])+'</div>';
+      html+=tableReveal(view);
       if(drawing)html+='<div class="baba-backs">'+Array.from({length:b.backs},(_,i)=>'<button type="button" data-baba-slot="'+i+'" aria-label="Draw card '+(i+1)+'">裏</button>').join('')+'</div>';
       if(b.hand.length){
         const tiles=kind=>b.hand.filter(c=>c.kind===kind).map(c=>{
-          const face=kind==='word'?wordFace(c.card):kind==='meaning'?esc(c.meaning):'<strong>Hell Card</strong>';
+          const face=kind==='word'?kanjiFace(c.card):kind==='meaning'?esc(c.meaning):'<strong>Hell Card</strong>';
           if(!playing||kind==='hell')return '<div class="baba-tile">'+face+'</div>';
           return '<button type="button" class="baba-tile" data-baba-card="'+c.id+'" aria-pressed="'+selectedCardIds.includes(c.id)+'">'+face+'</button>';
         }).join('');
@@ -279,6 +299,10 @@ const baba=(()=>{
       }else html+='<p>You’re out. Watch for the Hell Card reveal.</p>';
     }
     app.innerHTML='<section class="panel" id="babaPanel">'+html+'</section>';
+    if(pairAttempt&&pairAttempt.game===view.game&&b.matched>pairAttempt.matched){
+      pairAttempt=null;
+      $('babaTable')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }else if(b.error===myId)pairAttempt=null;
     if($('babaRematch'))$('babaRematch').onclick=()=>{
       for(const p of Object.values(state.players))p.ready=false;
       match=null;
@@ -300,7 +324,10 @@ const baba=(()=>{
       $('babaPair').disabled=selectedCardIds.length!==2;
       $('babaPairError').textContent='';
     };
-    if($('babaPair'))$('babaPair').onclick=()=>send('babaPair',{version:b.version,ids:selectedCardIds});
+    if($('babaPair'))$('babaPair').onclick=()=>{
+      pairAttempt={game:view.game,matched:b.matched};
+      send('babaPair',{version:b.version,ids:selectedCardIds});
+    };
   }
 
   return {deck,updatePicker,begin,handle,disconnect,viewFor,draw};

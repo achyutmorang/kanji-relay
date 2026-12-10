@@ -138,3 +138,14 @@ header:has(#menuToggle) .identity{margin-left:auto}
 .baba-study-actions{display:flex;justify-content:center;gap:8px}
 .baba-study-actions .cta{width:auto;margin:0;padding:12px 17px}
 @media(prefers-reduced-motion:reduce){.study-card-inner{transition:none}}
+.baba-table{scroll-margin-top:80px;margin:16px auto;padding:13px;border:1px solid #bca371;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#fff9df,#f4e6c9);max-width:460px}
+.baba-match-label{font-weight:750;color:#356140;margin:0 0 8px}
+.baba-match-label small{margin-left:8px;color:#64553c}
+.baba-match-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:320px;margin:auto}
+.baba-match-card{min-height:72px;display:grid;place-content:center;border:1px solid #bca371;border-radius:10px;background:#fffaf0;padding:8px;box-shadow:0 3px 7px #6a462826;overflow-wrap:anywhere;animation:baba-match-in .55s cubic-bezier(.24,.8,.3,1.2) var(--reveal-offset) both}
+.baba-match-word{--slide:-28px;--tilt:-8deg}
+.baba-match-meaning{--slide:28px;--tilt:8deg;font-weight:700}
+.baba-match-reading{font:600 1.18em/1.45 Klee,serif;color:#8b3025;margin:10px 0 0;animation:baba-reading-in 1.2s ease-out var(--reveal-offset) both}
+@keyframes baba-match-in{from{transform:translateX(var(--slide)) rotate(var(--tilt));opacity:0}75%{transform:translateX(0) scale(1.04)}to{transform:none;opacity:1}}
+@keyframes baba-reading-in{0%,42%{transform:translateY(6px);opacity:0}70%{transform:translateY(-2px);opacity:1}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.baba-match-card,.baba-match-reading{animation:none}}
