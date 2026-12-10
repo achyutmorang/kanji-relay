@@ -49,7 +49,7 @@ const baba=(()=>{
     state.game++;
     state.phase='babaStudy';
     match={
-      cards:pool.slice(), seats:Object.keys(state.players), ready:new Set(), studyIndex:0,
+      cards:pool.slice(), seats:Object.keys(state.players), ready:new Set(),
       hands:new Map(), turn:null, offer:[], version:0, first:null, last:null, played:[], error:null
     };
     broadcast();
@@ -57,7 +57,7 @@ const baba=(()=>{
 
   function viewFor(id){
     if(!match||state.phase==='lobby')return state;
-    const {cards,studyIndex,ready,hands,turn,offer,version,first,last,played,error}=match;
+    const {cards,ready,hands,turn,offer,version,first,last,played,error}=match;
     const study=state.phase==='babaStudy';
     const active=state.phase==='babaPlay';
     const recipient=active&&offer.length?nextSeat(turn):null;
@@ -66,7 +66,7 @@ const baba=(()=>{
     }));
     return {
       variant:'baba',phase:state.phase,game:state.game,
-      baba:{studyIndex,total:cards.length,studyCard:study?cards[studyIndex]:null,seats,hand:active?(hands.get(id)||[]):[],
+      baba:{total:cards.length,studyCards:study?cards:[],seats,hand:active?(hands.get(id)||[]):[],
         turn,recipient,backs:id===recipient?offer.length:0,version,first,last,error:active?(error===id?id:null):error,
         played:active?played.slice(-1):played,matched:played.length}
     };
@@ -123,19 +123,15 @@ const baba=(()=>{
     broadcast();
   }
 
-  function studyReady(){
-    if(!match.seats.every(id=>match.ready.has(id)))return broadcast();
-    match.studyIndex++;
-    match.ready.clear();
-    if(match.studyIndex===match.cards.length)return deal();
-    broadcast();
-  }
-
   function handle(id,msg){
     if(!match||msg.game!==state.game||!match.seats.includes(id))return;
-    if(state.phase==='babaStudy'&&msg.type==='babaReady'&&msg.index===match.studyIndex){
-      match.ready.add(id);
-      return studyReady();
+    if(state.phase==='babaStudy'){
+      if(msg.type==='babaReady'&&typeof msg.ready==='boolean'){
+        if(msg.ready)match.ready.add(id);else match.ready.delete(id);
+        return broadcast();
+      }
+      if(msg.type==='babaStart'&&id==='host'&&match.seats.every(seat=>match.ready.has(seat)))deal();
+      return;
     }
     if(state.phase!=='babaPlay'||msg.version!==match.version)return;
     if(msg.type==='babaPair'&&id===match.turn&&match.offer.length===0){
@@ -177,7 +173,7 @@ const baba=(()=>{
     if(state.phase==='babaStudy'){
       match.seats=people;
       match.ready.delete(id);
-      return studyReady();
+      return broadcast();
     }
     const next=nextSeat(id), cards=liveHand(id);
     const recipients=people.filter(seat=>liveHand(seat).length);
@@ -198,16 +194,52 @@ const baba=(()=>{
     return '<div class="baba-pair">'+wordFace(card)+'<span>'+esc(card.meaning)+'</span></div>';
   }
 
+  function drawStudy(view){
+    const b=view.baba;
+    if($('babaStudy')?.dataset.game!==String(view.game)){
+      const cards=b.studyCards.map(card=>{
+        const pronunciation=accepted(card).join('、');
+        return '<button type="button" class="study-card" aria-pressed="false">'+
+          '<span class="study-card-inner">'+
+          '<span class="study-face study-front"><span lang="ja">'+esc(card.word)+'</span></span>'+
+          '<span class="study-face study-back" aria-hidden="true"><span class="study-reading" lang="ja">'+esc(pronunciation)+'</span>'+
+          '<span class="study-meaning">'+esc(card.meaning)+'</span></span></span></button>';
+      }).join('');
+      app.innerHTML='<section class="panel" id="babaStudy" data-game="'+view.game+'">'+
+        '<h2>Baba Nuki · Study lobby</h2><p>Tap a card to see the reading and meaning. Take as much time as you need.</p>'+
+        '<div class="baba-study-grid">'+cards+'</div>'+
+        '<footer class="baba-study-footer"><p id="babaReadyCount" role="status"></p><ul class="baba-seats" id="babaStudySeats"></ul>'+
+        '<div class="baba-study-actions"><button id="babaReady" type="button"></button>'+
+        (host?'<button id="babaStart" type="button" class="cta">Start game</button>':'')+'</div></footer></section>';
+      const grid=$('babaStudy').querySelector('.baba-study-grid');
+      grid.onclick=event=>{
+        const card=event.target.closest('.study-card');
+        if(!card)return;
+        const flipped=card.getAttribute('aria-pressed')!=='true';
+        card.setAttribute('aria-pressed',String(flipped));
+        card.querySelector('.study-front').setAttribute('aria-hidden',String(flipped));
+        card.querySelector('.study-back').setAttribute('aria-hidden',String(!flipped));
+      };
+    }
+    const mine=b.seats.find(seat=>seat.id===myId);
+    const ready=b.seats.filter(seat=>seat.ready).length;
+    const label=ready+' / '+b.seats.length+' ready';
+    if($('babaReadyCount').textContent!==label)$('babaReadyCount').textContent=label;
+    $('babaStudySeats').innerHTML=b.seats.map(seat=>'<li>'+esc(seat.name)+' · '+(seat.ready?'Ready':'Studying')+'</li>').join('');
+    $('babaReady').textContent=mine.ready?'Keep studying':'Ready';
+    $('babaReady').onclick=()=>send('babaReady',{ready:!mine.ready});
+    if($('babaStart')){
+      $('babaStart').disabled=ready!==b.seats.length;
+      $('babaStart').onclick=()=>send('babaStart');
+    }
+  }
+
   function draw(){
     const view=host?viewFor(myId):state;
     const b=view.baba;
     let html='<h2>Baba Nuki</h2>';
-    if(view.phase==='babaStudy'){
-      const ready=b.seats.filter(s=>s.ready).length;
-      html+='<p>Study card '+(b.studyIndex+1)+' of '+b.total+'</p>'+sharedPair(b.studyCard)+
-        '<p>'+ready+' / '+b.seats.length+' ready</p><button id="babaReady" class="cta" '+(b.seats.find(s=>s.id===myId)?.ready?'disabled':'')+'>'+
-        (b.studyIndex+1===b.total?'Ready to deal':'Ready for next card')+'</button>';
-    }else if(view.phase==='babaEnd'){
+    if(view.phase==='babaStudy')return drawStudy(view);
+    if(view.phase==='babaEnd'){
       html+=b.last?'<p><strong>'+esc(b.first||'Everyone')+'</strong> emptied their hand first.</p><p>Hell Card holder · <strong>'+esc(b.last)+'</strong></p>':'<p>'+esc(b.error)+'</p>';
       if(b.played.length)html+='<details><summary>Review matched pairs</summary>'+b.played.map(sharedPair).join('')+'</details>';
       if(host)html+='<button id="babaRematch" class="cta">Back to room</button>';
@@ -238,7 +270,6 @@ const baba=(()=>{
       }else html+='<p>You’re out. Watch for the Hell Card reveal.</p>';
     }
     app.innerHTML='<section class="panel" id="babaPanel">'+html+'</section>';
-    if($('babaReady'))$('babaReady').onclick=()=>send('babaReady',{index:b.studyIndex});
     if($('babaRematch'))$('babaRematch').onclick=()=>{
       for(const p of Object.values(state.players))p.ready=false;
       match=null;

@@ -202,7 +202,7 @@ async function start(){
   busy=true;
   if(!host)trace.load().catch(()=>{});
   app.innerHTML='<div class="panel">Connecting to the room…</div>';
-  const prefix='kanji-relay-achyut-v6-';
+  const prefix='kanji-relay-achyut-v7-';
   timeout=setTimeout(()=>fail('Room unavailable. Check the code or try a different network.'),18000);
   peer=new Peer(host?prefix+state.code:undefined);
   peer.on('error',err=>{
