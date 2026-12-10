@@ -12,22 +12,29 @@ const fields=['Relay ID','Kanji','Front glyphs','Back glyphs','English meaning']
 
 const template={
   Name:'Kanji → Reading and Meaning',
-  Front:'<main class="relay-card"><div class="relay-word" lang="ja">{{Front glyphs}}</div></main>',
-  Back:'<main class="relay-card"><div class="relay-word" lang="ja">{{Back glyphs}}</div><div class="relay-meaning">{{English meaning}}</div></main>'
+  Front:'<main class="relay-card"><div class="relay-center"><div class="relay-word" lang="ja">{{Front glyphs}}</div></div></main>',
+  Back:'<main class="relay-card"><div class="relay-center"><div class="relay-word" lang="ja">{{Back glyphs}}</div><div class="relay-meaning">{{English meaning}}</div></div></main>'
 };
 const css=`
 .card {
   background: #fff;
   color: #1b1b1b;
   margin: 0;
-  padding: 16px;
+  padding: 0;
   text-align: center;
   font-family: system-ui, sans-serif;
 }
 .relay-card {
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: clamp(2.25rem, 9vw, 3rem) .25rem 1rem;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding-inline: 16px;
+}
+.relay-center {
+  position: relative;
+  width: min(100%, 38rem);
 }
 .relay-word {
   font: 400 clamp(2.375rem, 11vw, 3rem)/1.3 Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -45,7 +52,9 @@ const css=`
   -webkit-text-stroke: .2px currentColor;
 }
 .relay-meaning {
-  margin-top: clamp(1.2rem, 5vw, 2rem);
+  position: absolute;
+  top: calc(100% + clamp(1.2rem, 5vw, 2rem));
+  inset-inline: 0;
   font: 400 clamp(1rem, 4.3vw, 1.35rem)/1.4 system-ui, sans-serif;
 }
 .nightMode.card, .night_mode .card { background: #1f2022; color: #f4f4f4; }
