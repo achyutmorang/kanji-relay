@@ -71,7 +71,7 @@ const studyFeed={
       faces.classList.remove('study-reset');
       const current=deck[index];
       word.textContent=current.word;
-      pronunciation.textContent=accepted(current).join('、');
+      pronunciation.textContent=displayReadings(current).join('、');
       meaning.textContent=current.meaning;
       counter.textContent=(index+1)+' / '+deck.length;
       previous.disabled=index===0;

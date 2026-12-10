@@ -99,7 +99,7 @@ const study=(()=>{
           latest[card.word]=entry;
           localStorage.setItem(key(),JSON.stringify(latest));data=load();account.save(card.word,data[card.word]);
         }catch{panel('<p>Could not save. Check storage or reload if another tab reviewed this word.</p>');return}
-        panel('<p>'+(ok?'Good':'Again')+' · '+labels[result.state]+'</p><div class="word" lang="ja">'+ruby(card)+'</div><p>'+esc(card.meaning)+'</p>'+card.readings.filter(r=>!r.kind.startsWith('Kana')).map(r=>'<small>'+esc(r.kind.replace(/ \d+$/,''))+' '+esc(r.value)+'</small>').join('')+(input?'<p>Your reading · '+esc(input)+'</p>':'')+'<p>Next review · '+result.due.toLocaleString()+'</p><button class="cta" id="advance">Continue</button><button id="override">Change to '+(ok?'Again':'Good')+'</button>');
+        panel('<p>'+(ok?'Good':'Again')+' · '+labels[result.state]+'</p><div class="word" lang="ja">'+ruby(card)+'</div><p>'+esc(card.meaning)+'</p>'+(!reading(card)?'<p lang="ja">'+esc(displayReadings(card).join('、'))+'</p>':'')+(input?'<p>Your reading · '+esc(input)+'</p>':'')+'<p>Next review · '+result.due.toLocaleString()+'</p><button class="cta" id="advance">Continue</button><button id="override">Change to '+(ok?'Again':'Good')+'</button>');
         $('advance').onclick=()=>{completed++;next()};
         $('override').onclick=()=>{
           save(!ok,data[card.word]);

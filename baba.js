@@ -44,7 +44,7 @@ const baba=(()=>{
 
   function wordFace(card){
     if(reading(card))return '<span lang="ja" class="baba-kanji">'+ruby(card)+'</span>';
-    return '<span lang="ja" class="baba-kanji">'+esc(card.word)+'</span><small lang="ja">'+esc(accepted(card).join('、'))+'</small>';
+    return '<span lang="ja" class="baba-kanji">'+esc(card.word)+'</span><small lang="ja">'+esc(displayReadings(card).join('、'))+'</small>';
   }
 
   function begin(){
@@ -219,7 +219,7 @@ const baba=(()=>{
       '<p class="baba-match-label">✓ Pair matched <small>'+b.matched+' / '+b.total+'</small></p>'+
       '<div class="baba-match-faces"><div class="baba-match-card baba-match-word">'+kanjiFace(card)+'</div>'+
       '<div class="baba-match-card baba-match-meaning">'+esc(card.meaning)+'</div></div>'+
-      '<p class="baba-match-reading" lang="ja">'+esc(accepted(card).join('、'))+'</p></section>';
+      '<p class="baba-match-reading" lang="ja">'+esc(displayReadings(card).join('、'))+'</p></section>';
   }
 
   function drawStudy(view){
