@@ -101,7 +101,7 @@ function home(){
     '</select><small>First correct answer earns a '+fastestBonus+'-point Fastest Finger bonus.</small>':'';
   const quiz='<label for="level">Answer mode</label><select id="level"><option value="Intermediate">Type the reading</option><option value="Beginner">Multiple choice</option><option value="Expert">'+(battle?'Type without hints':'Type in 10 seconds')+'</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option><option id="maxCards" value="max">Max</option></select></div></div>';
   const order=screen==='Practice'?'<label for="order">Deck order</label><select id="order"><option value="shuffle">Shuffle all cards</option><option value="difficult">Difficult cards first</option></select><small>Missed cards stay difficult until you answer them correctly twice. You can also mark cards yourself.</small>':'';
-  const action=button(joining?'Join room':battle?'Create room':'Start solo round','start','cta');
+  const action=button(joining?'Join room':battle?'Create room':'Preview practice cards','start','cta');
   const descriptions={Learn:'Review due cards and learn new words.',Practice:'Quiz yourself without changing your review schedule.',Battle:'Host a match or join your classmates.'};
   app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
     '<section class="options">'+
@@ -262,7 +262,21 @@ function begin(review){
   if(!queue.length)return fail('This chapter has no matching questions.');
   state.game++;state.total=queue.length;state.index=0;
   for(const p of Object.values(state.players))Object.assign(p,player(p.name));
+  if(mode==='Solo'){
+    state.phase='practiceStudy';
+    return drawPracticeStudy();
+  }
   ask();
+}
+function drawPracticeStudy(){
+  const roundCards=new Set(queue.map(q=>q.card));
+  const preview=pool.filter(card=>roundCards.has(card));
+  app.innerHTML='<section class="panel" id="practiceStudy"><h2>Study before practice</h2>'+
+    '<p>Tap to flip each card. Start the round when you reach the end.</p>'+
+    studyFeed.markup(preview)+
+    '<footer class="practice-study-actions">'+button('Rebuild deck','rebuild')+
+    button('Start practice','startPractice','cta')+'</footer></section>';
+  studyFeed.bind($('practiceStudy'));
 }
 function ask(){
   submissionOrder=0;
@@ -418,6 +432,10 @@ app.onclick=e=>{
   if(action==='hint'){state.players[myId].hint=true;return sendAnswer('hint')}
   if(action==='start')return start();
   if(mode==='Solo'&&state){
+    if(action==='startPractice'&&state.phase==='practiceStudy'){
+      window.scrollTo(0,0);
+      return ask();
+    }
     if(action==='pin'&&state.phase==='answer'){
       savePractice(state.q.card);
       const pinned=Boolean(practiceHistory()[state.q.card.word]?.pinned);

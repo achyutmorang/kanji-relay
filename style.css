@@ -121,9 +121,9 @@ header:has(#menuToggle) .identity{margin-left:auto}
 #babaPairError{margin:8px 0 0;color:#a72c1b}
 .baba-submit{position:sticky;bottom:0;z-index:1;background:#f8f4e9;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
 .baba-submit .cta{margin-top:6px}#babaPairError:empty{display:none}
-#babaStudy{max-width:800px}
-.baba-study-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:12px;text-align:center;margin:16px 0}
-.study-card{display:grid;padding:0;min-height:145px;border:0;perspective:850px;background:transparent}
+#babaStudy,#practiceStudy{max-width:800px}
+.study-feed{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;text-align:center;margin:18px 0}
+.study-card{display:grid;width:100%;padding:0;min-height:clamp(165px,40vw,230px);border:0;perspective:850px;background:transparent}
 .study-card:hover{background:transparent}
 .study-card-inner{display:grid;transform-style:preserve-3d;transition:transform .45s ease}
 .study-card[aria-pressed=true] .study-card-inner{transform:rotateY(180deg)}
@@ -132,7 +132,7 @@ header:has(#menuToggle) .identity{margin-left:auto}
 .study-back{transform:rotateY(180deg);background:#f5e6d9}
 .study-reading{font:600 1rem/1.4 Klee,serif}
 .study-meaning{font-size:.9rem}
-.baba-study-footer{position:sticky;bottom:0;z-index:2;background:#f8f4e9;padding:8px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid #172b3b25}
+.baba-study-footer{padding:14px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid #172b3b25}
 #babaReadyCount{font-weight:650;margin:0}
 .baba-study-footer .baba-seats{margin:6px 0}
 .baba-study-actions{display:flex;justify-content:center;gap:8px}
@@ -149,3 +149,5 @@ header:has(#menuToggle) .identity{margin-left:auto}
 @keyframes baba-match-in{from{transform:translateX(var(--slide)) rotate(var(--tilt));opacity:0}75%{transform:translateX(0) scale(1.04)}to{transform:none;opacity:1}}
 @keyframes baba-reading-in{0%,42%{transform:translateY(6px);opacity:0}70%{transform:translateY(-2px);opacity:1}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.baba-match-card,.baba-match-reading{animation:none}}
+
+.practice-study-actions{padding-top:14px;border-top:1px solid #172b3b25}

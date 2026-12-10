@@ -225,29 +225,13 @@ const baba=(()=>{
   function drawStudy(view){
     const b=view.baba;
     if($('babaStudy')?.dataset.game!==String(view.game)){
-      const cards=b.studyCards.map(card=>{
-        const pronunciation=accepted(card).join('、');
-        return '<button type="button" class="study-card" aria-pressed="false">'+
-          '<span class="study-card-inner">'+
-          '<span class="study-face study-front"><span lang="ja">'+esc(card.word)+'</span></span>'+
-          '<span class="study-face study-back" aria-hidden="true"><span class="study-reading" lang="ja">'+esc(pronunciation)+'</span>'+
-          '<span class="study-meaning">'+esc(card.meaning)+'</span></span></span></button>';
-      }).join('');
       app.innerHTML='<section class="panel" id="babaStudy" data-game="'+view.game+'">'+
         '<h2>Baba Nuki · Study lobby</h2><p>Tap a card to see the reading and meaning. Take as much time as you need.</p>'+
-        '<div class="baba-study-grid">'+cards+'</div>'+
+        studyFeed.markup(b.studyCards)+
         '<footer class="baba-study-footer"><p id="babaReadyCount" role="status"></p><ul class="baba-seats" id="babaStudySeats"></ul>'+
         '<div class="baba-study-actions"><button id="babaReady" type="button"></button>'+
         (host?'<button id="babaStart" type="button" class="cta">Start game</button>':'')+'</div></footer></section>';
-      const grid=$('babaStudy').querySelector('.baba-study-grid');
-      grid.onclick=event=>{
-        const card=event.target.closest('.study-card');
-        if(!card)return;
-        const flipped=card.getAttribute('aria-pressed')!=='true';
-        card.setAttribute('aria-pressed',String(flipped));
-        card.querySelector('.study-front').setAttribute('aria-hidden',String(flipped));
-        card.querySelector('.study-back').setAttribute('aria-hidden',String(!flipped));
-      };
+      studyFeed.bind($('babaStudy'));
     }
     const mine=b.seats.find(seat=>seat.id===myId);
     const ready=b.seats.filter(seat=>seat.ready).length;
@@ -298,7 +282,9 @@ const baba=(()=>{
         if(playing)html+='<div class="baba-submit"><p id="babaPairError" role="status">'+(b.error===myId?'Those cards don’t match. Try another pair.':'')+'</p><button id="babaPair" class="cta" '+(selectedCardIds.length!==2?'disabled':'')+'>Play pair</button></div>';
       }else html+='<p>You’re out. Watch for the Hell Card reveal.</p>';
     }
+    const leavingStudy=!!$('babaStudy');
     app.innerHTML='<section class="panel" id="babaPanel">'+html+'</section>';
+    if(leavingStudy)window.scrollTo(0,0);
     if(pairAttempt&&pairAttempt.game===view.game&&b.matched>pairAttempt.matched){
       pairAttempt=null;
       $('babaTable')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
