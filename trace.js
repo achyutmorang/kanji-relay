@@ -10,7 +10,7 @@ const trace=(()=>{
   }
   let loading;
   function load(){
-    return loading??=(fetch('trace-strokes.json?v=35').then(r=>{
+    return loading??=(fetch('trace-strokes.json?v=37').then(r=>{
       if(!r.ok)throw Error('Could not load stroke guides');
       return r.json();
     }).then(data=>guides=data).catch(error=>{loading=null;throw error}));

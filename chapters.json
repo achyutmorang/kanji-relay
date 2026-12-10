@@ -503,6 +503,761 @@
     ]
   },
   {
+    "id": "2",
+    "title": "Numbers",
+    "cards": [
+      {
+        "word": "一",
+        "meaning": "one",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "イチ、イッ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ひと、ひとつ"
+          }
+        ],
+        "preferredReadings": [
+          "イチ",
+          "ひとつ"
+        ]
+      },
+      {
+        "word": "一つ",
+        "meaning": "one thing",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ひと"
+          }
+        ]
+      },
+      {
+        "word": "一月",
+        "meaning": "January",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "一日",
+        "meaning": "first of the month, or one day",
+        "readings": [],
+        "kanaGroups": [
+          {
+            "glyph": "一日",
+            "reading": "ついたち、いちにち"
+          }
+        ]
+      },
+      {
+        "word": "二",
+        "meaning": "two",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ニ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ふた、ふたつ"
+          }
+        ],
+        "preferredReadings": [
+          "ニ",
+          "ふたつ"
+        ]
+      },
+      {
+        "word": "二つ",
+        "meaning": "two things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふた"
+          }
+        ]
+      },
+      {
+        "word": "二月",
+        "meaning": "February",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "に"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "二日",
+        "meaning": "second of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "二人",
+        "meaning": "two people",
+        "readings": [],
+        "kanaGroups": [
+          {
+            "glyph": "二人",
+            "reading": "ふたり"
+          }
+        ]
+      },
+      {
+        "word": "三",
+        "meaning": "three",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "サン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "みっ、みっつ"
+          }
+        ],
+        "preferredReadings": [
+          "サン",
+          "みっつ"
+        ]
+      },
+      {
+        "word": "三つ",
+        "meaning": "three things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "みっ"
+          }
+        ]
+      },
+      {
+        "word": "三月",
+        "meaning": "March",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "三日",
+        "meaning": "third of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "みっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "三角",
+        "meaning": "triangle",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かく"
+          }
+        ]
+      },
+      {
+        "word": "四",
+        "meaning": "four",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "よん、よ、よっ、よっつ"
+          }
+        ],
+        "preferredReadings": [
+          "よん",
+          "シ",
+          "よっつ"
+        ]
+      },
+      {
+        "word": "四つ",
+        "meaning": "four things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よっ"
+          }
+        ]
+      },
+      {
+        "word": "四月",
+        "meaning": "April",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "し"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "四日",
+        "meaning": "fourth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "五",
+        "meaning": "five",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ゴ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "いつ、いつつ"
+          }
+        ],
+        "preferredReadings": [
+          "ゴ",
+          "いつつ"
+        ]
+      },
+      {
+        "word": "五つ",
+        "meaning": "five things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いつ"
+          }
+        ]
+      },
+      {
+        "word": "五月",
+        "meaning": "May",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ご"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "五日",
+        "meaning": "fifth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "五円",
+        "meaning": "five yen",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ご"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "えん"
+          }
+        ]
+      },
+      {
+        "word": "六",
+        "meaning": "six",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ロク、ロッ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "むっ、むっつ"
+          }
+        ],
+        "preferredReadings": [
+          "ロク",
+          "むっつ"
+        ]
+      },
+      {
+        "word": "六つ",
+        "meaning": "six things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "むっ"
+          }
+        ]
+      },
+      {
+        "word": "六月",
+        "meaning": "June",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ろく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "六日",
+        "meaning": "sixth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "むい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "六本木",
+        "meaning": "Roppongi",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ろっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぽん"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "ぎ"
+          }
+        ]
+      },
+      {
+        "word": "七",
+        "meaning": "seven",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シチ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "なな、ななつ"
+          }
+        ],
+        "preferredReadings": [
+          "なな",
+          "シチ",
+          "ななつ"
+        ]
+      },
+      {
+        "word": "七つ",
+        "meaning": "seven things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "なな"
+          }
+        ]
+      },
+      {
+        "word": "七月",
+        "meaning": "July",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "七日",
+        "meaning": "seventh of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "なの"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "八",
+        "meaning": "eight",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ハチ、ハッ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "やっ、やっつ"
+          }
+        ],
+        "preferredReadings": [
+          "ハチ",
+          "やっつ"
+        ]
+      },
+      {
+        "word": "八つ",
+        "meaning": "eight things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やっ"
+          }
+        ]
+      },
+      {
+        "word": "八月",
+        "meaning": "August",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "八日",
+        "meaning": "eighth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "八百屋",
+        "meaning": "vegetable shop",
+        "readings": [],
+        "kanaGroups": [
+          {
+            "glyph": "八百",
+            "reading": "やお"
+          },
+          {
+            "glyph": "屋",
+            "reading": "や"
+          }
+        ]
+      },
+      {
+        "word": "九",
+        "meaning": "nine",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キュウ、ク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ここの、ここのつ"
+          }
+        ],
+        "preferredReadings": [
+          "キュウ",
+          "ク",
+          "ここのつ"
+        ]
+      },
+      {
+        "word": "九つ",
+        "meaning": "nine things",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ここの"
+          }
+        ]
+      },
+      {
+        "word": "九月",
+        "meaning": "September",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "く"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "九日",
+        "meaning": "ninth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ここの"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "九州",
+        "meaning": "Kyushu",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しゅう"
+          }
+        ]
+      },
+      {
+        "word": "十",
+        "meaning": "ten",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジュウ、ジュッ、ジッ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "とお"
+          }
+        ],
+        "preferredReadings": [
+          "ジュウ",
+          "とお"
+        ]
+      },
+      {
+        "word": "十月",
+        "meaning": "October",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "十日",
+        "meaning": "tenth of the month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とお"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "十分な",
+        "meaning": "sufficient",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぶん"
+          }
+        ]
+      },
+      {
+        "word": "十分",
+        "meaning": "enough",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぶん"
+          }
+        ]
+      },
+      {
+        "word": "一月一日",
+        "meaning": "January 1",
+        "readings": [],
+        "kanaGroups": [
+          {
+            "glyph": "一",
+            "reading": "いち"
+          },
+          {
+            "glyph": "月",
+            "reading": "がつ"
+          },
+          {
+            "glyph": "一日",
+            "reading": "ついたち"
+          }
+        ]
+      },
+      {
+        "word": "七月七日",
+        "meaning": "July 7",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "なの"
+          },
+          {
+            "kind": "Kana reading 4",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "八月八日",
+        "meaning": "August 8",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 4",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "六月六日",
+        "meaning": "June 6",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ろく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "むい"
+          },
+          {
+            "kind": "Kana reading 4",
+            "value": "か"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "7",
     "title": "Picture Kanji",
     "cards": [

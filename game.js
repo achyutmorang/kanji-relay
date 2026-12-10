@@ -54,8 +54,8 @@ function normalize(value){
   return wanakana.toHiragana(value.normalize('NFKC').trim().toLowerCase().replaceAll('’',"'"));
 }
 function accepted(card){
-  const full=reading(card);
-  if(full)return [normalize(full)];
+  const readings=wordReadings(card).map(normalize).filter(Boolean);
+  if(readings.length)return [...new Set(readings)];
   const values=card.readings.flatMap(r=>r.value.split('、')).filter(v=>v!=='None listed');
   return [...new Set(values.flatMap(v=>{
     const [root,end]=v.replaceAll('-','').replaceAll('）','').split('（');
@@ -448,6 +448,6 @@ function progressHTML(){
 
 };
 
-fetch('chapters.json?v=35').then(r=>r.json()).then(data=>{
+fetch('chapters.json?v=37').then(r=>r.json()).then(data=>{
   chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));

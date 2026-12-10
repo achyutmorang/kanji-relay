@@ -3,15 +3,18 @@
 const baba=(()=>{
   let excluded=new Set(), match, selectedCardIds=[];
   let handVersion='', revealedKey='', revealStarted=0, pairAttempt=null;
-  const keyOf=card=>JSON.stringify([card.word,card.meaning]);
 
   function selectedDeck(){
-    return [...new Map(chapters.filter((_,i)=>selected.has(i))
-      .flatMap(ch=>ch.cards.map(c=>[keyOf(c),c]))).values()];
+    // Deal one pair per written word, even when it occurs in multiple chapters.
+    const cards=new Map();
+    for(const card of selectedChapterCards()){
+      if(!cards.has(card.word))cards.set(card.word,card);
+    }
+    return [...cards.values()];
   }
 
   function deck(){
-    return selectedDeck().filter(c=>!excluded.has(keyOf(c)));
+    return selectedDeck().filter(c=>!excluded.has(c.word));
   }
 
   function updatePicker(){
@@ -21,17 +24,17 @@ const baba=(()=>{
     const count=$('babaCount');
     const updateCount=()=>{count.textContent=deck().length+' of '+available.length+' selected'};
     $('babaWords').innerHTML=available.map((c,i)=>
-      '<label><input type="checkbox" data-word-index="'+i+'" '+(excluded.has(keyOf(c))?'':'checked')+'>'+
+      '<label><input type="checkbox" data-word-index="'+i+'" '+(excluded.has(c.word)?'':'checked')+'>'+
       '<span>'+wordFace(c)+'</span><small>'+esc(c.meaning)+'</small></label>').join('')||'<p>Select a chapter to see its words.</p>';
     $('babaWords').onchange=e=>{
       if(e.target.dataset.wordIndex===undefined)return;
-      const key=keyOf(available[Number(e.target.dataset.wordIndex)]);
+      const key=available[Number(e.target.dataset.wordIndex)].word;
       if(e.target.checked)excluded.delete(key);else excluded.add(key);
       updateCount();
     };
     const selectAll=all=>{
       for(const card of available){
-        if(all)excluded.delete(keyOf(card));else excluded.add(keyOf(card));
+        if(all)excluded.delete(card.word);else excluded.add(card.word);
       }
       updatePicker();
     };

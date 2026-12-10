@@ -5,11 +5,18 @@ const names={'7':'Nature’s Symbols','8':'A World of Opposites','9':'Life in Mo
 // Numeric spellings such as 1月 carry readings over the digit and the kanji.
 const rubyBase=/[\p{Script=Han}0-9]/u;
 
-function reading(card){
+function wordReadings(card){
+  if(card.kanaGroups){
+    return card.kanaGroups.reduce((prefixes,{reading})=>
+      prefixes.flatMap(prefix=>reading.split('、').map(part=>prefix+part)), ['']);
+  }
   const parts=card.readings.filter(r=>r.kind.startsWith('Kana')).map(r=>r.value);
-  if(!parts.length)return '';
-  if(card.word==='大人')return 'おとな';
-  return [...card.word].map(ch=>rubyBase.test(ch)?parts.shift():ch).join('');
+  if(!parts.length)return [];
+  if(card.word==='大人')return ['おとな'];
+  return [[...card.word].map(ch=>rubyBase.test(ch)?parts.shift():ch).join('')];
+}
+function reading(card){
+  return wordReadings(card)[0]||'';
 }
 // Display common readings from the chapter cards. Answer checking keeps its full list.
 const mainReadings={
@@ -29,8 +36,8 @@ const mainReadings={
   中:['チュウ','なか'], 目:['モク','め'], 口:['コウ','ク','くち']
 };
 function displayReadings(card){
-  const wordReading=reading(card);
-  if(wordReading)return [wordReading];
+  const readings=wordReadings(card);
+  if(readings.length)return readings;
   if(card.preferredReadings)return card.preferredReadings;
   if(Object.hasOwn(mainReadings,card.word))return mainReadings[card.word];
   const variants=kind=>[...new Set(card.readings.filter(entry=>entry.kind.startsWith(kind))
@@ -43,6 +50,7 @@ function displayReadings(card){
   return [on,kun,...otherOn,...otherKun].filter(Boolean).slice(0,3);
 }
 function studyGlyphs(card){
+  if(card.kanaGroups)return card.kanaGroups;
   const readings=card.readings.filter(entry=>entry.kind.startsWith('Kana')).map(entry=>entry.value);
   if(!readings.length)return [{glyph:card.word,reading:displayReadings(card).join('、')}];
   if(card.word==='大人')return [{glyph:card.word,reading:'おとな'}];
