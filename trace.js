@@ -1,7 +1,13 @@
 'use strict';
 const trace=(()=>{
   let guides, remaining, drawerIds, candidates, prompt, replay;
-  const eligible=cards=>cards.filter(c=>guides&&Object.hasOwn(guides,c.word));
+  function eligible(cards){
+    const unique=new Map();
+    for(const card of cards){
+      if(guides&&Object.hasOwn(guides,card.word)&&!unique.has(card.word))unique.set(card.word,card);
+    }
+    return [...unique.values()];
+  }
   let loading;
   function load(){
     return loading??=(fetch('trace-strokes.json?v=35').then(r=>{
