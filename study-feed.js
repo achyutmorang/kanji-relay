@@ -40,7 +40,7 @@ const studyFeed={
     const under=container.querySelector('.study-under-card');
     const underWord=under.querySelector('span');
     const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-    let deck=cards.slice(), index=0, gesture=null, suppressClick=false, motion, leaving=false;
+    let deck=cards.slice(), index=0, gesture=null, suppressClick=false, motion, flipMotion, leaving=false;
 
     function flip(flipped){
       card.setAttribute('aria-pressed',String(flipped));
@@ -64,6 +64,7 @@ const studyFeed={
     };
 
     function render(){
+      flipMotion?.cancel();
       faces.classList.add('study-reset');
       flip(false);
       void faces.offsetWidth;
@@ -131,8 +132,19 @@ const studyFeed={
     }
 
     card.onclick=event=>{
-      if(leaving||(event.detail!==0&&suppressClick))return;
-      flip(card.getAttribute('aria-pressed')!=='true');
+      if(leaving||flipMotion?.playState==='running'||(event.detail!==0&&suppressClick))return;
+      const flipped=card.getAttribute('aria-pressed')!=='true';
+      flip(flipped);
+      if(!container.classList.contains('study-immersive')||motionPreference.matches)return;
+      const from=flipped?0:180;
+      const direction=flipped?1:-1;
+      const to=from+direction*180;
+      flipMotion=faces.animate([
+        {transform:'rotateY('+from+'deg)',easing:'cubic-bezier(.45,0,.62,.9)'},
+        {transform:'translateY(-8px) translateZ(20px) rotateY('+(from+direction*91)+'deg)',offset:.47,easing:'cubic-bezier(.21,.23,.34,1)'},
+        {transform:'translateY(-2px) translateZ(4px) rotateY('+(to+direction*3)+'deg)',offset:.84,easing:'ease-out'},
+        {transform:'rotateY('+to+'deg)'}
+      ],{duration:560});
     };
     card.onpointerdown=event=>{
       if(leaving||!event.isPrimary||event.button!==0)return;
@@ -148,6 +160,7 @@ const studyFeed={
       if(!gesture.dragging){
         if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy)*swipeRatio())return;
         gesture.dragging=true;
+        flipMotion?.cancel();
         card.setPointerCapture(event.pointerId);
       }
       if(motionPreference.matches)return;
@@ -185,6 +198,7 @@ const studyFeed={
     };
     let requestedNativeFullscreen=false;
     function setFullscreen(enabled){
+      flipMotion?.cancel();
       container.classList.toggle('study-immersive',enabled);
       const label=enabled?'Exit fullscreen':'Fullscreen';
       fullscreenButton.textContent=enabled?'×':'⛶';

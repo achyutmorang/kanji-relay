@@ -196,3 +196,15 @@ body:has(.study-immersive)>header{visibility:hidden}
 .study-immersive .study-toolbar button{border-color:#d5dbe0;border-radius:12px;background:#fff}
 .study-immersive .study-toolbar .study-count{background:#fff;border:1px solid #d5dbe0;border-radius:12px;padding:5px 12px}
 .study-immersive .study-face,.study-immersive .study-under-card{padding-top:max(70px,env(safe-area-inset-top))}
+
+
+.study-immersive .study-card{perspective:1100px}
+.study-immersive .study-card-inner{position:relative;transition:none}
+.study-immersive .study-front{transform:translateZ(1.25px)}
+.study-immersive .study-back{transform:rotateY(180deg) translateZ(1.25px)}
+.study-immersive .study-card-inner::before,.study-immersive .study-card-inner::after{
+  content:"";position:absolute;top:29px;bottom:29px;width:2.5px;background:#b7c0c9;
+  transform:rotateY(90deg);pointer-events:none
+}
+.study-immersive .study-card-inner::before{left:9px}
+.study-immersive .study-card-inner::after{right:9px}
