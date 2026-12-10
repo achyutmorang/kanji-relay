@@ -46,10 +46,9 @@ function togglePracticeStar(card){
   try{localStorage.setItem(account.key('relayPractice'),JSON.stringify(history))}catch{}
 }
 function ruby(card){
-  const readings=card.readings.filter(r=>r.kind.startsWith('Kana')).map(r=>r.value);
-  if(!readings.length)return esc(card.word);
-  if(card.word==='大人')return '<ruby>大人<rt>おとな</rt></ruby>';
-  return [...card.word].map(ch=>/\p{Script=Han}/u.test(ch)?'<ruby>'+esc(ch)+'<rt>'+esc(readings.shift()||'')+'</rt></ruby>':esc(ch)).join('');
+  if(!reading(card))return esc(card.word);
+  return studyGlyphs(card).map(({glyph,reading})=>reading?
+    '<ruby>'+esc(glyph)+'<rt>'+esc(reading)+'</rt></ruby>':esc(glyph)).join('');
 }
 function normalize(value){
   return wanakana.toHiragana(value.normalize('NFKC').trim().toLowerCase().replaceAll('’',"'"));
@@ -449,6 +448,6 @@ function progressHTML(){
 
 };
 
-fetch('chapters.json').then(r=>r.json()).then(data=>{
+fetch('chapters.json?v=35').then(r=>r.json()).then(data=>{
   chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));

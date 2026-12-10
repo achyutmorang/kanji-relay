@@ -2,11 +2,14 @@
 
 const names={'7':'Nature’s Symbols','8':'A World of Opposites','9':'Life in Motion','extra':'Hidden Vocabulary'};
 
+// Numeric spellings such as 1月 carry readings over the digit and the kanji.
+const rubyBase=/[\p{Script=Han}0-9]/u;
+
 function reading(card){
   const parts=card.readings.filter(r=>r.kind.startsWith('Kana')).map(r=>r.value);
   if(!parts.length)return '';
   if(card.word==='大人')return 'おとな';
-  return [...card.word].map(ch=>/\p{Script=Han}/u.test(ch)?parts.shift():ch).join('');
+  return [...card.word].map(ch=>rubyBase.test(ch)?parts.shift():ch).join('');
 }
 // Display common readings from the chapter cards. Answer checking keeps its full list.
 const mainReadings={
@@ -28,6 +31,7 @@ const mainReadings={
 function displayReadings(card){
   const wordReading=reading(card);
   if(wordReading)return [wordReading];
+  if(card.preferredReadings)return card.preferredReadings;
   if(Object.hasOwn(mainReadings,card.word))return mainReadings[card.word];
   const variants=kind=>[...new Set(card.readings.filter(entry=>entry.kind.startsWith(kind))
     .flatMap(entry=>entry.value.split('、'))
@@ -44,7 +48,7 @@ function studyGlyphs(card){
   if(card.word==='大人')return [{glyph:card.word,reading:'おとな'}];
   return [...card.word].map(glyph=>({
     glyph,
-    reading:/\p{Script=Han}/u.test(glyph)?readings.shift():''
+    reading:rubyBase.test(glyph)?readings.shift():''
   }));
 }
 

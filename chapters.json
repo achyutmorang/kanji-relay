@@ -1,5 +1,508 @@
 [
   {
+    "id": "1",
+    "title": "Kanji Made from Pictures",
+    "cards": [
+      {
+        "word": "山",
+        "meaning": "mountain",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "サン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "やま"
+          }
+        ]
+      },
+      {
+        "word": "ふじ山",
+        "meaning": "Mount Fuji",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さん"
+          }
+        ]
+      },
+      {
+        "word": "登山",
+        "meaning": "mountain climbing",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "と"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ざん"
+          }
+        ]
+      },
+      {
+        "word": "川",
+        "meaning": "river",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "セン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "かわ"
+          }
+        ]
+      },
+      {
+        "word": "山川さん",
+        "meaning": "Mr./Ms. Yamakawa",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やま"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かわ"
+          }
+        ]
+      },
+      {
+        "word": "インダス川",
+        "meaning": "Indus River",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "がわ"
+          }
+        ]
+      },
+      {
+        "word": "田",
+        "meaning": "rice field",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "デン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "た"
+          }
+        ]
+      },
+      {
+        "word": "山田さん",
+        "meaning": "Mr./Ms. Yamada",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やま"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "だ"
+          }
+        ]
+      },
+      {
+        "word": "水田",
+        "meaning": "rice paddy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "でん"
+          }
+        ]
+      },
+      {
+        "word": "油田",
+        "meaning": "oil field",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ゆ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "でん"
+          }
+        ]
+      },
+      {
+        "word": "日",
+        "meaning": "sun, day",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ニチ、ニ、ジツ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ひ、び"
+          }
+        ],
+        "preferredReadings": [
+          "ニチ",
+          "ひ",
+          "ジツ"
+        ]
+      },
+      {
+        "word": "日曜日",
+        "meaning": "Sunday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "にち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "日本",
+        "meaning": "Japan",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "に"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ほん"
+          }
+        ]
+      },
+      {
+        "word": "休日",
+        "meaning": "holiday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じつ"
+          }
+        ]
+      },
+      {
+        "word": "月",
+        "meaning": "moon, month",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ゲツ、ガツ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "つき"
+          }
+        ]
+      },
+      {
+        "word": "月曜日",
+        "meaning": "Monday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "げつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "1月",
+        "meaning": "January",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "がつ"
+          }
+        ]
+      },
+      {
+        "word": "今月",
+        "meaning": "this month",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "げつ"
+          }
+        ]
+      },
+      {
+        "word": "火",
+        "meaning": "fire",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "カ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ひ"
+          }
+        ]
+      },
+      {
+        "word": "火曜日",
+        "meaning": "Tuesday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "火山",
+        "meaning": "volcano",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ざん"
+          }
+        ]
+      },
+      {
+        "word": "火事",
+        "meaning": "a blaze",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じ"
+          }
+        ]
+      },
+      {
+        "word": "水",
+        "meaning": "water",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "スイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "みず"
+          }
+        ]
+      },
+      {
+        "word": "水曜日",
+        "meaning": "Wednesday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "水道",
+        "meaning": "water supply",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "すい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "どう"
+          }
+        ]
+      },
+      {
+        "word": "木",
+        "meaning": "tree, wood",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "モク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "き"
+          }
+        ],
+        "preferredReadings": [
+          "モク",
+          "き"
+        ]
+      },
+      {
+        "word": "木曜日",
+        "meaning": "Thursday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "もく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "金",
+        "meaning": "gold, money",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "かね"
+          }
+        ]
+      },
+      {
+        "word": "お金",
+        "meaning": "money",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "かね"
+          }
+        ]
+      },
+      {
+        "word": "金曜日",
+        "meaning": "Friday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "土",
+        "meaning": "soil, earth",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ド、ト"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "つち"
+          }
+        ]
+      },
+      {
+        "word": "土曜日",
+        "meaning": "Saturday",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ど"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "び"
+          }
+        ]
+      },
+      {
+        "word": "土地",
+        "meaning": "land",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "と"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ち"
+          }
+        ]
+      },
+      {
+        "word": "ナイル川",
+        "meaning": "Nile River",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "がわ"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "7",
     "title": "Picture Kanji",
     "cards": [

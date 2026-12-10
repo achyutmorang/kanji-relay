@@ -4,7 +4,7 @@ const trace=(()=>{
   const eligible=cards=>cards.filter(c=>guides&&Object.hasOwn(guides,c.word));
   let loading;
   function load(){
-    return loading??=(fetch('trace-strokes.json').then(r=>{
+    return loading??=(fetch('trace-strokes.json?v=35').then(r=>{
       if(!r.ok)throw Error('Could not load stroke guides');
       return r.json();
     }).then(data=>guides=data).catch(error=>{loading=null;throw error}));

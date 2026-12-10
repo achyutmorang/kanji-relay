@@ -9,17 +9,18 @@ const study=(()=>{
   function refresh(){data=load();limit=Number(localStorage.getItem(account.key('relay.limit'))||10);heatmap()}
   const row=c=>data[c.word];
   const due=c=>row(c)&&Date.parse(row(c).card.due)<=Date.now();
-  const cards=()=>chapters.flatMap(ch=>ch.cards);
+  const cards=()=>[...new Map(chapters.flatMap(ch=>ch.cards.map(card=>[card.word,card]))).values()];
   const remaining=()=>Math.max(0,limit-Object.values(data).filter(r=>r.first===day(Date.now())).length);
   function controls(){
     const count=cards().filter(due).length;
     return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button></section><section id="activity"></section>';
   }
   function settings(){
-    app.innerHTML='<section class="report" id="setup"><h2>Settings</h2><p>Choose how many new words to introduce each day. Due reviews are unlimited.</p><label for="limit">New cards per day</label><input type="number" min="0" max="145" id="limit" value="'+limit+'"><button class="cta" id="saveLimit">Save settings</button><p role="status" id="saved"></p></section>';
+    const max=cards().length;
+    app.innerHTML='<section class="report" id="setup"><h2>Settings</h2><p>Choose how many new words to introduce each day. Due reviews are unlimited.</p><label for="limit">New cards per day</label><input type="number" min="0" max="'+max+'" id="limit" value="'+limit+'"><button class="cta" id="saveLimit">Save settings</button><p role="status" id="saved"></p></section>';
     $('saveLimit').onclick=()=>{
       const value=$('limit').valueAsNumber;
-      if(!Number.isInteger(value)||value<0||value>145)return $('saved').textContent='Enter a whole number from 0 to 145.';
+      if(!Number.isInteger(value)||value<0||value>max)return $('saved').textContent='Enter a whole number from 0 to '+max+'.';
       localStorage.setItem(account.key('relay.limit'),value);limit=value;
       $('saved').textContent='Saved on this device.';
     };
