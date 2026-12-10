@@ -2,20 +2,22 @@
 
 const studyFeed={
   markup(){
-    return '<div class="study-feed">'+
+    return '<div class="study-feed"><div class="study-stack">'+
+      '<div class="study-under-card" aria-hidden="true"><span lang="ja"></span></div>'+
       '<button type="button" class="study-card" aria-pressed="false">'+
         '<span class="study-card-inner">'+
           '<span class="study-face study-front"><span lang="ja"></span></span>'+
           '<span class="study-face study-back" aria-hidden="true"><span class="study-reading" lang="ja"></span>'+
             '<span class="study-meaning"></span></span>'+
-        '</span></button>'+
+        '</span></button></div>'+
       '<div class="study-navigation">'+
         '<button type="button" data-study-prev aria-label="Previous card">‹</button>'+
         '<span class="study-count" role="status" aria-atomic="true"></span>'+
         '<button type="button" data-study-next aria-label="Next card">›</button>'+
-      '</div></div>';
+        '<button type="button" data-study-shuffle>Shuffle</button>'+
+      '</div><p class="study-feedback" role="status"></p></div>';
   },
-  bind(container,cards){
+  bind(container,cards,onShuffle){
     const card=container.querySelector('.study-card');
     const front=card.querySelector('.study-front');
     const back=card.querySelector('.study-back');
@@ -24,10 +26,15 @@ const studyFeed={
     const meaning=back.querySelector('.study-meaning');
     const previous=container.querySelector('[data-study-prev]');
     const next=container.querySelector('[data-study-next]');
+    const shuffleButton=container.querySelector('[data-study-shuffle]');
     const counter=container.querySelector('.study-count');
+    const feedback=container.querySelector('.study-feedback');
     const finish=container.querySelector('[data-study-finish]');
     const faces=card.querySelector('.study-card-inner');
-    let index=0, gesture=null, lastSwipe=-Infinity, motion;
+    const under=container.querySelector('.study-under-card');
+    const underWord=under.querySelector('span');
+    const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+    let deck=cards.slice(), index=0, gesture=null, suppressClick=false, motion, leaving=false;
 
     function flip(flipped){
       card.setAttribute('aria-pressed',String(flipped));
@@ -37,49 +44,121 @@ const studyFeed={
     function render(){
       faces.classList.add('study-reset');
       flip(false);
-      // Apply the reset before allowing the next user-triggered flip.
       void faces.offsetWidth;
       faces.classList.remove('study-reset');
-      const current=cards[index];
+      const current=deck[index];
       word.textContent=current.word;
       pronunciation.textContent=accepted(current).join('、');
       meaning.textContent=current.meaning;
-      counter.textContent=(index+1)+' / '+cards.length;
+      counter.textContent=(index+1)+' / '+deck.length;
       previous.disabled=index===0;
-      next.disabled=index===cards.length-1;
-      if(finish)finish.hidden=index!==cards.length-1;
+      next.disabled=index===deck.length-1;
+      shuffleButton.disabled=deck.length<2;
+      if(finish)finish.hidden=index!==deck.length-1;
     }
-    function move(direction){
+    const position=x=>'translateX('+x+'px) rotate('+Math.max(-12,Math.min(12,x/22))+'deg)';
+
+    function resetDrag(){
+      card.style.transform='';
+      under.classList.remove('is-visible');
+    }
+
+    function showAdjacent(direction){
+      const adjacent=deck[index+direction];
+      under.classList.toggle('is-visible',Boolean(adjacent));
+      if(adjacent)underWord.textContent=adjacent.word;
+    }
+
+    function move(direction,offset){
       const target=index+direction;
-      if(target<0||target>=cards.length)return;
+      if(leaving||target<0||target>=deck.length)return;
+      feedback.textContent='';
       motion?.cancel();
+      if(offset!==undefined&&!motionPreference.matches){
+        leaving=true;
+        const width=card.offsetWidth;
+        motion=card.animate(
+          [{transform:position(offset)},{transform:position(-direction*(width+80))}],
+          {duration:Math.max(120,Math.min(250,(width-Math.abs(offset))*.55)),easing:'cubic-bezier(.35,.02,.82,.68)'});
+        motion.onfinish=()=>{
+          leaving=false;
+          resetDrag();
+          index=target;
+          if(card.isConnected)render();
+        };
+        return;
+      }
+      resetDrag();
       index=target;
       render();
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-        motion=card.animate([{transform:'translateX('+(direction*20)+'px)',opacity:.65},{transform:'none',opacity:1}],
-          {duration:180,easing:'ease-out'});
+      if(!motionPreference.matches){
+        motion=card.animate([{transform:'translateX('+(direction*24)+'px)',opacity:.72},{transform:'none',opacity:1}],
+          {duration:190,easing:'ease-out'});
       }
     }
 
+    function releaseDrag(){
+      const transform=card.style.transform;
+      motion?.cancel();
+      card.style.transform='';
+      if(transform&&!motionPreference.matches){
+        motion=card.animate([{transform},{transform:'none'}],{duration:240,easing:'cubic-bezier(.17,.84,.44,1.18)'});
+        motion.onfinish=()=>under.classList.remove('is-visible');
+      }else under.classList.remove('is-visible');
+    }
+
     card.onclick=event=>{
-      if(event.detail!==0&&performance.now()-lastSwipe<350)return;
+      if(leaving||(event.detail!==0&&suppressClick))return;
       flip(card.getAttribute('aria-pressed')!=='true');
     };
     card.onpointerdown=event=>{
-      if(!event.isPrimary||event.button!==0)return;
-      gesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+      if(leaving||!event.isPrimary||event.button!==0)return;
+      suppressClick=false;
+      motion?.cancel();
+      resetDrag();
+      gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false};
+    };
+    card.onpointermove=event=>{
+      if(gesture?.id!==event.pointerId)return;
+      const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+      if(!gesture.dragging){
+        if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy)*1.3)return;
+        gesture.dragging=true;
+        card.setPointerCapture(event.pointerId);
+      }
+      if(motionPreference.matches)return;
+      const direction=dx<0?1:-1;
+      const available=Boolean(deck[index+direction]);
+      showAdjacent(direction);
+      card.style.transform=position(available?dx:dx*.21);
     };
     card.onpointerup=event=>{
       if(gesture?.id!==event.pointerId)return;
-      const dx=event.clientX-gesture.x, dy=event.clientY-gesture.y;
+      const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+      const swiped=Math.abs(dx)>=Math.min(75,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy)*1.3;
+      suppressClick=swiped||gesture.dragging;
       gesture=null;
-      if(Math.abs(dx)<42||Math.abs(dx)<=Math.abs(dy)*1.3)return;
-      lastSwipe=performance.now();
-      move(dx<0?1:-1);
+      const direction=dx<0?1:-1;
+      if(swiped&&deck[index+direction]){
+        showAdjacent(direction);
+        move(direction,dx);
+      }else releaseDrag();
     };
-    card.onpointercancel=()=>{gesture=null};
+    card.onpointercancel=()=>{gesture=null;releaseDrag()};
     previous.onclick=()=>move(-1);
     next.onclick=()=>move(1);
+    shuffleButton.onclick=()=>{
+      if(leaving||deck.length<2)return;
+      motion?.cancel();
+      resetDrag();
+      const randomized=shuffle(deck);
+      if(randomized.every((card,i)=>card===deck[i]))randomized.push(randomized.shift());
+      deck=randomized;
+      index=0;
+      render();
+      feedback.textContent='Cards shuffled';
+      onShuffle?.();
+    };
     container.onkeydown=event=>{
       if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
       event.preventDefault();
