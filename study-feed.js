@@ -15,6 +15,7 @@ const studyFeed={
         '<span class="study-count" role="status" aria-atomic="true"></span>'+
         '<button type="button" data-study-next aria-label="Next card">›</button>'+
         '<button type="button" data-study-shuffle>Shuffle</button>'+
+        '<button type="button" data-study-fullscreen aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>'+
       '</div><p class="study-feedback" role="status"></p></div>';
   },
   bind(container,cards,onShuffle){
@@ -27,6 +28,7 @@ const studyFeed={
     const previous=container.querySelector('[data-study-prev]');
     const next=container.querySelector('[data-study-next]');
     const shuffleButton=container.querySelector('[data-study-shuffle]');
+    const fullscreenButton=container.querySelector('[data-study-fullscreen]');
     const counter=container.querySelector('.study-count');
     const feedback=container.querySelector('.study-feedback');
     const finish=container.querySelector('[data-study-finish]');
@@ -118,11 +120,12 @@ const studyFeed={
       resetDrag();
       gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false};
     };
+    const swipeRatio=()=>container.classList.contains('study-immersive')?1:1.2;
     card.onpointermove=event=>{
       if(gesture?.id!==event.pointerId)return;
       const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
       if(!gesture.dragging){
-        if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy)*1.3)return;
+        if(Math.abs(dx)<8||Math.abs(dx)<=Math.abs(dy)*swipeRatio())return;
         gesture.dragging=true;
         card.setPointerCapture(event.pointerId);
       }
@@ -135,7 +138,7 @@ const studyFeed={
     card.onpointerup=event=>{
       if(gesture?.id!==event.pointerId)return;
       const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
-      const swiped=Math.abs(dx)>=Math.min(75,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy)*1.3;
+      const swiped=Math.abs(dx)>=Math.min(75,card.offsetWidth*.18)&&Math.abs(dx)>Math.abs(dy)*swipeRatio();
       suppressClick=swiped||gesture.dragging;
       gesture=null;
       const direction=dx<0?1:-1;
@@ -159,7 +162,34 @@ const studyFeed={
       feedback.textContent='Cards shuffled';
       onShuffle?.();
     };
+    let usedNativeFullscreen=false;
+    function setFullscreen(enabled){
+      container.classList.toggle('study-immersive',enabled);
+      const label=enabled?'Exit fullscreen':'Fullscreen';
+      fullscreenButton.textContent=enabled?'×':'⛶';
+      fullscreenButton.setAttribute('aria-label',label);
+      fullscreenButton.setAttribute('aria-pressed',String(enabled));
+      fullscreenButton.title=label;
+    }
+    function exitFullscreen(){
+      setFullscreen(false);
+      if(document.fullscreenElement===container)document.exitFullscreen?.().catch(()=>{});
+    }
+    fullscreenButton.onclick=()=>{
+      if(container.classList.contains('study-immersive'))return exitFullscreen();
+      setFullscreen(true);
+      // The viewport layout stays available on browsers without the Fullscreen API.
+      if(document.fullscreenEnabled&&container.requestFullscreen)container.requestFullscreen()?.catch(()=>{});
+    };
+    container.onfullscreenchange=()=>{
+      if(document.fullscreenElement===container)usedNativeFullscreen=true;
+      else if(usedNativeFullscreen){
+        usedNativeFullscreen=false;
+        setFullscreen(false);
+      }
+    };
     container.onkeydown=event=>{
+      if(event.key==='Escape'&&container.classList.contains('study-immersive'))return exitFullscreen();
       if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
       event.preventDefault();
       move(event.key==='ArrowLeft'?-1:1);
