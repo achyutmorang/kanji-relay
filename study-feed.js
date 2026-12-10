@@ -1,8 +1,12 @@
 'use strict';
 
 const studyFeed={
-  markup({showStar=false}={}){
-    return '<div class="study-feed"><div class="study-stack">'+
+  markup({showStar=false,showBack=false}={}){
+    return '<div class="study-feed"><div class="study-toolbar">'+
+      (showBack?'<button type="button" data-act="rebuild" class="study-back-button" aria-label="Back to Practice setup" title="Back to Practice setup">←</button>':'')+
+      '<span class="study-count" role="status" aria-atomic="true"></span>'+
+      '<button type="button" data-study-fullscreen aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>'+
+      '</div><div class="study-stack">'+
       '<div class="study-under-card" aria-hidden="true"><span lang="ja"></span></div>'+
       '<button type="button" class="study-card" aria-pressed="false">'+
         '<span class="study-card-inner">'+
@@ -12,11 +16,9 @@ const studyFeed={
         '</span></button></div>'+
       '<div class="study-navigation">'+
         '<button type="button" data-study-prev aria-label="Previous card">‹</button>'+
-        '<span class="study-count" role="status" aria-atomic="true"></span>'+
-        '<button type="button" data-study-next aria-label="Next card">›</button>'+
         '<button type="button" data-study-shuffle>Shuffle</button>'+
         (showStar?'<button type="button" data-study-star aria-label="Star card" aria-pressed="false" title="Star card">☆</button>':'')+
-        '<button type="button" data-study-fullscreen aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>'+
+        '<button type="button" data-study-next aria-label="Next card">›</button>'+
       '</div><p class="study-feedback" role="status"></p></div>';
   },
   bind(container,cards,{onShuffle,stars}={}){

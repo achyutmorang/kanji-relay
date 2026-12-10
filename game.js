@@ -277,8 +277,7 @@ function openPracticeDeck(){
   const cards=practiceOptions.length==='max'?eligible:shuffle(eligible).slice(0,Number(practiceOptions.length));
   app.innerHTML='<section class="panel" id="practiceStudy"><h2>'+ (practiceOptions.deck==='starred'?'Starred flashcards':'Practice flashcards')+'</h2>'+
     '<p>Tap to flip · Swipe to move · Star difficult cards</p>'+
-    studyFeed.markup({showStar:true})+
-    '<footer class="practice-study-actions">'+button('Back to Practice setup','rebuild')+'</footer></section>';
+    studyFeed.markup({showStar:true,showBack:true})+'</section>';
   studyFeed.bind($('practiceStudy'),cards,{
     stars:{has:card=>Boolean(practiceHistory()[card.word]?.pinned),toggle:togglePracticeStar}
   });
