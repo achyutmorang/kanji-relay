@@ -272,11 +272,11 @@ function drawPracticeStudy(){
   const roundCards=new Set(queue.map(q=>q.card));
   const preview=pool.filter(card=>roundCards.has(card));
   app.innerHTML='<section class="panel" id="practiceStudy"><h2>Study before practice</h2>'+
-    '<p>Tap to flip each card. Start the round when you reach the end.</p>'+
-    studyFeed.markup(preview)+
-    '<footer class="practice-study-actions">'+button('Rebuild deck','rebuild')+
+    '<p>Tap to flip · Swipe left for the next card</p>'+
+    studyFeed.markup()+
+    '<footer class="practice-study-actions" data-study-finish hidden>'+button('Rebuild deck','rebuild')+
     button('Start practice','startPractice','cta')+'</footer></section>';
-  studyFeed.bind($('practiceStudy'));
+  studyFeed.bind($('practiceStudy'),preview);
 }
 function ask(){
   submissionOrder=0;

@@ -226,12 +226,12 @@ const baba=(()=>{
     const b=view.baba;
     if($('babaStudy')?.dataset.game!==String(view.game)){
       app.innerHTML='<section class="panel" id="babaStudy" data-game="'+view.game+'">'+
-        '<h2>Baba Nuki · Study lobby</h2><p>Tap a card to see the reading and meaning. Take as much time as you need.</p>'+
-        studyFeed.markup(b.studyCards)+
+        '<h2>Baba Nuki · Study lobby</h2><p>Tap to flip · Swipe left for the next card</p>'+
+        studyFeed.markup()+
         '<footer class="baba-study-footer"><p id="babaReadyCount" role="status"></p><ul class="baba-seats" id="babaStudySeats"></ul>'+
-        '<div class="baba-study-actions"><button id="babaReady" type="button"></button>'+
+        '<div class="baba-study-actions" data-study-finish hidden><button id="babaReady" type="button"></button>'+
         (host?'<button id="babaStart" type="button" class="cta">Start game</button>':'')+'</div></footer></section>';
-      studyFeed.bind($('babaStudy'));
+      studyFeed.bind($('babaStudy'),b.studyCards);
     }
     const mine=b.seats.find(seat=>seat.id===myId);
     const ready=b.seats.filter(seat=>seat.ready).length;
