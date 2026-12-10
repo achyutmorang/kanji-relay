@@ -50,7 +50,7 @@ const baba=(()=>{
     state.phase='babaStudy';
     match={
       cards:pool.slice(), seats:Object.keys(state.players), ready:new Set(),
-      hands:new Map(), turn:null, offer:[], version:0, first:null, last:null, played:[], error:null
+      hands:new Map(), turn:null, pairPlayed:false, offer:[], version:0, first:null, last:null, played:[], error:null
     };
     broadcast();
   }
@@ -116,9 +116,13 @@ const baba=(()=>{
       state.phase='babaEnd';
       match.offer=[];
     }else{
-      if(!liveHand(match.turn).length)match.turn=nextSeat(match.turn)||active[0];
+      if(!liveHand(match.turn).length){
+        match.turn=nextSeat(match.turn)||active[0];
+        match.pairPlayed=false;
+      }
       const hand=liveHand(match.turn);
-      match.offer=hasPair(hand)?[]:shuffle(hand.map(c=>c.id));
+      const shouldOffer=nextSeat(match.turn)&&(match.pairPlayed||!hasPair(hand));
+      match.offer=shouldOffer?shuffle(hand.map(c=>c.id)):[];
     }
     broadcast();
   }
@@ -147,6 +151,7 @@ const baba=(()=>{
       match.played.push(word.card);
       match.hands.set(id,hand.filter(c=>!ids.includes(c.id)));
       markOut(id);
+      match.pairPlayed=true;
       return settle();
     }
     if(msg.type==='babaDraw'&&id===nextSeat(match.turn)&&Number.isInteger(msg.slot)){
@@ -157,6 +162,7 @@ const baba=(()=>{
       liveHand(id).push(card);
       markOut(donor);
       match.turn=id;
+      match.pairPlayed=false;
       return settle();
     }
   }
@@ -181,7 +187,10 @@ const baba=(()=>{
     shuffle(cards).forEach((card,i)=>liveHand(recipients[i%recipients.length]).push(card));
     match.hands.delete(id);
     match.seats=people;
-    if(match.turn===id)match.turn=next||recipients[0];
+    if(match.turn===id){
+      match.turn=next||recipients[0];
+      match.pairPlayed=false;
+    }
     settle();
   }
 
