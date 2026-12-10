@@ -24,9 +24,13 @@ const css=`
   text-align: center;
   font-family: system-ui, sans-serif;
 }
+html:has(.relay-card), body.card:has(.relay-card), #qa:has(.relay-card) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
 .relay-card {
-  position: fixed;
-  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   box-sizing: border-box;
