@@ -130,10 +130,8 @@ body:has(.study-feed) #sync{display:none}
 .study-card-inner{display:grid;transform-style:preserve-3d;transition:transform .45s ease}
 .study-card[aria-pressed=true] .study-card-inner{transform:rotateY(180deg)}
 .study-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid #172b3b35;border-radius:13px;background:#fffaf0;box-shadow:0 3px 8px #172b3b18;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere}
-.study-front span{font:600 clamp(2.3rem,13vw,6.5rem)/1.3 Klee,serif}
 .study-back{transform:rotateY(180deg);background:#f5e6d9}
-.study-reading{font:600 clamp(1.4rem,5vw,2.4rem)/1.4 Klee,serif}
-.study-meaning{font-size:clamp(1rem,4vw,1.45rem)}
+
 .baba-study-footer{padding:14px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid #172b3b25}
 #babaReadyCount{font-weight:650;margin:0}
 .baba-study-footer .baba-seats{margin:6px 0}
@@ -208,3 +206,10 @@ body:has(.study-immersive)>header{visibility:hidden}
 }
 .study-immersive .study-card-inner::before{left:9px}
 .study-immersive .study-card-inner::after{right:9px}
+
+
+.study-anchor{position:relative;display:block;width:100%;text-align:center}
+.study-glyphs{display:block;font:600 clamp(2.3rem,13vw,6.5rem)/1.3 Klee,serif}
+.study-glyphs ruby{position:relative;display:inline-block;ruby-position:over}
+.study-glyphs rt{display:block;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#172b3b;font:750 clamp(.9rem,3.9vw,1.6rem)/1.2 system-ui,sans-serif}
+.study-meaning{position:absolute;top:calc(100% + clamp(16px,4vh,34px));left:0;right:0;font-size:clamp(1rem,4vw,1.45rem);line-height:1.4}

@@ -10,9 +10,9 @@ const studyFeed={
       '<div class="study-under-card" aria-hidden="true"><span lang="ja"></span></div>'+
       '<button type="button" class="study-card" aria-pressed="false">'+
         '<span class="study-card-inner">'+
-          '<span class="study-face study-front"><span lang="ja"></span></span>'+
-          '<span class="study-face study-back" aria-hidden="true"><span class="study-reading" lang="ja"></span>'+
-            '<span class="study-meaning"></span></span>'+
+          '<span class="study-face study-front"><span class="study-anchor"><span class="study-glyphs" lang="ja"></span></span></span>'+
+          '<span class="study-face study-back" aria-hidden="true"><span class="study-anchor"><span class="study-glyphs" lang="ja"></span>'+
+            '<span class="study-meaning"></span></span></span>'+
         '</span></button></div>'+
       '<div class="study-navigation">'+
         '<button type="button" data-study-prev aria-label="Previous card">‹</button>'+
@@ -25,8 +25,8 @@ const studyFeed={
     const card=container.querySelector('.study-card');
     const front=card.querySelector('.study-front');
     const back=card.querySelector('.study-back');
-    const word=front.querySelector('[lang=ja]');
-    const pronunciation=back.querySelector('.study-reading');
+    const frontGlyphs=front.querySelector('.study-glyphs');
+    const backGlyphs=back.querySelector('.study-glyphs');
     const meaning=back.querySelector('.study-meaning');
     const previous=container.querySelector('[data-study-prev]');
     const next=container.querySelector('[data-study-next]');
@@ -70,8 +70,11 @@ const studyFeed={
       void faces.offsetWidth;
       faces.classList.remove('study-reset');
       const current=deck[index];
-      word.textContent=current.word;
-      pronunciation.textContent=displayReadings(current).join('、');
+      const annotated=reading(current)?ruby(current):
+        '<ruby>'+esc(current.word)+'<rt>'+esc(displayReadings(current).join('、'))+'</rt></ruby>';
+      backGlyphs.innerHTML=annotated;
+      frontGlyphs.innerHTML=annotated;
+      for(const annotation of frontGlyphs.querySelectorAll('rt'))annotation.remove();
       meaning.textContent=current.meaning;
       counter.textContent=(index+1)+' / '+deck.length;
       previous.disabled=index===0;
