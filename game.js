@@ -94,7 +94,8 @@ function home(){
   const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
   const nickname=$('nickname')?.value||players.name;
   const identity=battle?'<label for="nickname">Nickname</label><input id="nickname" maxlength="18" value="'+esc(nickname)+'" placeholder="Your name" autocomplete="nickname">':'';
-  const battleMode=battle&&!joining?'<label for="battleMode">Battle mode</label><select id="battleMode"><option value="quiz">Kanji quiz</option><option value="trace">Kanji Sketch · Guided Trace</option></select>':'';
+  const battleMode=battle&&!joining?'<label for="battleMode">Battle mode</label><select id="battleMode"><option value="quiz">Kanji quiz</option><option value="trace">Kanji Sketch · Guided Trace</option><option value="baba">Baba Nuki</option></select>':'';
+  const babaOptions=battle&&!joining?'<div id="babaOptions" hidden><p>Study the chosen words together, then match Japanese cards with their English meanings. Avoid holding the Hell Card at the end.</p><details><summary>Choose words · <span id="babaCount"></span></summary><div class="baba-picker-actions"><button type="button" id="babaAll">Select all</button><button type="button" id="babaNone">Clear selection</button></div><div id="babaWords"></div></details></div>':'';
   const battleTimer=battle&&!joining?'<label for="roundSeconds">Time per question</label><select id="roundSeconds">'+
     battleTimes.map(n=>'<option value="'+n+'"'+(n===20?' selected':'')+'>'+n+' seconds</option>').join('')+
     '</select><small>First correct answer earns a '+fastestBonus+'-point Fastest Finger bonus.</small>':'';
@@ -107,12 +108,14 @@ function home(){
     (joining?'':'<details id="chapterPicker"><summary><span>Chapters</span><small id="chapterCount"></small></summary><div class="chapter-list">'+list+'</div></details>')+
     identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
     (learn?study.controls():(joining?'':battleMode+'<div id="quizOptions">'+quiz+order+battleTimer+'</div>'+
-      (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its reading in kana or romaji.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':''))+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
+      (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its reading in kana or romaji.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':'')+babaOptions)+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
   updateChapterSummary();
   if($('battleMode'))$('battleMode').onchange=()=>{
-    const guided=$('battleMode').value==='trace';
-    $('quizOptions').hidden=guided;
-    $('traceOptions').hidden=!guided;
+    const variant=$('battleMode').value;
+    $('quizOptions').hidden=variant!=='quiz';
+    $('traceOptions').hidden=variant!=='trace';
+    $('babaOptions').hidden=variant!=='baba';
+    if(variant==='baba')baba.updatePicker();
   };
   if(learn){study.bind();return}
   if(!joining){
@@ -149,7 +152,11 @@ function fail(message){
 }
 function player(name){return {name,score:0,streak:0,bestStreak:0,ready:false,choice:null,misses:[]}}
 function broadcast(){
-  for(const c of connections.values())if(c.open)c.send({state:state.variant==='trace'?trace.viewFor(c.peer):state});
+  for(const c of connections.values()){
+    if(!c.open)continue;
+    const view=state.variant==='baba'?baba.viewFor(c.peer):state.variant==='trace'?trace.viewFor(c.peer):state;
+    c.send({state:view});
+  }
   draw();
 }
 async function start(){
@@ -161,9 +168,14 @@ async function start(){
   host=mode!=='Join';
   if(host){
     pool=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
-    if(pool.length<(mode==='Solo'?1:4))return $('error').textContent='Pick at least one chapter.';
+    if(pool.length<($('battleMode')?.value==='baba'||mode==='Solo'?1:4))return $('error').textContent='Pick at least one chapter.';
     state={phase:'lobby',level:$('level').value,players:{host:player(nickname||'You')},index:0,quiz:$('quiz').value,count:$('length').value==='max'?pool.length:Number($('length').value),titles:chapters.filter((_,i)=>selected.has(i)).map(ch=>names[ch.id]||ch.title),game:0};
-    if($('battleMode')?.value==='trace'){
+    if($('battleMode')?.value==='baba'){
+      pool=baba.deck();
+      if(!pool.length)return $('error').textContent='Select at least one word to play.';
+      state.variant='baba';
+      state.count=pool.length;
+    }else if($('battleMode')?.value==='trace'){
       const duration=Number($('traceSeconds').value), count=$('traceLength').value;
       busy=true;
       try{await trace.load()}catch{
@@ -190,7 +202,7 @@ async function start(){
   busy=true;
   if(!host)trace.load().catch(()=>{});
   app.innerHTML='<div class="panel">Connecting to the room…</div>';
-  const prefix='kanji-relay-achyut-v5-';
+  const prefix='kanji-relay-achyut-v6-';
   timeout=setTimeout(()=>fail('Room unavailable. Check the code or try a different network.'),18000);
   peer=new Peer(host?prefix+state.code:undefined);
   peer.on('error',err=>{
@@ -227,12 +239,15 @@ async function start(){
         state.players[id]=player(name);
         broadcast();
       }else if(connections.get(id)===c){
-        if(state.variant==='trace'&&msg.type!=='ready')trace.handle(id,msg);else handle(id,msg);
+        if(state.variant==='baba'&&msg.type!=='ready')baba.handle(id,msg);
+        else if(state.variant==='trace'&&msg.type!=='ready')trace.handle(id,msg);
+        else handle(id,msg);
       }
     });
     c.on('close',()=>{
       if(connections.get(id)!==c)return;
       connections.delete(id);delete state.players[id];
+      if(state.variant==='baba')return baba.disconnect(id);
       if(state.variant==='trace')return trace.disconnect(id);
       if(state.phase==='question'&&everyoneAnswered())reveal();else broadcast();
     });
@@ -241,6 +256,7 @@ async function start(){
 let queue=[];
 let submissionOrder=0;
 function begin(review){
+  if(state.variant==='baba')return baba.begin();
   if(state.variant==='trace')return trace.begin();
   queue=questions(review||pool,state.count,state.quiz);
   if(!queue.length)return fail('This chapter has no matching questions.');
@@ -306,6 +322,7 @@ function reveal(){
   broadcast();
 }
 function draw(){
+  if(state.phase.startsWith('baba'))return baba.draw();
   if(state.phase.startsWith('trace'))return trace.draw();
   const people=Object.values(state.players).sort((a,b)=>b.score-a.score);
   const mine=state.players[myId];
@@ -316,8 +333,16 @@ function draw(){
   if(lobby){
     const url=new URL('./',location.href);url.searchParams.set('room',state.code);
     const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
-    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+(state.variant==='trace'?'Kanji Sketch · Guided Trace · '+state.count+' turns':modeLabel()+' · '+state.quiz+' · '+state.count+' questions')+' · '+seconds()+'s each</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
-    if(host)html+=people.length>1&&people.every(p=>p.ready)?button('Start match','begin','cta'):'<p>Waiting for at least two players to lock in.</p>';
+    const description=state.variant==='baba'?'Baba Nuki · '+state.count+' words':
+      (state.variant==='trace'?'Kanji Sketch · Guided Trace · '+state.count+' turns':
+        modeLabel()+' · '+state.quiz+' · '+state.count+' questions')+' · '+seconds()+'s each';
+    html='<div class="tag">Room code</div><div class="code">'+state.code+'</div>'+qr.createImgTag(4,4)+'<p>'+esc(state.titles.join(' · '))+'</p><p>'+description+'</p>'+scores+button(mine.ready?'Cancel ready':'Lock in','ready','cta');
+    if(host){
+      const enoughCards=state.variant!=='baba'||state.count*2+1>=people.length;
+      if(!enoughCards)html+='<p>There aren’t enough cards for everyone. Create a room with more words.</p>';
+      else if(people.length>1&&people.every(p=>p.ready))html+=button(state.variant==='baba'?'Start studying':'Start match','begin','cta');
+      else html+='<p>Waiting for at least two players to lock in.</p>';
+    }
   }else if(state.phase==='end'){
     const winners=people.filter(p=>p.score===people[0].score);
     if(mode!=='Solo'&&people.length>1&&winners.length===1&&winners[0]===mine)players.win(state.game);
@@ -386,6 +411,7 @@ app.onclick=e=>{
     const idx=Number(action.slice(2));
     if(selected.has(idx))selected.delete(idx);else selected.add(idx);
     updateChapterSummary();
+    if($('battleMode')?.value==='baba')baba.updatePicker();
     const b=e.target.closest('button');b.setAttribute('aria-pressed',selected.has(idx));b.querySelector('i').textContent=selected.has(idx)?'✓':'○';return;
   }
   if(action==='skip'&&mode==='Solo')return sendAnswer('pick','');
@@ -425,7 +451,9 @@ app.onclick=e=>{
     return;
   }
   if(!host)return;
-  if(action==='begin'&&state.phase==='lobby'&&connections.size&&Object.values(state.players).every(p=>p.ready))begin();
+  if(action==='begin'&&state.phase==='lobby'&&connections.size&&Object.values(state.players).every(p=>p.ready)){
+    if(state.variant!=='baba'||state.count*2+1>=Object.keys(state.players).length)begin();
+  }
   if(action==='next'&&state.phase==='traceAnswer'){state.index++;return trace.next()}
   if(action==='next'&&state.phase==='answer'){
     if(++state.index<state.total)ask();else{state.phase='end';broadcast()}
