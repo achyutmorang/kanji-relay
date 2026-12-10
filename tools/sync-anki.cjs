@@ -1,33 +1,53 @@
 'use strict';
 
 const {createHash}=require('node:crypto');
-const {readFile}=require('node:fs/promises');
-const path=require('node:path');
 const {names,studyGlyphs}=require('../card-readings.js');
 const chapters=require('../chapters.json');
 
 const parent='JAPANESE MASTER';
 const root=parent+'::Kanji Relay';
 const model='Kanji Relay Flashcard';
-const mediaName='_kanji_relay_klee_semibold.ttf';
 const tag='kanji_relay_managed';
 const fields=['Relay ID','Kanji','Front glyphs','Back glyphs','English meaning'];
 
 const template={
   Name:'Kanji → Reading and Meaning',
   Front:'<main class="relay-card"><div class="relay-word" lang="ja">{{Front glyphs}}</div></main>',
-  Back:'<main class="relay-card"><div class="relay-word" lang="ja">{{Back glyphs}}<div class="relay-meaning">{{English meaning}}</div></div></main>'
+  Back:'<main class="relay-card"><div class="relay-word" lang="ja">{{Back glyphs}}</div><div class="relay-meaning">{{English meaning}}</div></main>'
 };
 const css=`
-@font-face { font-family: "Klee One Relay"; src: url("_kanji_relay_klee_semibold.ttf") format("truetype"); font-weight: 600; }
-.card { background: #f8f4e9; color: #172b3b; margin: 0; padding: 10px; text-align: center; font-family: system-ui, sans-serif; }
-.relay-card { box-sizing: border-box; position: relative; min-height: calc(100vh - 20px); background: #fffaf0; border: 1px solid #b7c0c9; border-radius: 20px; }
-.relay-word { position: absolute; top: 50%; left: 15px; right: 15px; transform: translateY(-50%); font: 600 clamp(2.3rem, 13vw, 6.5rem)/1.3 "Klee One Relay", "Hiragino Mincho ProN", serif; }
+.card {
+  background: #fff;
+  color: #1b1b1b;
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+.relay-card {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 9vw, 3rem) .25rem 1rem;
+}
+.relay-word {
+  font: 700 clamp(2.3rem, 12.5vw, 5rem)/1.25 "YuKyokasho Yoko", "Hiragino Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
 .relay-character { position: relative; display: inline-block; vertical-align: baseline; }
-.relay-furigana { position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 750 clamp(.9rem, 3.9vw, 1.6rem)/1.2 system-ui, sans-serif; }
-.relay-meaning { position: absolute; top: calc(100% + clamp(16px, 4vh, 34px)); left: 0; right: 0; font: 500 clamp(1rem, 4vw, 1.45rem)/1.4 system-ui, sans-serif; }
-.nightMode.card, .night_mode .card { background: #22272c; color: #f1e9db; }
-.nightMode .relay-card, .night_mode .relay-card { background: #303840; border-color: #64717a; }
+.relay-furigana {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 clamp(.95rem, 3.8vw, 1.4rem)/1.2 "YuKyokasho Yoko", "Hiragino Sans", sans-serif;
+  -webkit-text-stroke: .2px currentColor;
+}
+.relay-meaning {
+  margin-top: clamp(1.2rem, 5vw, 2rem);
+  font: 400 clamp(1rem, 4.3vw, 1.35rem)/1.4 system-ui, sans-serif;
+}
+.nightMode.card, .night_mode .card { background: #1f2022; color: #f4f4f4; }
 `;
 const escapeHtml=value=>value.replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -63,7 +83,7 @@ function noteFor(chapter,card){
   };
 }
 
-async function sync(dryRun){
+async function sync(dryRun,applyStyle){
   const deckNames=await anki('deckNames');
   if(!deckNames.includes(parent))throw new Error('Open the Anki profile that contains '+parent+'.');
   const notes=chapters.flatMap(chapter=>chapter.cards.map(card=>noteFor(chapter,card)));
@@ -96,10 +116,15 @@ async function sync(dryRun){
   if(!hasModel){
     await anki('createModel',{modelName:model,inOrderFields:fields,css,isCloze:false,cardTemplates:[template]});
   }
-  const stored=await anki('getMediaFilesNames',{pattern:mediaName});
-  if(!stored.includes(mediaName)){
-    const font=await readFile(path.join(__dirname,'..','klee.ttf'));
-    await anki('storeMediaFile',{filename:mediaName,data:font.toString('base64')});
+  if(hasModel&&applyStyle){
+    const existing=await anki('modelTemplates',{modelName:model});
+    if(!Object.hasOwn(existing,template.Name))throw new Error('The Kanji Relay card template was renamed.');
+    await anki('updateModelTemplates',{model:{name:model,templates:{
+      [template.Name]:{Front:template.Front,Back:template.Back}
+    }}});
+    await anki('updateModelStyling',{model:{name:model,css}});
+    const actual=await anki('modelStyling',{modelName:model});
+    if(actual.css.trim()!==css.trim())throw new Error('Anki did not save the expected style.');
   }
   for(const deck of Object.keys(totals))await anki('createDeck',{deck});
   if(additions.length){
@@ -120,10 +145,10 @@ async function sync(dryRun){
 }
 
 const args=process.argv.slice(2);
-if(args.some(arg=>arg!=='--dry-run')){
-  console.error('Usage: node tools/sync-anki.cjs [--dry-run]');
+if(args.some(arg=>!['--dry-run','--apply-style'].includes(arg))){
+  console.error('Usage: node tools/sync-anki.cjs [--dry-run] [--apply-style]');
   process.exitCode=1;
-}else sync(args.includes('--dry-run')).catch(error=>{
+}else sync(args.includes('--dry-run'),args.includes('--apply-style')).catch(error=>{
   console.error(error.message);
   process.exitCode=1;
 });
