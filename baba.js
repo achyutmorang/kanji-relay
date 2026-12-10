@@ -231,10 +231,10 @@ const baba=(()=>{
         '<footer class="baba-study-footer"><p id="babaReadyCount" role="status"></p><ul class="baba-seats" id="babaStudySeats"></ul>'+
         '<div class="baba-study-actions" data-study-finish hidden><button id="babaReady" type="button"></button>'+
         (host?'<button id="babaStart" type="button" class="cta">Start game</button>':'')+'</div></footer></section>';
-      studyFeed.bind($('babaStudy'),b.studyCards,()=>{
+      studyFeed.bind($('babaStudy'),b.studyCards,{onShuffle:()=>{
         const current=host?viewFor(myId):state;
         if(current.baba.seats.some(seat=>seat.id===myId&&seat.ready))send('babaReady',{ready:false});
-      });
+      }});
     }
     const mine=b.seats.find(seat=>seat.id===myId);
     const ready=b.seats.filter(seat=>seat.ready).length;

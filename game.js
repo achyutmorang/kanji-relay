@@ -26,25 +26,25 @@ function record(card,correct){
   item.missed=!correct;
   try{localStorage.setItem(account.key('relayStats'),JSON.stringify(stats))}catch{}
 }
-// Solo practice history is independent of FSRS and multiplayer scores.
-let practiceOptions={level:'Intermediate',quiz:'Mixed',length:'10',order:'shuffle'};
+// Stars are saved on this device, separately from the Learn schedule.
+const practiceOptions={deck:'all',length:'max'};
 function practiceHistory(){
   try{return JSON.parse(localStorage.getItem(account.key('relayPractice')))||{}}catch{return {}}
 }
-function savePractice(card,correct){
-  const history=practiceHistory();
-  const item=history[card.word] ||= {pinned:false,recover:0};
-  if(correct===undefined)item.pinned=!item.pinned;
-  else if(correct)item.recover=Math.max(0,item.recover-1);
-  else item.recover=2;
-  try{localStorage.setItem(account.key('relayPractice'),JSON.stringify(history))}catch{}
+function selectedChapterCards(){
+  return chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
 }
-function isDifficult(item){return Boolean(item?.pinned||item?.recover)}
-function orderPractice(cards){
-  const shuffled=shuffle(cards);
-  if(mode!=='Solo'||state.order==='shuffle')return shuffled;
+function practiceDeck(){
+  const cards=selectedChapterCards();
+  if(practiceOptions.deck!=='starred')return cards;
   const history=practiceHistory();
-  return shuffled.sort((a,b)=>Number(isDifficult(history[b.word]))-Number(isDifficult(history[a.word])));
+  return cards.filter(card=>history[card.word]?.pinned);
+}
+function togglePracticeStar(card){
+  const history=practiceHistory();
+  const item=history[card.word]||{};
+  history[card.word]={...item,pinned:!item.pinned};
+  try{localStorage.setItem(account.key('relayPractice'),JSON.stringify(history))}catch{}
 }
 function ruby(card){
   const readings=card.readings.filter(r=>r.kind.startsWith('Kana')).map(r=>r.value);
@@ -76,12 +76,11 @@ const battleTimes=[10,20,30];
 const traceTimes=[30,60];
 const fastestBonus=25;
 const seconds=()=>state.roundSeconds??(state.level==='Expert'?10:20);
-const modeLabel=()=>mode!=='Solo'&&state.level==='Expert'?'Type without hints':answerModes[state.level];
+const modeLabel=()=>state.level==='Expert'?'Type without hints':answerModes[state.level];
 const typing=()=>state.level!=='Beginner';
-const timed=()=>mode!=='Solo'||state.level==='Expert';
 function updateChapterSummary(){
   const total=chapters.reduce((n,ch,i)=>n+(selected.has(i)?ch.cards.length:0),0);
-  if($('maxCards'))$('maxCards').textContent='Max ('+total+')';
+  if($('maxCards'))$('maxCards').textContent='Max ('+(screen==='Practice'?practiceDeck().length:total)+')';
   if($('chapterCount')){
     const namesText=selected.size===chapters.length?'All chapters':selected.size+' selected';
     $('chapterCount').textContent=namesText+' · '+total+' '+(total===1?'card':'cards');
@@ -99,15 +98,16 @@ function home(){
   const battleTimer=battle&&!joining?'<label for="roundSeconds">Time per question</label><select id="roundSeconds">'+
     battleTimes.map(n=>'<option value="'+n+'"'+(n===20?' selected':'')+'>'+n+' seconds</option>').join('')+
     '</select><small>First correct answer earns a '+fastestBonus+'-point Fastest Finger bonus.</small>':'';
-  const quiz='<label for="level">Answer mode</label><select id="level"><option value="Intermediate">Type the reading</option><option value="Beginner">Multiple choice</option><option value="Expert">'+(battle?'Type without hints':'Type in 10 seconds')+'</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option><option id="maxCards" value="max">Max</option></select></div></div>';
-  const order=screen==='Practice'?'<label for="order">Deck order</label><select id="order"><option value="shuffle">Shuffle all cards</option><option value="difficult">Difficult cards first</option></select><small>Missed cards stay difficult until you answer them correctly twice. You can also mark cards yourself.</small>':'';
-  const action=button(joining?'Join room':battle?'Create room':'Preview practice cards','start','cta');
-  const descriptions={Learn:'Review due cards and learn new words.',Practice:'Quiz yourself without changing your review schedule.',Battle:'Host a match or join your classmates.'};
+  const quiz='<label for="level">Answer mode</label><select id="level"><option value="Intermediate">Type the reading</option><option value="Beginner">Multiple choice</option><option value="Expert">Type without hints</option></select><small id="rules"></small><div class="row"><div><label for="quiz">Challenge</label><select id="quiz"><option>Mixed</option><option>Meaning</option><option>Reading</option><option>Reverse</option></select></div><div><label for="length">Questions</label><select id="length"><option>10</option><option>20</option><option>30</option><option id="maxCards" value="max">Max</option></select></div></div>';
+  const practiceControls='<label for="practiceDeck">Deck</label><select id="practiceDeck"><option value="all">All selected cards</option><option value="starred">★ Starred only</option></select>'+
+    '<label for="length">Cards</label><select id="length"><option>10</option><option>20</option><option>30</option><option id="maxCards" value="max">Max</option></select>';
+  const action=button(joining?'Join room':battle?'Create room':'Open flashcards','start','cta');
+  const descriptions={Learn:'Review due cards and learn new words.',Practice:'Flip through cards and star the ones you want to revisit.',Battle:'Host a match or join your classmates.'};
   app.innerHTML='<section id="setup"><div class="banner"><h2>'+screen+'</h2><p>'+descriptions[screen]+'</p></div>'+tabs+'<div class="workspace">'+
     '<section class="options">'+
     (joining?'':'<details id="chapterPicker"><summary><span>Chapters</span><small id="chapterCount"></small></summary><div class="chapter-list">'+list+'</div></details>')+
     identity+(joining?'<label for="room">Room code</label><input id="room" maxlength="6" inputmode="numeric" value="'+esc(invite)+'">':'')+
-    (learn?study.controls():(joining?'':battleMode+'<div id="quizOptions">'+quiz+order+battleTimer+'</div>'+
+    (learn?study.controls():(joining?'':!battle?practiceControls:battleMode+'<div id="quizOptions">'+quiz+battleTimer+'</div>'+
       (battle?'<div id="traceOptions" hidden><p>Take turns tracing one kanji while your friends guess its reading in kana or romaji.</p><label for="traceSeconds">Time per turn</label><select id="traceSeconds"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><label for="traceLength">Turns</label><select id="traceLength"><option>6</option><option>12</option><option value="max">All available kanji</option></select></div>':'')+babaOptions)+action)+'<div role="alert" class="alert" id="error"></div></section></div></section>';
   updateChapterSummary();
   if($('battleMode'))$('battleMode').onchange=()=>{
@@ -118,28 +118,36 @@ function home(){
     if(variant==='baba')baba.updatePicker();
   };
   if(learn){study.bind();return}
+  if(!battle){
+    $('practiceDeck').value=practiceOptions.deck;
+    $('length').value=practiceOptions.length;
+    $('practiceDeck').onchange=()=>{
+      practiceOptions.deck=$('practiceDeck').value;
+      updateChapterSummary();
+      $('error').textContent='';
+    };
+    $('length').onchange=()=>practiceOptions.length=$('length').value;
+    return;
+  }
   if(!joining){
     const update=()=>{
       const level=$('level').value;
       $('quiz').disabled=level!=='Beginner';
       if(level!=='Beginner')$('quiz').value='Reading';
-      else if(!practiceOptions.quiz||mode!=='Solo')$('quiz').value='Mixed';
-      $('rules').textContent=({Intermediate:mode==='Solo'?'Type a reading · 200 pts · no options':'Type a reading · 200 pts · options cost half',Beginner:'Four choices · 100 pts',Expert:battle?'Type a reading · 300 pts · no hints':'Type a reading · 300 pts · 10 seconds · no hints'})[level];
+      else $('quiz').value='Mixed';
+      $('rules').textContent=({Intermediate:'Type a reading · 200 pts · options cost half',Beginner:'Four choices · 100 pts',Expert:'Type a reading · 300 pts · no hints'})[level];
     };
-    if(mode==='Solo'){
-      for(const field of ['level','quiz','length','order'])$(field).value=practiceOptions[field];
-    }
     $('level').onchange=update;
     update();
   }
 }
 function questions(cards,count,quiz){
-  if(typing()||quiz==='Reading')return orderPractice(cards).filter(c=>accepted(c).length).slice(0,count).map(card=>{
+  if(typing()||quiz==='Reading')return shuffle(cards).filter(c=>accepted(c).length).slice(0,count).map(card=>{
     const valid=accepted(card),answer=valid[0];
     const distractors=[...new Set(pool.map(c=>accepted(c)[0]).filter(v=>v&&!valid.includes(v)))];
     return {card,kind:'Reading',answer,options:shuffle([answer,...shuffle(distractors).slice(0,3)])};
   });
-  return orderPractice(cards).slice(0,count).map(card=>{
+  return shuffle(cards).slice(0,count).map(card=>{
     const kind=quiz==='Mixed'?shuffle(reading(card)?['Reading','Meaning','Reverse']:['Meaning','Reverse'])[0]:quiz;
     const answer=c=>kind==='Meaning'?c.meaning:kind==='Reading'?reading(c):c.word;
     const choices=[...new Set(shuffle(pool).map(answer).filter(v=>v&&v!==answer(card)))].slice(0,3);
@@ -150,7 +158,7 @@ function fail(message){
   clearTimeout(timer);clearTimeout(timeout);
   app.innerHTML='<div class="panel"><h2>'+esc(message)+'</h2><a href="./">Back to lobby</a></div>';
 }
-function player(name){return {name,score:0,streak:0,bestStreak:0,ready:false,choice:null,misses:[]}}
+function player(name){return {name,score:0,streak:0,ready:false,choice:null,misses:[]}}
 function broadcast(){
   for(const c of connections.values()){
     if(!c.open)continue;
@@ -161,14 +169,15 @@ function broadcast(){
 }
 async function start(){
   if(busy)return;
+  if(mode==='Solo')return openPracticeDeck();
   const nickname=$('nickname')?.value.trim()||'';
   const code=$('room')?.value.trim();
-  if(mode!=='Solo'&&!nickname)return $('error').textContent='Enter a nickname.';
+  if(!nickname)return $('error').textContent='Enter a nickname.';
   if(mode==='Join'&&!/^\d{6}$/.test(code))return $('error').textContent='Enter the six-digit room code.';
   host=mode!=='Join';
   if(host){
-    pool=chapters.filter((_,i)=>selected.has(i)).flatMap(ch=>ch.cards);
-    if(pool.length<($('battleMode')?.value==='baba'||mode==='Solo'?1:4))return $('error').textContent='Pick at least one chapter.';
+    pool=selectedChapterCards();
+    if(pool.length<($('battleMode')?.value==='baba'?1:4))return $('error').textContent='Pick at least one chapter.';
     state={phase:'lobby',level:$('level').value,players:{host:player(nickname||'You')},index:0,quiz:$('quiz').value,count:$('length').value==='max'?pool.length:Number($('length').value),titles:chapters.filter((_,i)=>selected.has(i)).map(ch=>names[ch.id]||ch.title),game:0};
     if($('battleMode')?.value==='baba'){
       pool=baba.deck();
@@ -188,14 +197,9 @@ async function start(){
       state.variant='trace';
       state.roundSeconds=traceTimes.includes(duration)?duration:60;
       state.count=Math.min(available,count==='max'?available:Number(count));
-    }else if(mode!=='Solo'){
+    }else{
       const duration=Number($('roundSeconds').value);
       state.roundSeconds=battleTimes.includes(duration)?duration:20;
-    }
-    if(mode==='Solo'){
-      for(const field of ['level','quiz','length','order'])practiceOptions[field]=$(field).value;
-      state.order=practiceOptions.order;
-      return begin();
     }
     state.code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
   }
@@ -255,35 +259,36 @@ async function start(){
 }
 let queue=[];
 let submissionOrder=0;
-function begin(review){
+function begin(){
   if(state.variant==='baba')return baba.begin();
   if(state.variant==='trace')return trace.begin();
-  queue=questions(review||pool,state.count,state.quiz);
+  queue=questions(pool,state.count,state.quiz);
   if(!queue.length)return fail('This chapter has no matching questions.');
   state.game++;state.total=queue.length;state.index=0;
   for(const p of Object.values(state.players))Object.assign(p,player(p.name));
-  if(mode==='Solo'){
-    state.phase='practiceStudy';
-    return drawPracticeStudy();
-  }
   ask();
 }
-function drawPracticeStudy(){
-  const roundCards=new Set(queue.map(q=>q.card));
-  const preview=pool.filter(card=>roundCards.has(card));
-  app.innerHTML='<section class="panel" id="practiceStudy"><h2>Study before practice</h2>'+
-    '<p>Tap to flip · Swipe left for the next card</p>'+
-    studyFeed.markup()+
-    '<footer class="practice-study-actions" data-study-finish hidden>'+button('Rebuild deck','rebuild')+
-    button('Start practice','startPractice','cta')+'</footer></section>';
-  studyFeed.bind($('practiceStudy'),preview);
+function openPracticeDeck(){
+  const eligible=practiceDeck();
+  if(!eligible.length){
+    $('error').textContent=practiceOptions.deck==='starred'?'No starred cards in the selected chapters. Open all cards to star some.':'Select at least one chapter.';
+    return;
+  }
+  const cards=practiceOptions.length==='max'?eligible:shuffle(eligible).slice(0,Number(practiceOptions.length));
+  app.innerHTML='<section class="panel" id="practiceStudy"><h2>'+ (practiceOptions.deck==='starred'?'Starred flashcards':'Practice flashcards')+'</h2>'+
+    '<p>Tap to flip · Swipe to move · Star difficult cards</p>'+
+    studyFeed.markup({showStar:true})+
+    '<footer class="practice-study-actions">'+button('Back to Practice setup','rebuild')+'</footer></section>';
+  studyFeed.bind($('practiceStudy'),cards,{
+    stars:{has:card=>Boolean(practiceHistory()[card.word]?.pinned),toggle:togglePracticeStar}
+  });
 }
 function ask(){
   submissionOrder=0;
   state.phase='question';state.q=queue[state.index];submitted=false;
-  for(const p of Object.values(state.players))Object.assign(p,{choice:null,entered:'',hint:false,bonus:0,gain:0,steal:false,fastest:false,submissionOrder:0});
+  for(const p of Object.values(state.players))Object.assign(p,{choice:null,hint:false,bonus:0,gain:0,steal:false,fastest:false,submissionOrder:0});
   state.until=Date.now()+seconds()*1000;
-  if(timed())timer=setTimeout(reveal,seconds()*1000);
+  timer=setTimeout(reveal,seconds()*1000);
   broadcast();
 }
 const everyoneAnswered=()=>Object.values(state.players).every(p=>p.choice!==null);
@@ -293,19 +298,18 @@ function handle(id,msg){
   if(msg.type==='ready'&&state.phase==='lobby'){p.ready=!p.ready;broadcast();return}
   if(state.phase!=='question'||msg.game!==state.game||msg.index!==state.index||p.choice!==null)return;
   const receivedAt=Date.now();
-  if(timed()&&receivedAt>=state.until)return reveal();
+  if(receivedAt>=state.until)return reveal();
   if(msg.type==='hint'&&state.level==='Intermediate'){p.hint=true;broadcast();return}
   if(msg.type!=='pick'||typeof msg.value!=='string'||msg.value.length>80)return;
   if(typing()&&!p.hint){
     const kana=normalize(msg.value);
     p.choice=accepted(state.q.card).includes(kana)?state.q.answer:'';
-    if(mode==='Solo')p.entered=kana;
   }else{
     if(!state.q.options.includes(msg.value))return;
     p.choice=msg.value;
   }
   p.submissionOrder=++submissionOrder;
-  if(timed())p.bonus=Math.ceil(50*Math.max(0,state.until-receivedAt)/(seconds()*1000));
+  p.bonus=Math.ceil(50*Math.max(0,state.until-receivedAt)/(seconds()*1000));
   if(everyoneAnswered())reveal();else broadcast();
 }
 function reveal(){
@@ -315,7 +319,7 @@ function reveal(){
   const players=Object.values(state.players);
   const correctPlayers=players.filter(p=>p.choice===state.q.answer);
   const alone=players.length>1&&correctPlayers.length===1;
-  const fastest=mode!=='Solo'&&players.length>1
+  const fastest=players.length>1
     ? correctPlayers.reduce((first,p)=>!first||p.submissionOrder<first.submissionOrder?p:first,null)
     : null;
   for(const p of players){
@@ -324,7 +328,6 @@ function reveal(){
       p.steal=alone;
       p.fastest=p===fastest;
       const combo=1+Math.min(4,p.streak++)/4;
-      p.bestStreak=Math.max(p.bestStreak||0,p.streak);
       const final=state.index===state.total-1?2:1;
       p.gain=Math.round((base+p.bonus+(alone?50:0)+(p.fastest?fastestBonus:0))*combo*final/(p.hint?2:1));
       p.score+=p.gain;
@@ -332,7 +335,6 @@ function reveal(){
   }
   const correct=state.players.host.choice===state.q.answer;
   record(state.q.card,correct);
-  if(mode==='Solo')savePractice(state.q.card,correct);
   broadcast();
 }
 function draw(){
@@ -359,17 +361,15 @@ function draw(){
     }
   }else if(state.phase==='end'){
     const winners=people.filter(p=>p.score===people[0].score);
-    if(mode!=='Solo'&&people.length>1&&winners.length===1&&winners[0]===mine)players.win(state.game);
-    html='<div class="tag">Final score</div><h2>'+esc(mode==='Solo'?(state.total-mine.misses.length)+' / '+state.total+' correct':winners.map(p=>p.name).join(' & ')+(winners.length>1?' tied!':' wins!'))+'</h2>'+scores;
+    if(people.length>1&&winners.length===1&&winners[0]===mine)players.win(state.game);
+    html='<div class="tag">Final score</div><h2>'+esc(winners.map(p=>p.name).join(' & ')+(winners.length>1?' tied!':' wins!'))+'</h2>'+scores;
     if(mine.misses.length)html+='<h3>Words to revisit</h3>'+mine.misses.map(c=>line(ruby(c),esc(c.meaning))).join('');
-    if(mode==='Solo')html+='<p>Best streak · '+(mine.bestStreak||0)+'</p>';
-    if(host)html+=button(mode==='Solo'?'Remix this deck':'Rematch lobby','again','cta');
-    if(mode==='Solo'&&mine.misses.length)html+=button('Comeback round · Retry misses','retry','cta');
+    if(host)html+=button('Rematch lobby','again','cta');
     if(!host)html+='<p>Waiting for the host to start a rematch.</p>';
   }else{
     const q=state.q,shown=state.phase==='answer';
     html='<div class="bar"><strong>Round '+(state.index+1)+' / '+state.total+'</strong><span>'+mine.score+' pts</span></div><progress max="'+state.total+'" value="'+(state.index+1)+'"></progress>';
-    if(!shown&&timed())html+='<div id="clock"></div>';
+    if(!shown)html+='<div id="clock"></div>';
     html+='<div class="tag">'+(shown?(mine.choice===q.answer?'Correct · +'+mine.gain+' · Streak '+mine.streak+(mine.steal?' · Steal!':''):'Answer'):typing()&&!mine.hint?'Type a reading':q.kind==='Reverse'?'Choose the kanji':q.kind==='Reading'?'Choose the reading':'Choose the meaning')+'</div>';
     html+=shown||q.kind!=='Reverse'?'<div class="word" lang="ja">'+(shown?ruby(q.card):esc(q.card.word))+'</div>':'<h2>'+esc(q.card.meaning)+'</h2>';
     if(shown)html+='<p>'+esc(q.card.meaning)+'</p>'+q.card.readings.filter(r=>!r.kind.startsWith('Kana')).map(r=>'<p>'+esc(r.kind.replace(/ \d+$/,''))+'　'+esc(r.value)+'</p>').join('');
@@ -377,25 +377,15 @@ function draw(){
     if(typing()&&!mine.hint){
       if(!shown)html+=submitted||mine.choice!==null?'<p>Answer locked in</p>':
         '<form id="response"><input id="typed" aria-label="Reading" placeholder="Hiragana or romaji" maxlength="80" required autocomplete="off" autocapitalize="none" spellcheck="false"><button class="cta">Lock answer</button></form>'+
-        (mode==='Solo'?button('Skip and reveal','skip'):state.level==='Intermediate'?button('Show options · Half points','hint'):'');
-      else html+=(mode==='Solo'&&mine.entered&&mine.choice!==q.answer?'<p>Your reading · '+esc(mine.entered)+'</p>':'')+'<p class="correct"  lang="ja">'+esc(q.answer)+'</p>';
+        (state.level==='Intermediate'?button('Show options · Half points','hint'):'');
+      else html+='<p class="correct"  lang="ja">'+esc(q.answer)+'</p>';
     }else html+='<div class="choices">'+q.options.map((v,i)=>'<button data-act="pick'+i+'" '+(shown||submitted||mine.choice!==null?'disabled':'')+' class="'+(shown&&v===q.answer?'correct':v===mine.choice?(shown?'wrong':'picked'):'')+'">'+esc(v)+'</button>').join('')+'</div>';
     if(shown){
-      if(mode==='Solo'){
-        const pinned=practiceHistory()[q.card.word]?.pinned;
-        html+='<div class="practice-tools"><button data-act="pin" aria-pressed="'+Boolean(pinned)+'">'+(pinned?'Marked difficult':'Mark difficult')+'</button></div>';
-      }
-      if(mode!=='Solo'){
-        const winner=people.find(p=>p.fastest);
-        if(winner)html+='<p class="fastest"><strong>⚡ Fastest Finger</strong> · '+esc(winner.name)+'</p>';
-        html+=scores;
-      }
+      const winner=people.find(p=>p.fastest);
+      if(winner)html+='<p class="fastest"><strong>⚡ Fastest Finger</strong> · '+esc(winner.name)+'</p>';
+      html+=scores;
       html+=host?button(state.index+1===state.total?'See results':'Next question','next','cta'):'<p>Waiting for the host…</p>';
-    }else if(mode!=='Solo')html+='<p>'+people.filter(p=>p.choice!==null).length+' / '+people.length+' locked in</p>';
-  }
-  if(mode==='Solo'){
-    html+='<div class="practice-tools">'+button('Rebuild deck','rebuild')+
-      (state.phase!=='end'&&state.total-state.index>2?button('Shuffle upcoming cards','shuffleUpcoming'):'')+'</div><p id="practiceStatus" role="status"></p>';
+    }else html+='<p>'+people.filter(p=>p.choice!==null).length+' / '+people.length+' locked in</p>';
   }
   if($('typed')&&state.phase==='question'&&!submitted&&!mine.hint&&mine.choice===null&&app.dataset.turn===state.game+'-'+state.index){
     app.querySelector('.panel').lastElementChild.textContent=people.filter(p=>p.choice!==null).length+' / '+people.length+' locked in';
@@ -428,35 +418,12 @@ app.onclick=e=>{
     if($('battleMode')?.value==='baba')baba.updatePicker();
     const b=e.target.closest('button');b.setAttribute('aria-pressed',selected.has(idx));b.querySelector('i').textContent=selected.has(idx)?'✓':'○';return;
   }
-  if(action==='skip'&&mode==='Solo')return sendAnswer('pick','');
   if(action==='hint'){state.players[myId].hint=true;return sendAnswer('hint')}
   if(action==='start')return start();
-  if(mode==='Solo'&&state){
-    if(action==='startPractice'&&state.phase==='practiceStudy'){
-      window.scrollTo(0,0);
-      return ask();
-    }
-    if(action==='pin'&&state.phase==='answer'){
-      savePractice(state.q.card);
-      const pinned=Boolean(practiceHistory()[state.q.card.word]?.pinned);
-      const target=e.target.closest('button');
-      target.textContent=pinned?'Marked difficult':'Mark difficult';
-      target.setAttribute('aria-pressed',pinned);
-      return;
-    }
-    if(action==='shuffleUpcoming'){
-      const next=state.index+1;
-      queue.splice(next,queue.length-next,...shuffle(queue.slice(next)));
-      $('practiceStatus').textContent='Upcoming cards shuffled.';
-      return;
-    }
-    if(action==='rebuild'){
-      clearTimeout(timer);
-      state=null;
-      home();
-      window.scrollTo(0,0);
-      return;
-    }
+  if(action==='rebuild'&&$('practiceStudy')){
+    home();
+    window.scrollTo(0,0);
+    return;
   }
   if(action==='ready'||action.startsWith('pick')){
     const msg={type:'ready'};
@@ -477,9 +444,8 @@ app.onclick=e=>{
     if(++state.index<state.total)ask();else{state.phase='end';broadcast()}
   }
   if(action==='again'&&state.phase==='end'){
-    if(mode==='Solo')begin();else{state.phase='lobby';broadcast()}
+    state.phase='lobby';broadcast()
   }
-  if(action==='retry'&&state.phase==='end')begin(state.players.host.misses);
 };
 function progressHTML(){
   const list=Object.values(stats);

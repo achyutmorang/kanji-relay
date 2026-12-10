@@ -1,7 +1,7 @@
 'use strict';
 
 const studyFeed={
-  markup(){
+  markup({showStar=false}={}){
     return '<div class="study-feed"><div class="study-stack">'+
       '<div class="study-under-card" aria-hidden="true"><span lang="ja"></span></div>'+
       '<button type="button" class="study-card" aria-pressed="false">'+
@@ -15,10 +15,11 @@ const studyFeed={
         '<span class="study-count" role="status" aria-atomic="true"></span>'+
         '<button type="button" data-study-next aria-label="Next card">›</button>'+
         '<button type="button" data-study-shuffle>Shuffle</button>'+
+        (showStar?'<button type="button" data-study-star aria-label="Star card" aria-pressed="false" title="Star card">☆</button>':'')+
         '<button type="button" data-study-fullscreen aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">⛶</button>'+
       '</div><p class="study-feedback" role="status"></p></div>';
   },
-  bind(container,cards,onShuffle){
+  bind(container,cards,{onShuffle,stars}={}){
     const card=container.querySelector('.study-card');
     const front=card.querySelector('.study-front');
     const back=card.querySelector('.study-back');
@@ -29,6 +30,7 @@ const studyFeed={
     const next=container.querySelector('[data-study-next]');
     const shuffleButton=container.querySelector('[data-study-shuffle]');
     const fullscreenButton=container.querySelector('[data-study-fullscreen]');
+    const starButton=container.querySelector('[data-study-star]');
     const counter=container.querySelector('.study-count');
     const feedback=container.querySelector('.study-feedback');
     const finish=container.querySelector('[data-study-finish]');
@@ -43,6 +45,22 @@ const studyFeed={
       front.setAttribute('aria-hidden',String(flipped));
       back.setAttribute('aria-hidden',String(!flipped));
     }
+    function renderStar(){
+      if(!starButton)return;
+      const starred=stars.has(deck[index]);
+      const action=starred?'Remove star':'Star card';
+      starButton.textContent=starred?'★':'☆';
+      starButton.setAttribute('aria-label',action);
+      starButton.setAttribute('aria-pressed',String(starred));
+      starButton.title=action;
+    }
+    if(starButton)starButton.onclick=()=>{
+      if(leaving)return;
+      stars.toggle(deck[index]);
+      renderStar();
+      feedback.textContent=stars.has(deck[index])?'Card starred':'Star removed';
+    };
+
     function render(){
       faces.classList.add('study-reset');
       flip(false);
@@ -57,6 +75,7 @@ const studyFeed={
       next.disabled=index===deck.length-1;
       shuffleButton.disabled=deck.length<2;
       if(finish)finish.hidden=index!==deck.length-1;
+      renderStar();
     }
     const position=x=>'translateX('+x+'px) rotate('+Math.max(-12,Math.min(12,x/22))+'deg)';
 

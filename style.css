@@ -70,7 +70,6 @@ nav[aria-label] button[aria-current=page]{background:#b53424;color:white}
 @media(max-width:600px){.identity span{display:block;max-width:22vw;font-size:12px}.identity{gap:4px}}
 #activity{margin-top:20px;text-align:left}.calendar{display:grid;grid-template-columns:30px repeat(13,minmax(0,1fr));grid-template-rows:18px repeat(7,clamp(15px,2vw,22px));gap:4px;margin:12px 0;font-size:11px;color:#506273;align-items:center}.calendar span{grid-row:1;white-space:nowrap}.calendar .heat{padding:0;border:none;border-radius:4px;height:100%;width:100%}.h0{background:#ebe8dd}.h1{background:#f7ceab}.h2{background:#ef9965}.h3{background:#d65b36}.h4{background:#942e23}.calendar .heat:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid #172b3b;outline-offset:1px}.scale,.scale span{display:flex;align-items:center;gap:4px}.scale{flex-wrap:wrap;gap:9px;font-size:11px;color:#506273;margin-top:9px}.scale i{width:11px;height:11px;border-radius:3px}#dayInfo{font-size:14px;font-weight:600}
 @media(max-width:760px){.calendar{gap:3px;grid-template-rows:18px repeat(7,20px)}}
-.practice-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}.practice-tools button{font-size:14px;padding:8px 12px}.practice-tools [aria-pressed=true]{border-color:#b53424;background:#f5e6d9}#practiceStatus{font-size:14px;min-height:1.5em;margin:8px 0}
 .fastest{background:#f5e6d9;border:1px solid #b5342450;border-radius:10px;padding:8px 12px;margin:14px 0;color:#802a1f}
 .trace-board{display:block;width:min(100%, min(54vh,440px));height:auto;aspect-ratio:1;margin:8px auto;background:#fffcf5;border:1px solid #b8ab99;border-radius:14px}.trace-board.draw-touch{touch-action:none;user-select:none}.trace-controls{display:flex;gap:8px;justify-content:center}.trace-controls button{font:600 clamp(32px,12vw,56px) Klee;min-width:70px}.trace-board+h2,#tracePanel h2{margin:8px 0}#traceGuess{display:flex;gap:8px;align-items:center;max-width:440px;margin:auto}#traceGuess input{flex:1;min-width:0}#traceGuess button{width:auto;margin:0}#tracePanel small a{font-size:inherit;letter-spacing:normal}
 header:has(#menuToggle){position:sticky;top:0;z-index:9;background:#f8f4e9;justify-content:flex-start}
@@ -163,17 +162,18 @@ body:has(.study-feed) #sync{display:none}
 .study-under-card.is-visible{display:grid}
 .study-navigation [data-study-shuffle]{width:auto;padding:0 12px;font-size:14px}
 .study-feedback{margin:0 0 4px;font-size:13px;color:#526374}.study-feedback:empty{display:none}
-@media(max-width:390px){.study-navigation{gap:12px}}
+@media(max-width:390px){.study-navigation{gap:7px}}
 
 
 body:has(.study-immersive){overflow:hidden;overscroll-behavior:none}
 body:has(.study-immersive)>header{visibility:hidden}
-:is(#babaStudy,#practiceStudy).study-immersive{position:fixed;inset:0;z-index:30;width:100%;max-width:none;height:100dvh;margin:0;padding:0;background:#fffaf0;overflow:hidden}
+:is(#babaStudy,#practiceStudy).study-immersive{position:fixed;inset:0;z-index:30;width:100%;max-width:none;height:100dvh;margin:0;padding:0;background:#263747;overflow:hidden}
 .study-immersive>h2,.study-immersive>p{display:none}
 .study-immersive .study-feed{position:absolute;inset:0;margin:0;touch-action:none}
 .study-immersive .study-stack{width:100%;height:100%;margin:0}
-.study-immersive .study-face,.study-immersive .study-under-card{border:0;border-radius:0;box-shadow:none;padding:20px 16px max(84px,env(safe-area-inset-bottom))}
-.study-immersive .study-face,.study-immersive .study-under-card{background:#fffaf0}
+.study-immersive .study-face,.study-immersive .study-under-card{margin:6px;border:2px solid #657989;border-radius:18px;box-shadow:0 6px 20px #07141f70;padding:20px 16px max(84px,env(safe-area-inset-bottom))}
+.study-immersive .study-face{background:#fffaf0}
+.study-immersive .study-under-card{background:#eaf0f3;border-color:#9aadb9}
 .study-immersive .study-back{background:#f5e6d9}
 .study-immersive .study-navigation{position:absolute;z-index:3;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));gap:5px;padding:5px;border-radius:12px;background:#fffaf0ee;border:1px solid #172b3b25}
 .study-immersive .study-navigation button{width:38px;height:38px}
@@ -183,3 +183,5 @@ body:has(.study-immersive)>header{visibility:hidden}
 .study-immersive>footer[hidden]{display:none}
 .study-immersive #babaStudySeats{display:none}
 .study-immersive .baba-study-actions button,.study-immersive .practice-study-actions button{padding:7px 10px;font-size:13px}
+
+.study-navigation [data-study-star]{color:#584621}.study-navigation [data-study-star][aria-pressed=true]{color:#854c0c;background:#f5dfab;border-color:#ae823f}
