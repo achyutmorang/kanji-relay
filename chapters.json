@@ -3250,5 +3250,713 @@
         ]
       }
     ]
+  },
+  {
+    "id": "1",
+    "part": 2,
+    "title": "Address",
+    "cards": [
+      {
+        "word": "住",
+        "meaning": "reside",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "す（む）"
+          }
+        ],
+        "preferredReadings": [
+          "ジュウ",
+          "すむ"
+        ]
+      },
+      {
+        "word": "住む",
+        "meaning": "to live somewhere",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "す"
+          }
+        ]
+      },
+      {
+        "word": "住民",
+        "meaning": "residents",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "みん"
+          }
+        ]
+      },
+      {
+        "word": "所",
+        "meaning": "place",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ショ、ジョ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ところ、どころ"
+          }
+        ],
+        "preferredReadings": [
+          "ショ",
+          "ところ",
+          "ジョ"
+        ]
+      },
+      {
+        "word": "住所",
+        "meaning": "address",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょ"
+          }
+        ]
+      },
+      {
+        "word": "台所",
+        "meaning": "kitchen",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "だい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "どころ"
+          }
+        ]
+      },
+      {
+        "word": "場所",
+        "meaning": "location",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ば"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょ"
+          }
+        ]
+      },
+      {
+        "word": "京",
+        "meaning": "capital city",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キョウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "みやこ"
+          }
+        ]
+      },
+      {
+        "word": "東京",
+        "meaning": "Tokyo",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きょう"
+          }
+        ]
+      },
+      {
+        "word": "京都",
+        "meaning": "Kyoto",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "と"
+          }
+        ]
+      },
+      {
+        "word": "都",
+        "meaning": "metropolis",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ト、ツ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "みやこ"
+          }
+        ]
+      },
+      {
+        "word": "東京都",
+        "meaning": "Tokyo Metropolis",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "と"
+          }
+        ]
+      },
+      {
+        "word": "都合がいい",
+        "meaning": "convenient",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "つ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ごう"
+          }
+        ]
+      },
+      {
+        "word": "首都",
+        "meaning": "national capital",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しゅ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "と"
+          }
+        ]
+      },
+      {
+        "word": "府",
+        "meaning": "urban prefecture",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "フ"
+          }
+        ]
+      },
+      {
+        "word": "京都府",
+        "meaning": "Kyoto Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "と"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "ふ"
+          }
+        ]
+      },
+      {
+        "word": "大阪府",
+        "meaning": "Osaka Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おお"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "さか"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "ふ"
+          }
+        ]
+      },
+      {
+        "word": "政府",
+        "meaning": "government",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "せい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ふ"
+          }
+        ]
+      },
+      {
+        "word": "県",
+        "meaning": "prefecture",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ケン"
+          }
+        ]
+      },
+      {
+        "word": "山口県",
+        "meaning": "Yamaguchi Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やま"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぐち"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "県知事",
+        "meaning": "prefectural governor",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "けん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ち"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "じ"
+          }
+        ]
+      },
+      {
+        "word": "市",
+        "meaning": "city, market",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "シ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "いち"
+          }
+        ]
+      },
+      {
+        "word": "京都市",
+        "meaning": "Kyoto City",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "と"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "し"
+          }
+        ]
+      },
+      {
+        "word": "市長",
+        "meaning": "city mayor",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "し"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "市場",
+        "meaning": "market",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いち"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ば"
+          }
+        ]
+      },
+      {
+        "word": "区",
+        "meaning": "ward",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ク"
+          }
+        ]
+      },
+      {
+        "word": "北区",
+        "meaning": "Kita Ward",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きた"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "く"
+          }
+        ]
+      },
+      {
+        "word": "文京区",
+        "meaning": "Bunkyo Ward",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ぶん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "く"
+          }
+        ]
+      },
+      {
+        "word": "区長",
+        "meaning": "ward mayor",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "く"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "町",
+        "meaning": "town",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "チョウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "まち"
+          }
+        ]
+      },
+      {
+        "word": "下町",
+        "meaning": "traditional downtown district",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "した"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "まち"
+          }
+        ]
+      },
+      {
+        "word": "町長",
+        "meaning": "town mayor",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ちょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "村",
+        "meaning": "village",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ソン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "むら"
+          }
+        ]
+      },
+      {
+        "word": "村人",
+        "meaning": "villager",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "むら"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "びと"
+          }
+        ]
+      },
+      {
+        "word": "村長",
+        "meaning": "village head",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "そん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ちょう"
+          }
+        ]
+      },
+      {
+        "word": "北海道",
+        "meaning": "Hokkaido",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ほっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かい"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "どう"
+          }
+        ]
+      },
+      {
+        "word": "秋田県",
+        "meaning": "Akita Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あき"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "た"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "青森県",
+        "meaning": "Aomori Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あお"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "もり"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "広島県",
+        "meaning": "Hiroshima Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ひろ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しま"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "長野県",
+        "meaning": "Nagano Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "なが"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "の"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "沖縄県",
+        "meaning": "Okinawa Prefecture",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おき"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "なわ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "けん"
+          }
+        ]
+      },
+      {
+        "word": "都合",
+        "meaning": "circumstances, availability",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "つ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ごう"
+          }
+        ]
+      },
+      {
+        "word": "天気",
+        "meaning": "weather",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "てん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "横浜市",
+        "meaning": "Yokohama City",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よこ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "はま"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "し"
+          }
+        ]
+      },
+      {
+        "word": "箱根町",
+        "meaning": "Hakone Town",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はこ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ね"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "まち"
+          }
+        ]
+      },
+      {
+        "word": "山川村",
+        "meaning": "Yamakawa Village",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "やま"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "かわ"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "むら"
+          }
+        ]
+      }
+    ]
   }
 ]

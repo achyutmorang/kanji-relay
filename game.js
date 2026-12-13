@@ -78,9 +78,16 @@ function updateChapterSummary(){
     $('chapterCount').textContent=namesText+' · '+total+' '+(total===1?'card':'cards');
   }
 }
+function chapterTitle(chapter){
+  return chapter.part===2?chapter.title:names[chapter.id]||chapter.title;
+}
+function chapterLabel(chapter){
+  if(chapter.id==='extra')return 'Bonus';
+  return (chapter.part===2?'Part 2 · ':'')+'Chapter '+chapter.id;
+}
 function home(){
   const joining=mode==='Join';
-  const list=chapters.map((ch,i)=>'<button class="chap" data-act="ch'+i+'" aria-pressed="'+selected.has(i)+'"><span lang="ja">'+esc(ch.cards[0].word)+'</span><strong>'+esc(names[ch.id]||ch.title)+'<small>'+esc(ch.id==='extra'?'Bonus':'Chapter '+ch.id)+' · '+ch.cards.length+' cards</small></strong><i>'+(selected.has(i)?'✓':'○')+'</i></button>').join('');
+  const list=chapters.map((ch,i)=>'<button class="chap" data-act="ch'+i+'" aria-pressed="'+selected.has(i)+'"><span lang="ja">'+esc(ch.cards[0].word)+'</span><strong>'+esc(chapterTitle(ch))+'<small>'+esc(chapterLabel(ch))+' · '+ch.cards.length+' cards</small></strong><i>'+(selected.has(i)?'✓':'○')+'</i></button>').join('');
   const learn=screen==='Learn',battle=screen==='Battle';
   const tabs=battle?'<div class="tabs row">'+['Host','Join'].map(m=>button(m,m,m===mode?'selected':'')).join('')+'</div>':'';
   const nickname=$('nickname')?.value||players.name;
@@ -170,7 +177,7 @@ async function start(){
   if(host){
     pool=selectedChapterCards();
     if(pool.length<($('battleMode')?.value==='baba'?1:4))return $('error').textContent='Pick at least one chapter.';
-    state={phase:'lobby',level:$('level').value,players:{host:player(nickname||'You')},index:0,quiz:$('quiz').value,count:$('length').value==='max'?pool.length:Number($('length').value),titles:chapters.filter((_,i)=>selected.has(i)).map(ch=>names[ch.id]||ch.title),game:0};
+    state={phase:'lobby',level:$('level').value,players:{host:player(nickname||'You')},index:0,quiz:$('quiz').value,count:$('length').value==='max'?pool.length:Number($('length').value),titles:chapters.filter((_,i)=>selected.has(i)).map(ch=>ch.part===2?'Part 2 · '+chapterTitle(ch):chapterTitle(ch)),game:0};
     if($('battleMode')?.value==='baba'){
       pool=baba.deck();
       if(!pool.length)return $('error').textContent='Select at least one word to play.';
@@ -448,6 +455,6 @@ function progressHTML(){
 
 };
 
-fetch('chapters.json?v=37').then(r=>r.json()).then(data=>{
+fetch('chapters.json?v=38').then(r=>r.json()).then(data=>{
   chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));
