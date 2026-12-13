@@ -3958,5 +3958,571 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2",
+    "part": 2,
+    "title": "Adjectives 1",
+    "cards": [
+      {
+        "word": "明",
+        "meaning": "bright, clear",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "メイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あか（るい）"
+          }
+        ],
+        "preferredReadings": [
+          "メイ",
+          "あかるい"
+        ]
+      },
+      {
+        "word": "明るい",
+        "meaning": "bright, cheerful",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あか"
+          }
+        ]
+      },
+      {
+        "word": "明日",
+        "meaning": "tomorrow",
+        "readings": [],
+        "kanaGroups": [
+          {
+            "glyph": "明日",
+            "reading": "あした、あす"
+          }
+        ]
+      },
+      {
+        "word": "説明",
+        "meaning": "explanation",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "せつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "めい"
+          }
+        ]
+      },
+      {
+        "word": "発明",
+        "meaning": "invention",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "はつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "めい"
+          }
+        ]
+      },
+      {
+        "word": "暗",
+        "meaning": "dark, dim",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "アン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "くら（い）"
+          }
+        ],
+        "preferredReadings": [
+          "アン",
+          "くらい"
+        ]
+      },
+      {
+        "word": "暗い",
+        "meaning": "dark",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "くら"
+          }
+        ]
+      },
+      {
+        "word": "暗号",
+        "meaning": "secret code",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ごう"
+          }
+        ]
+      },
+      {
+        "word": "遠",
+        "meaning": "distant",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "エン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "とお（い）"
+          }
+        ],
+        "preferredReadings": [
+          "エン",
+          "とおい"
+        ]
+      },
+      {
+        "word": "遠い",
+        "meaning": "far away",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とお"
+          }
+        ]
+      },
+      {
+        "word": "遠足",
+        "meaning": "excursion, school outing",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "えん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "そく"
+          }
+        ]
+      },
+      {
+        "word": "近",
+        "meaning": "near, close",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ちか（い）"
+          }
+        ],
+        "preferredReadings": [
+          "キン",
+          "ちかい"
+        ]
+      },
+      {
+        "word": "近い",
+        "meaning": "nearby",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ちか"
+          }
+        ]
+      },
+      {
+        "word": "近所",
+        "meaning": "neighborhood",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じょ"
+          }
+        ]
+      },
+      {
+        "word": "最近",
+        "meaning": "recently",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きん"
+          }
+        ]
+      },
+      {
+        "word": "強",
+        "meaning": "strong",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キョウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "つよ（い）"
+          }
+        ],
+        "preferredReadings": [
+          "キョウ",
+          "つよい"
+        ]
+      },
+      {
+        "word": "強い",
+        "meaning": "strong, powerful",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "つよ"
+          }
+        ]
+      },
+      {
+        "word": "勉強する",
+        "meaning": "to study",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "べん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きょう"
+          }
+        ]
+      },
+      {
+        "word": "強風",
+        "meaning": "strong wind",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ふう"
+          }
+        ]
+      },
+      {
+        "word": "弱",
+        "meaning": "weak",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジャク"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "よわ（い）"
+          }
+        ],
+        "preferredReadings": [
+          "ジャク",
+          "よわい"
+        ]
+      },
+      {
+        "word": "弱い",
+        "meaning": "weak, feeble",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "よわ"
+          }
+        ]
+      },
+      {
+        "word": "強弱",
+        "meaning": "strength and weakness",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きょう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じゃく"
+          }
+        ]
+      },
+      {
+        "word": "重",
+        "meaning": "heavy, important",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ジュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "おも（い）"
+          }
+        ],
+        "preferredReadings": [
+          "ジュウ",
+          "おもい"
+        ]
+      },
+      {
+        "word": "重い",
+        "meaning": "heavy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "おも"
+          }
+        ]
+      },
+      {
+        "word": "重大な",
+        "meaning": "serious, important",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "じゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "だい"
+          }
+        ]
+      },
+      {
+        "word": "体重",
+        "meaning": "body weight",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じゅう"
+          }
+        ]
+      },
+      {
+        "word": "軽",
+        "meaning": "light in weight",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ケイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "かる（い）"
+          }
+        ],
+        "preferredReadings": [
+          "ケイ",
+          "かるい"
+        ]
+      },
+      {
+        "word": "軽い",
+        "meaning": "lightweight",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "かる"
+          }
+        ]
+      },
+      {
+        "word": "軽食",
+        "meaning": "snack, light meal",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "けい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しょく"
+          }
+        ]
+      },
+      {
+        "word": "太",
+        "meaning": "thick, stout",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "タイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ふと（い）"
+          }
+        ],
+        "preferredReadings": [
+          "タイ",
+          "ふとい"
+        ]
+      },
+      {
+        "word": "太い",
+        "meaning": "thick, thick-set",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふと"
+          }
+        ]
+      },
+      {
+        "word": "太陽",
+        "meaning": "the sun",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          }
+        ]
+      },
+      {
+        "word": "細",
+        "meaning": "thin, fine",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "サイ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "ほそ（い）、こま（かい）"
+          }
+        ],
+        "preferredReadings": [
+          "サイ",
+          "ほそい",
+          "こまかい"
+        ]
+      },
+      {
+        "word": "細い",
+        "meaning": "slender, narrow",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ほそ"
+          }
+        ]
+      },
+      {
+        "word": "細かい",
+        "meaning": "fine, detailed",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こま"
+          }
+        ]
+      },
+      {
+        "word": "細工",
+        "meaning": "craftsmanship, handiwork",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "さい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "く"
+          }
+        ]
+      },
+      {
+        "word": "新しい",
+        "meaning": "new",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あたら"
+          }
+        ]
+      },
+      {
+        "word": "一週間",
+        "meaning": "one week",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "しゅう"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "かん"
+          }
+        ]
+      },
+      {
+        "word": "駅",
+        "meaning": "railway station",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "エキ"
+          }
+        ],
+        "preferredReadings": [
+          "エキ"
+        ]
+      },
+      {
+        "word": "本だな",
+        "meaning": "bookshelf",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ほん"
+          }
+        ]
+      },
+      {
+        "word": "書きやすい",
+        "meaning": "easy to write with",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          }
+        ]
+      }
+    ]
   }
 ]

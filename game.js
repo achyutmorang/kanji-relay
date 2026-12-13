@@ -455,6 +455,6 @@ function progressHTML(){
 
 };
 
-fetch('chapters.json?v=38').then(r=>r.json()).then(data=>{
+fetch('chapters.json?v=39').then(r=>r.json()).then(data=>{
   chapters=data;selected=new Set(data.map((_,i)=>i));return account.boot();
 }).catch(()=>fail('Could not load vocabulary. Refresh to retry.'));
