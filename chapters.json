@@ -4524,5 +4524,697 @@
         ]
       }
     ]
+  },
+  {
+    "id": "3",
+    "part": 2,
+    "title": "Adjectives 2",
+    "cards": [
+      {
+        "word": "特",
+        "meaning": "special, exceptional",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "トク、トッ"
+          }
+        ],
+        "preferredReadings": [
+          "トク",
+          "トッ"
+        ]
+      },
+      {
+        "word": "特に",
+        "meaning": "especially, in particular",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とく"
+          }
+        ]
+      },
+      {
+        "word": "特別な",
+        "meaning": "special",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べつ"
+          }
+        ]
+      },
+      {
+        "word": "特急",
+        "meaning": "limited express train",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "きゅう"
+          }
+        ]
+      },
+      {
+        "word": "別",
+        "meaning": "separate, distinct",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ベツ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "わか（れる）"
+          }
+        ],
+        "preferredReadings": [
+          "ベツ",
+          "わかれる"
+        ]
+      },
+      {
+        "word": "別れる",
+        "meaning": "to part, to separate",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "わか"
+          }
+        ]
+      },
+      {
+        "word": "別々に",
+        "meaning": "separately",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "べつ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べつ"
+          }
+        ]
+      },
+      {
+        "word": "区別する",
+        "meaning": "to distinguish",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "く"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べつ"
+          }
+        ]
+      },
+      {
+        "word": "分別する",
+        "meaning": "to sort, to classify",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ぶん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べつ"
+          }
+        ]
+      },
+      {
+        "word": "有",
+        "meaning": "exist, have",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ユウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "あ（る）"
+          }
+        ],
+        "preferredReadings": [
+          "ユウ",
+          "ある"
+        ]
+      },
+      {
+        "word": "有る",
+        "meaning": "to exist, to be",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あ"
+          }
+        ]
+      },
+      {
+        "word": "有名な",
+        "meaning": "famous",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ゆう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "めい"
+          }
+        ]
+      },
+      {
+        "word": "有料",
+        "meaning": "paid, requiring a fee",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ゆう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "りょう"
+          }
+        ]
+      },
+      {
+        "word": "便",
+        "meaning": "convenience, mail",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ベン、ビン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "たよ（り）"
+          }
+        ],
+        "preferredReadings": [
+          "ベン",
+          "たより",
+          "ビン"
+        ]
+      },
+      {
+        "word": "便り",
+        "meaning": "letter, news",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たよ"
+          }
+        ]
+      },
+      {
+        "word": "郵便局",
+        "meaning": "post office",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ゆう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "びん"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "きょく"
+          }
+        ]
+      },
+      {
+        "word": "船便",
+        "meaning": "surface mail by sea",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふな"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "びん"
+          }
+        ]
+      },
+      {
+        "word": "利",
+        "meaning": "benefit, profit",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "リ"
+          }
+        ],
+        "preferredReadings": [
+          "リ"
+        ]
+      },
+      {
+        "word": "便利な",
+        "meaning": "convenient",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "べん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "り"
+          }
+        ]
+      },
+      {
+        "word": "利用する",
+        "meaning": "to use, to make use of",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "り"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          }
+        ]
+      },
+      {
+        "word": "利子",
+        "meaning": "interest on money",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "り"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "し"
+          }
+        ]
+      },
+      {
+        "word": "有利な",
+        "meaning": "advantageous",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ゆう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "り"
+          }
+        ]
+      },
+      {
+        "word": "不",
+        "meaning": "negative prefix (un-, non-)",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "フ、ブ"
+          }
+        ],
+        "preferredReadings": [
+          "フ",
+          "ブ"
+        ]
+      },
+      {
+        "word": "不便な",
+        "meaning": "inconvenient",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べん"
+          }
+        ]
+      },
+      {
+        "word": "不足する",
+        "meaning": "to run short, to be insufficient",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "そく"
+          }
+        ]
+      },
+      {
+        "word": "不安な",
+        "meaning": "anxious, uneasy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "あん"
+          }
+        ]
+      },
+      {
+        "word": "不運な",
+        "meaning": "unlucky, unfortunate",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "ふ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "うん"
+          }
+        ]
+      },
+      {
+        "word": "切",
+        "meaning": "cut",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "セツ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "き（る）、きっ"
+          }
+        ],
+        "preferredReadings": [
+          "セツ",
+          "きる",
+          "きっ"
+        ]
+      },
+      {
+        "word": "切る",
+        "meaning": "to cut",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "切手",
+        "meaning": "postage stamp",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きっ"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "て"
+          }
+        ]
+      },
+      {
+        "word": "大切な",
+        "meaning": "important, precious",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "たい"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "せつ"
+          }
+        ]
+      },
+      {
+        "word": "親切な",
+        "meaning": "kind, helpful",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "しん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "せつ"
+          }
+        ]
+      },
+      {
+        "word": "元",
+        "meaning": "origin, source",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ゲン、ガン"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "もと"
+          }
+        ],
+        "preferredReadings": [
+          "ゲン",
+          "もと",
+          "ガン"
+        ]
+      },
+      {
+        "word": "元気な",
+        "meaning": "energetic, healthy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "げん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "き"
+          }
+        ]
+      },
+      {
+        "word": "元日",
+        "meaning": "New Year’s Day",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "がん"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "じつ"
+          }
+        ]
+      },
+      {
+        "word": "紀元前",
+        "meaning": "before the Common Era (BCE)",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "き"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "げん"
+          },
+          {
+            "kind": "Kana reading 3",
+            "value": "ぜん"
+          }
+        ]
+      },
+      {
+        "word": "好",
+        "meaning": "liking, fondness",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "コウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "す（き）"
+          }
+        ],
+        "preferredReadings": [
+          "コウ",
+          "すき"
+        ]
+      },
+      {
+        "word": "好きな",
+        "meaning": "favorite, liked",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "す"
+          }
+        ]
+      },
+      {
+        "word": "好意",
+        "meaning": "goodwill, affection",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "い"
+          }
+        ]
+      },
+      {
+        "word": "好物",
+        "meaning": "favorite food",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "こう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "ぶつ"
+          }
+        ]
+      },
+      {
+        "word": "急",
+        "meaning": "urgent, sudden",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "キュウ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "いそ（ぐ）"
+          }
+        ],
+        "preferredReadings": [
+          "キュウ",
+          "いそぐ"
+        ]
+      },
+      {
+        "word": "急に",
+        "meaning": "suddenly",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きゅう"
+          }
+        ]
+      },
+      {
+        "word": "急ぐ",
+        "meaning": "to hurry",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "いそ"
+          }
+        ]
+      },
+      {
+        "word": "急用",
+        "meaning": "urgent matter",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きゅう"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "よう"
+          }
+        ]
+      },
+      {
+        "word": "急な",
+        "meaning": "sudden, urgent",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "きゅう"
+          }
+        ]
+      },
+      {
+        "word": "話",
+        "meaning": "talk, what someone has to say",
+        "readings": [
+          {
+            "kind": "On’yomi 1",
+            "value": "ワ"
+          },
+          {
+            "kind": "Kun’yomi 1",
+            "value": "はなし、はな（す）"
+          }
+        ],
+        "preferredReadings": [
+          "ワ",
+          "はなし",
+          "はなす"
+        ]
+      },
+      {
+        "word": "特別に",
+        "meaning": "especially, specially",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "とく"
+          },
+          {
+            "kind": "Kana reading 2",
+            "value": "べつ"
+          }
+        ]
+      },
+      {
+        "word": "買う",
+        "meaning": "to buy",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "か"
+          }
+        ]
+      },
+      {
+        "word": "会う",
+        "meaning": "to meet",
+        "readings": [
+          {
+            "kind": "Kana reading",
+            "value": "あ"
+          }
+        ]
+      }
+    ]
   }
 ]
