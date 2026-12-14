@@ -86,6 +86,7 @@ function chapterLabel(chapter){
   return (chapter.part===2?'Part 2 · ':'')+'Chapter '+chapter.id;
 }
 function home(){
+  if(screen==='Learn'&&ankiLearn.local)return ankiLearn.open();
   const joining=mode==='Join';
   const list=chapters.map((ch,i)=>'<button class="chap" data-act="ch'+i+'" aria-pressed="'+selected.has(i)+'"><span lang="ja">'+esc(ch.cards[0].word)+'</span><strong>'+esc(chapterTitle(ch))+'<small>'+esc(chapterLabel(ch))+' · '+ch.cards.length+' cards</small></strong><i>'+(selected.has(i)?'✓':'○')+'</i></button>').join('');
   const learn=screen==='Learn',battle=screen==='Battle';

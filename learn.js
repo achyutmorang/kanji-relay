@@ -13,7 +13,7 @@ const study=(()=>{
   const remaining=()=>Math.max(0,limit-Object.values(data).filter(r=>r.first===day(Date.now())).length);
   function controls(){
     const count=cards().filter(due).length;
-    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button></section><section id="activity"></section>';
+    return '<section style="border-bottom:1px solid #172b3b33;padding:12px 0"><strong>Learning · '+count+' due across all chapters</strong><label for="path">Study selected chapters</label><select id="path"><option value="all">Due first, then new cards</option><option value="due">Daily review</option><option value="new">New words</option><option value="again">Relearning only</option></select><button class="cta" id="learn">Start learning</button><p><a href="'+ankiLearn.link+'">Learn with Anki Desktop</a> · requires the local companion</p></section><section id="activity"></section>';
   }
   function settings(){
     const max=cards().length;
